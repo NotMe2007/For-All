@@ -6,18 +6,22 @@
 	  - more        -> a small picker; the first entry (the main hub) loads by
 	                   itself after AUTO_SECONDS unless the user hovers / clicks
 	Served as plain source from For-All: Games/Loader/ZenX Loader.lua
-	The jnkie stub script is just: loadstring(game:HttpGet(<that raw url>))()
-	so adding a game or an extra = edit this table + push. No jnkie dashboard.
+	The jnkie script (Luraph-obfuscated) sets the For-All key gate's
+	Script__Key___ and loadstrings this file, so adding a game or an extra =
+	edit this table + push. No jnkie dashboard.
+	This file holds NO key: the For-All builds stay gated, so their raw URLs
+	(and this file run on its own) load nothing without the jnkie script.
 
 	Skip the picker: getgenv().ZenX_Pick = "Booth Sniper" (entry name or number)
 	before the loadstring.
 
 	Entry sources:
 	  jnkie  = "<hash>"   -> api.jnkie.com/.../luascripts/public/<hash>/download
-	  forall = "Games/..." -> raw For-All file (path as in the repo, spaces ok)
+	  forall = "Games/..." -> raw For-All file (key-gated build, spaces ok)
 	  url    = "https://..."
 	ownKey = true: the script has its own key window, leave SCRIPT_KEY alone.
 	needs  = function -> false shows `hint` instead of loading.
+	Game flag quiet = true: the game uploads the console (ERLC) -> no print/warn.
 ]]
 
 if not game:IsLoaded() then game.Loaded:Wait() end
@@ -26,16 +30,19 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V1"
+local LOADER_VERSION = "V2"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
+local KEY_NAME = "Script__Key___"   -- the For-All gate reads getgenv()[KEY_NAME], then _G
 
 local Players = game:GetService("Players")
 local LP = Players.LocalPlayer
 
+local quiet = false   -- set once the game is known
+
 local function notify(text)
-	warn("[ZenX] " .. text)
+	if not quiet then warn("[ZenX] " .. text) end
 	task.spawn(pcall, function()   -- SetCore can yield for seconds; never block on it
 		game:GetService("StarterGui"):SetCore("SendNotification", {
 			Title = "ZenX Studio", Text = text, Duration = 8,
@@ -54,14 +61,75 @@ local function sniperConfigured()
 end
 local SNIPER_HINT = "Set your getgenv().BoothSniper settings first (it spends diamonds), then run the loader again."
 
--- GameId (universe) -> { name, { entries } }
+-- GameId (universe) -> { name, { entries } [, quiet = true] }
+-- jnkie = the public build that was already on jnkie (PS99 / FAF have their own public builds);
+-- forall = the key-gated For-All build (needs Script__Key___ from the jnkie stub)
 local GAMES = {
+	[383310974] = { "Adopt Me!", {
+		{ "Main hub", forall = "Games/Misc/Adopt Me.lua" },
+	} },
+	[6682487255] = { "Anime Card Clash", {
+		{ "Main hub", forall = "Games/Misc/Anime Card Clash.lua" },
+	} },
+	[6409513651] = { "Anime Warriors III", {
+		{ "Main hub", jnkie = "49ed2b30735c5526699617d373a80e49f34504b13606b3d7a92b5746b0844f4c" },
+	} },
+	[4658598196] = { "Attack on Titan Revolution", {
+		{ "Main hub", forall = "Games/Misc/AOT.lua" },
+	} },
+	[601130232] = { "Bee Swarm Simulator", {
+		{ "Main hub", forall = "Games/Misc/BSS.lua" },
+	} },
+	[4777817887] = { "Blade Ball", {
+		{ "Main hub", jnkie = "fedf295a2f84abafb65418aa0a71f1f4ee597a8bb43a93e7c8b586dded08b986" },
+	} },
+	[7848646653] = { "Break Your Bones", {
+		{ "Main hub", jnkie = "56126cdb4bf8780cccc1accce25cc8ce193ef9d8ec9aaa1a999582da5ca748fb" },
+	} },
+	[9091133975] = { "Catch And Tame", {
+		{ "Main hub", forall = "Games/Misc/Catch And Tame.lua" },
+	} },
+	[10008606756] = { "Claw Fishing", {
+		{ "Main hub", jnkie = "5844c7e42cc423cdb45af7a7b41bee367ca0728b17f11dabdb2bb7d45b35fbcb" },
+	} },
+	[1831550657] = { "Creatures of Sonaria", {
+		{ "Main hub", forall = "Games/Misc/Creatures of Sonaria.lua" },
+	} },
 	[1202096104] = { "Driving Empire", {
 		{ "Main hub", jnkie = "c40fe1cd7698bc6bc8b1f96169a26d734c0ea64501fbafff675804f85d48d7cc" },
 	} },
+	[903807016] = { "Emergency Response: Liberty County (ERLC)", {
+		{ "Main hub", forall = "Games/Misc/ERLC.lua" },
+	}, quiet = true },
+	[8243724761] = { "Farm a Fish", {
+		{ "Main hub", jnkie = "4b11a094ed5bdc4603772910eb707219dddea13fb1206c69ba29fee3356aed94" },
+	} },
+	[9551044479] = { "Final Swarm", {
+		{ "Main hub", forall = "Games/Misc/Final Swarm.lua" },
+	} },
+	[10673920146] = { "Gorilla Warfare (Survive a Million Monkeys)", {
+		{ "Main hub", forall = "Games/Misc/Gorilla Warfare.lua" },
+	} },
+	[10200395747] = { "Grow a Garden 2", {
+		{ "Main hub", jnkie = "2d7044aa2160636f187a0fc3a14634598d613b62843cdf4648d083c43e092883" },
+	} },
+	[8108508529] = { "Hatch 1 Million Chickens", {
+		{ "Main hub", forall = "Games/Misc/Hatch 1 Million Chicken.lua" },
+	} },
+	[9195537400] = { "Hunt Giant Fish", {
+		{ "Main hub", jnkie = "f44981fb113b01734ec8ba04030a6fac2f740decab01e41407a1e0d3e1814661" },
+	} },
+	[6760085372] = { "Jujutsu: Zero", {
+		{ "Main hub", forall = "Games/Misc/Jujutsu Zero.lua" },
+	} },
+	[9929870476] = { "My Cafe", {
+		{ "Main hub", forall = "Games/Misc/My Cafe.lua" },
+	} },
+	[10647180866] = { "Pay Your Debts!", {
+		{ "Main hub", forall = "Games/Misc/Pay Your Debts.lua" },
+	} },
 	[3317771874] = { "Pet Simulator 99", {
-		{ "Main hub", "farming, eggs, events, quests",
-			jnkie = "e3794d591ea2381618c0b576fad63d790dec2b7c2595f1a75982ce9c5ac945ab" },
+		{ "Main hub", jnkie = "e3794d591ea2381618c0b576fad63d790dec2b7c2595f1a75982ce9c5ac945ab" },
 		{ "Booth Sniper", "trading plaza sniper, hops servers (free key)",
 			jnkie = "9de577cc4b8c88f3311b1383c0a9b60a3f4277c0cf12f1e4e4d6c1b73aa4376b",
 			ownKey = true, needs = sniperConfigured, hint = SNIPER_HINT },
@@ -69,38 +137,44 @@ local GAMES = {
 			jnkie = "136f660b3ad4794bdc53aca0a395d188806b81dabd8b6a31594044a7f01c3b84",
 			ownKey = true, needs = sniperConfigured, hint = SNIPER_HINT },
 	} },
-	[4987856151] = { "Wanted", {
-		{ "Main hub", jnkie = "1428bef9d22c054dc9f7c2d63d9360e8f228fc2cba1dbe0fe4c648fa7e455aad" },
-	} },
-	[4777817887] = { "Blade Ball", {
-		{ "Main hub", jnkie = "fedf295a2f84abafb65418aa0a71f1f4ee597a8bb43a93e7c8b586dded08b986" },
-	} },
-	[6409513651] = { "Anime Warriors III", {
-		{ "Main hub", jnkie = "49ed2b30735c5526699617d373a80e49f34504b13606b3d7a92b5746b0844f4c" },
-	} },
-	[9582636207] = { "Watch Number Go Up", {
-		{ "Main hub", jnkie = "f9426ecf52a3e3418af4b0e6c8f632d372cc1bba09b25781c428c0a50d7613d7" },
-	} },
-	[8243724761] = { "Farm a Fish", {
-		{ "Main hub", jnkie = "4b11a094ed5bdc4603772910eb707219dddea13fb1206c69ba29fee3356aed94" },
-	} },
-	[10200395747] = { "Grow a Garden 2", {
-		{ "Main hub", jnkie = "2d7044aa2160636f187a0fc3a14634598d613b62843cdf4648d083c43e092883" },
-	} },
-	[10563114921] = { "Steal An Egg", {
-		{ "Main hub", jnkie = "791d780fbc9ccd5a82d96ece343e46507044d32f034d2a593e727302aa193e3c" },
-	} },
-	[9195537400] = { "Hunt Giant Fish", {
-		{ "Main hub", jnkie = "f44981fb113b01734ec8ba04030a6fac2f740decab01e41407a1e0d3e1814661" },
-	} },
-	[7848646653] = { "Break Your Bones", {
-		{ "Main hub", jnkie = "56126cdb4bf8780cccc1accce25cc8ce193ef9d8ec9aaa1a999582da5ca748fb" },
+	[10503838245] = { "Pop & Collect (Pop Bubbles)", {
+		{ "Main hub", forall = "Games/Misc/Pop Bubbles.lua" },
 	} },
 	[9511524806] = { "Reeled", {
 		{ "Main hub", jnkie = "e710ed5bddb18dfaa0942569e38c6b05433d02ab87b62d13cf15237533274aea" },
 	} },
-	[10008606756] = { "Claw Fishing", {
-		{ "Main hub", jnkie = "5844c7e42cc423cdb45af7a7b41bee367ca0728b17f11dabdb2bb7d45b35fbcb" },
+	[7599404611] = { "Route 06", {
+		{ "Main hub", forall = "Games/Misc/Route 06.lua" },
+	} },
+	[8942664819] = { "Route 06", {
+		{ "Main hub", forall = "Games/Misc/Route 06.lua" },
+	} },
+	[1442319803] = { "Soul Eater: Resonance", {
+		{ "Main hub", forall = "Games/Misc/Soul Eater Resonance.lua" },
+	} },
+	[10124456377] = { "Soul Hero", {
+		{ "Main hub", forall = "Games/Misc/Soul Hero.lua" },
+	} },
+	[10563114921] = { "Steal An Egg", {
+		{ "Main hub", jnkie = "791d780fbc9ccd5a82d96ece343e46507044d32f034d2a593e727302aa193e3c" },
+	} },
+	[6067859303] = { "The Lost Land", {
+		{ "Main hub", forall = "Games/Misc/The Lost Land.lua" },
+	} },
+	[4957566524] = { "Ultra Unfair", {
+		{ "Main hub", forall = "Games/Misc/Ultra Unfair.lua" },
+	} },
+	[4987856151] = { "Wanted", {
+		{ "Main hub", jnkie = "1428bef9d22c054dc9f7c2d63d9360e8f228fc2cba1dbe0fe4c648fa7e455aad" },
+	} },
+	[9582636207] = { "Watch Number Go Up", {
+		{ "Main hub", jnkie = "f9426ecf52a3e3418af4b0e6c8f632d372cc1bba09b25781c428c0a50d7613d7" },
+	} },
+	[10509003146] = { "Wingblade Arena", {
+		{ "Main hub", forall = "Games/Misc/Wingblade Arena.lua" },
+	} },
+	[985731078] = { "World // Zero", {
+		{ "Main hub", forall = "Games/Misc/World Zero.lua" },
 	} },
 }
 
@@ -109,25 +183,87 @@ local ALIAS = {
 	[9753559254] = 4777817887,   -- Blade Ball place 101792363513541
 }
 
--- PlaceId -> GameId, for when GameId reads 0 (same places as the old jnkie loader)
+-- PlaceId -> GameId, for when GameId reads 0 (tester loader + old jnkie loader places)
 local PLACES = {
+	-- Adopt Me!
+	[920587237] = 383310974,
+	-- Anime Card Clash
+	[110829983956014] = 6682487255,
+	-- Anime Warriors III
+	[18923620224] = 6409513651,
+	-- Attack on Titan Revolution
+	[13379208636] = 4658598196, [13379349730] = 4658598196,
+	-- Bee Swarm Simulator
+	[1537690962] = 601130232,
+	-- Blade Ball
+	[13772394625] = 4777817887, [15144787112] = 4777817887, [15185247558] = 4777817887,
+	[15234596844] = 4777817887, [16281300371] = 4777817887, [16456370330] = 4777817887,
+	[16581648071] = 4777817887, [97204747083036] = 4777817887, [101792363513541] = 4777817887,
+	-- Break Your Bones
+	[123821081589134] = 7848646653,
+	-- Catch And Tame
+	[96645548064314] = 9091133975,
+	-- Claw Fishing
+	[128931272139211] = 10008606756,
+	-- Creatures of Sonaria
+	[5233782396] = 1831550657,
+	-- Driving Empire
 	[3351674303] = 1202096104, [5918142776] = 1202096104, [12633809000] = 1202096104,
-	[71775212858107] = 1202096104,
+	[71775212858107] = 1202096104, [99421106727783] = 1202096104,
+	-- Emergency Response: Liberty County (ERLC)
+	[2534724415] = 903807016,
+	-- Farm a Fish
+	[91296119701853] = 8243724761, [103967585774012] = 8243724761,
+	-- Final Swarm
+	[79787558257549] = 9551044479, [99521272836282] = 9551044479,
+	-- Gorilla Warfare (Survive a Million Monkeys)
+	[99409088950210] = 10673920146,
+	-- Grow a Garden 2
+	[77085202503540] = 10200395747, [97598239454123] = 10200395747,
+	-- Hatch 1 Million Chickens
+	[112781992170158] = 8108508529,
+	-- Hunt Giant Fish
+	[115511501544785] = 9195537400,
+	-- Jujutsu: Zero
+	[70619325627859] = 6760085372, [79798556893707] = 6760085372, [95895371078599] = 6760085372,
+	[106439364164364] = 6760085372, [122227472089439] = 6760085372, [128451689942376] = 6760085372,
+	[136466184104099] = 6760085372,
+	-- My Cafe
+	[133345376331809] = 9929870476,
+	-- Pay Your Debts!
+	[76717770497649] = 10647180866,
+	-- Pet Simulator 99
 	[8737899170] = 3317771874, [13764885284] = 3317771874, [15502339080] = 3317771874,
 	[15588442388] = 3317771874, [16498369169] = 3317771874, [17503543197] = 3317771874,
 	[90139951126997] = 3317771874, [95635359880599] = 3317771874, [99703032952567] = 3317771874,
 	[119454325063278] = 3317771874, [131952481663528] = 3317771874, [140403681187145] = 3317771874,
-	[14438406081] = 4987856151,
-	[15144787112] = 4777817887, [15234596844] = 4777817887, [16281300371] = 4777817887,
-	[97204747083036] = 4777817887, [101792363513541] = 4777817887,
-	[18923620224] = 6409513651,
-	[78491332555415] = 9582636207,
-	[91296119701853] = 8243724761, [103967585774012] = 8243724761,
-	[97598239454123] = 10200395747,
-	[107778070777162] = 10563114921,
-	[115511501544785] = 9195537400,
-	[123821081589134] = 7848646653,
+	-- Pop & Collect (Pop Bubbles)
+	[72390882197205] = 10503838245,
+	-- Reeled
 	[137783946150684] = 9511524806,
+	-- Route 06
+	[87162678228509] = 8942664819, [110282325450706] = 8942664819,
+	-- Route 06
+	[92141204718989] = 7599404611, [126877010217117] = 7599404611,
+	-- Soul Eater: Resonance
+	[4505214429] = 1442319803, [15173896058] = 1442319803,
+	-- Soul Hero
+	[99388466709359] = 10124456377,
+	-- Steal An Egg
+	[107778070777162] = 10563114921,
+	-- The Lost Land
+	[17715563868] = 6067859303,
+	-- Ultra Unfair
+	[14339696091] = 4957566524,
+	-- Wanted
+	[14438406081] = 4987856151,
+	-- Watch Number Go Up
+	[78491332555415] = 9582636207,
+	-- Wingblade Arena
+	[131914532531025] = 10509003146,
+	-- World // Zero
+	[2727067538] = 985731078, [2978696440] = 985731078, [4310463616] = 985731078,
+	[14400549310] = 985731078,
 }
 
 local function sourceUrl(e)
@@ -144,6 +280,16 @@ local function run(e, gameName)
 	-- jnkie stubs kick when SCRIPT_KEY is not a string; the service is keyless
 	if e.jnkie and not e.ownKey and type(G.SCRIPT_KEY) ~= "string" then
 		G.SCRIPT_KEY = "KEYLESS"
+	end
+	if e.forall then
+		-- the gated build returns silently without its key; say why instead
+		local key = G[KEY_NAME]
+		if key == nil then key = _G[KEY_NAME] end
+		if key == nil then
+			done()
+			return notify("Load ZenX with the official loadstring from the ZenX Studio Discord.")
+		end
+		G[KEY_NAME] = key   -- hubs read it from getgenv to requeue themselves on hops
 	end
 	local url = sourceUrl(e)
 	local ok, body = pcall(game.HttpGet, game, url)
@@ -303,7 +449,10 @@ if not info then
 end
 
 local gameName, list = info[1], info[2]
-print(("[ZenX loader %s] %s | GameId %d | PlaceId %d"):format(LOADER_VERSION, gameName, game.GameId, game.PlaceId))
+quiet = info.quiet == true
+if not quiet then
+	print(("[ZenX loader %s] %s | GameId %d | PlaceId %d"):format(LOADER_VERSION, gameName, game.GameId, game.PlaceId))
+end
 
 local pick = G.ZenX_Pick
 local entry
