@@ -10,6 +10,8 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 - **No key or a wrong key:** nothing happens. That's intended, and it isn't a bug.
 - **Unsupported game:** you get a "This game is not supported" popup and a line in the F9 console.
 - **Hops:** hubs that reload themselves after a teleport (Break Your Bones, Gorilla Warfare, Hunt Giant Fish, Jujutsu: Zero raids, PS99, Route 06, Wanted, Watch Number Go Up, World // Zero) check for your tester key when they load. If it's there, the reload after a hop comes back as the **tester** build. Every other game needs a manual re-execute after a hop or rejoin.
+- **Window after a hop (SeneX V3.7):** the menu comes back the way you left it: closed, minimised, and where it was on screen.
+- **Silent mode (SeneX V3.7):** Settings (gear) > Loading > **Silent mode (next load)**. From the next load on there is no splash, no window and no notifications; the script runs in the background. Press **End** to show the window; after that, hops keep it the way you have it until your next execute. In hubs where End is the panic key, that first press only shows the window and does not panic. Needs a keyboard.
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
 - **Your report:** the loader prints `[ZenX tester V5] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
 - **Script version:** shown in the hub window title or on its Info/Settings tab.
@@ -32,7 +34,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 5 | Bee Swarm Simulator | 0.0.19 | Stable |
 | 6 | Blade Ball | V0.7.2 | **Needs testing** |
 | 7 | Break Your Bones | V3 | Stable |
-| 8 | Catch And Tame | V2 | **Needs testing** |
+| 8 | Catch And Tame | V3 | **Needs testing** |
 | 9 | Claw Fishing | V7 | **Needs testing** |
 | 10 | Creatures of Sonaria | V0.7.7 | Stable |
 | 11 | Driving Empire | V5 | **Needs testing** |
@@ -47,17 +49,17 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 20 | My Cafe | V2 | **Needs testing** |
 | 21 | Pay Your Debts! | V2 | **Needs testing** |
 | 22 | Pet Simulator 99 | V1.0 | Stable (Season Pass untested) |
-| 23 | Pop & Collect (Pop Bubbles) | (none) | Experimental |
+| 23 | Pop & Collect (Pop Bubbles) | V3 | Experimental |
 | 24 | Reeled | V6 | **Needs testing** |
 | 25 | Route 06 | V3 | **Needs testing** |
-| 26 | Soul Eater: Resonance | V4 | Stable (Q dash experimental) |
+| 26 | Soul Eater: Resonance | V5 | Stable (Q dash experimental) |
 | 27 | Soul Hero | V5 | **Needs testing** |
 | 28 | Steal An Egg | V6 | Stable |
 | 29 | The Lost Land | V2 | Stable (no GUI) |
 | 30 | Ultra Unfair | V2 | Stable |
 | 31 | Wanted | V0.1.3 | **Needs testing** |
 | 32 | Watch Number Go Up | V3 | Stable |
-| 33 | Wingblade Arena | V2 | Stable |
+| 33 | Wingblade Arena | V3 | Stable |
 | 34 | World // Zero | V3 | Stable |
 
 **Status key:**
@@ -157,7 +159,7 @@ Farms bone breaks (slam or slide-push) with auto cash-out. Also automates:
 - If quest progress goes negative, press **Restart Quest**.
 - After a teleport it reloads the tester build by itself.
 
-## 8. Catch And Tame (V2)
+## 8. Catch And Tame (V3)
 Covers:
 - Auto lasso/catch by rarity, minigames, fishing
 - Submarine, farming, fruit/food buying
@@ -375,7 +377,7 @@ Zombie co-op:
 - RISKY toggles (gun aura, fast fire, reach, speed > 1.15x, noclip, car autopilot) are likely kick sources. Test them last.
 - **End** = kill switch.
 
-## 26. Soul Eater: Resonance (V4)
+## 26. Soul Eater: Resonance (V5)
 Covers:
 - Attack aura with smart block, gun range slider (death sniper hits up to ~48 studs)
 - Auto skills (or all skills 1-5) and silent aim
@@ -459,7 +461,7 @@ Incremental farmer:
 - Rejoin/Server Hop reload the tester build by themselves.
 - Use **Unload ZenX** (System tab) before re-executing.
 
-## 33. Wingblade Arena (V2)
+## 33. Wingblade Arena (V3)
 PvP spear arena:
 - Silent spear aim, aim assist, auto-block
 - Movement boosts, anti-knockback
