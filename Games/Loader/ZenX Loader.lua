@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V2"
+local LOADER_VERSION = "V3"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -149,6 +149,9 @@ local GAMES = {
 	[8942664819] = { "Route 06", {
 		{ "Main hub", forall = "Games/Misc/Route 06.lua" },
 	} },
+	[10768172922] = { "RoWorld", {
+		{ "Main hub", forall = "Games/Misc/RoWorld.lua" },
+	} },
 	[1442319803] = { "Soul Eater: Resonance", {
 		{ "Main hub", forall = "Games/Misc/Soul Eater Resonance.lua" },
 	} },
@@ -264,6 +267,7 @@ local PLACES = {
 	-- World // Zero
 	[2727067538] = 985731078, [2978696440] = 985731078, [4310463616] = 985731078,
 	[14400549310] = 985731078,
+	[137151641329864] = 10768172922, -- RoWorld
 }
 
 local function sourceUrl(e)

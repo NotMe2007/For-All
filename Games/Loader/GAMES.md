@@ -51,16 +51,17 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 22 | Pet Simulator 99 | V1.0 | Stable (Season Pass untested) |
 | 23 | Pop & Collect (Pop Bubbles) | V3 | Experimental |
 | 24 | Reeled | V6 | **Needs testing** |
-| 25 | Route 06 | V3 | **Needs testing** |
-| 26 | Soul Eater: Resonance | V5 | Stable (Q dash experimental) |
-| 27 | Soul Hero | V5 | **Needs testing** |
-| 28 | Steal An Egg | V6 | Stable |
-| 29 | The Lost Land | V2 | Stable (no GUI) |
-| 30 | Ultra Unfair | V2 | Stable |
-| 31 | Wanted | V0.1.3 | **Needs testing** |
-| 32 | Watch Number Go Up | V3 | Stable |
-| 33 | Wingblade Arena | V3 | Stable |
-| 34 | World // Zero | V3 | Stable |
+| 25 | RoWorld | V2 | **Needs testing** |
+| 26 | Route 06 | V3 | **Needs testing** |
+| 27 | Soul Eater: Resonance | V5 | Stable (Q dash experimental) |
+| 28 | Soul Hero | V5 | **Needs testing** |
+| 29 | Steal An Egg | V6 | Stable |
+| 30 | The Lost Land | V2 | Stable (no GUI) |
+| 31 | Ultra Unfair | V2 | Stable |
+| 32 | Wanted | V0.1.3 | **Needs testing** |
+| 33 | Watch Number Go Up | V3 | Stable |
+| 34 | Wingblade Arena | V3 | Stable |
+| 35 | World // Zero | V3 | Stable |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -366,7 +367,19 @@ Covers:
 - **Never press the death-screen Revive.** It costs Robux.
 - Auto refill ammo only works at the Ammo Box.
 
-## 25. Route 06 (V3)
+## 25. RoWorld (V2)
+Territory-conquest bot (Airfront maps):
+- PLAY: auto spawn, expand, attack, boats, build, warships, alliances
+- MATCH: auto play solo, or join live public matches (auto queue)
+- UNLOCKS: buys star-priced unlocks only
+- INFO: live plan and match log
+
+**Notes:**
+- Online matches run on another server. The hub re-queues itself there, so **don't** re-execute by hand.
+- Never buy anything with Robux from the shop prompts.
+- Say which map and mode (solo / online) when you report.
+
+## 26. Route 06 (V3)
 Zombie co-op:
 - Silent aim, auto shoot, kill aura
 - Objectives, loot/shop at checkpoints
@@ -377,7 +390,7 @@ Zombie co-op:
 - RISKY toggles (gun aura, fast fire, reach, speed > 1.15x, noclip, car autopilot) are likely kick sources. Test them last.
 - **End** = kill switch.
 
-## 26. Soul Eater: Resonance (V5)
+## 27. Soul Eater: Resonance (V5)
 Covers:
 - Attack aura with smart block, gun range slider (death sniper hits up to ~48 studs)
 - Auto skills (or all skills 1-5) and silent aim
@@ -393,7 +406,7 @@ Covers:
 - Re-execute after every teleport.
 - **"Redeem resetmystats" really resets your stats.**
 
-## 27. Soul Hero (V5)
+## 28. Soul Hero (V5)
 Idle auto-battler:
 - Progress levels, skill tree, rebirth
 - Totems, summon/hatch/evolve heroes
@@ -406,7 +419,7 @@ Robux-prompt killswitch is on by default.
 - Being in a party blocks rebirth.
 - Re-execute after rejoin.
 
-## 28. Steal An Egg (V6)
+## 29. Steal An Egg (V6)
 Covers:
 - Place/hatch eggs, sell pets
 - Auto-steal with safe-escape prediction
@@ -418,7 +431,7 @@ Covers:
 - Guards can still catch you.
 - "Auto trade up + craft essence" is irreversible.
 
-## 29. The Lost Land (V2, no GUI)
+## 30. The Lost Land (V2, no GUI)
 Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink/heal. It never touches player buildings.
 
 **Notes:**
@@ -426,7 +439,7 @@ Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink
 - Stop it with `_G.TLL_FARM = false`.
 - Status prints in F9 as `[TLL]` lines.
 
-## 30. Ultra Unfair (V2)
+## 31. Ultra Unfair (V2)
 Covers:
 - Auto attack with the game's own input
 - Kill aura, float, clone summons
@@ -438,7 +451,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 31. Wanted (V0.1.3)
+## 32. Wanted (V0.1.3)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -451,7 +464,7 @@ Plus police-side silent aim/ESP and crate opening.
 - Cargo jet, gas station safes and office PCs are beta. Report them separately.
 - When reporting, use **"Save incident snapshot now"**. Files go in `workspace/ZenX/Wanted`.
 
-## 32. Watch Number Go Up (V3)
+## 33. Watch Number Go Up (V3)
 Incremental farmer:
 - Runes and every upgrade tier
 - Prestige layers on timers
@@ -461,7 +474,7 @@ Incremental farmer:
 - Rejoin/Server Hop reload the tester build by themselves.
 - Use **Unload ZenX** (System tab) before re-executing.
 
-## 33. Wingblade Arena (V3)
+## 34. Wingblade Arena (V3)
 PvP spear arena:
 - Silent spear aim, aim assist, auto-block
 - Movement boosts, anti-knockback
@@ -476,7 +489,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 34. World // Zero (V3)
+## 35. World // Zero (V3)
 Covers:
 - Kill aura with the game's own attacks and skills
 - Dungeon loop (start, clear, chests, repeat/auto-level)
