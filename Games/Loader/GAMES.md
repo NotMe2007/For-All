@@ -39,7 +39,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 12 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
 | 13 | Farm a Fish | V2.5.0.2 | Stable (public build) |
 | 14 | Final Swarm | V4 | Stable |
-| 15 | Gorilla Warfare (Survive a Million Monkeys) | V4 | **Needs testing** (new abilities) |
+| 15 | Gorilla Warfare (Survive a Million Monkeys) | V6 | **Needs testing** (11-27 game update) |
 | 16 | Grow a Garden 2 | V0.1.4 | Stable |
 | 17 | Hatch 1 Million Chickens | (title only) | Stable |
 | 18 | Hunt Giant Fish | V5 | **Needs testing** |
@@ -244,16 +244,18 @@ Wave survival helper:
 - Settings aren't saved. Set them again each execute.
 - Report damage taken with Auto Dodge + Keep away **on**.
 
-## 15. Gorilla Warfare (V4)
-Auto-shoots monkeys and bosses through the game's aim system and dodges telegraphed blasts. It can also shift your hitbox **under** the map. V2 adds:
-- Boss dodge while Under
-- Auto Satchel (throw + detonate without knockback)
-- Auto Short Fuse, with an "only when gun is MAX" option
-- Blast Dash capped to a set distance
+## 15. Gorilla Warfare (V6)
+Auto-shoots monkeys and bosses through the game's aim system and dodges telegraphed blasts. It can also shift your hitbox **under** the map (the default). V6 (game update 11-27) adds:
+- Medal Vault (Medals, replaces the Halloween Cauldron) and the CitySquare map with auto unlock
+- Dodges Sniper shots and Spitter spit, and shoots Shamans and Snipers first
+- Skip the Shotgun: saves on the Pistol, then buys the Shotgun and BurstRifle back to back
+- Survivor: Auto Grenade and Auto Airstrike at the biggest monkey group (your hitbox hops Up for the throw, so it does not come out of the floor)
+- No chests and no abilities until the gun is MAX, and no abilities below 50% HP
+- Walks back after a chest trip, and "Until wave N" ends the run at that wave
 
 **Notes:**
 - Keep "Reload after teleport" on. With the tester loader, lobby to match reloads the tester build.
-- The Abilities tab only works on the **Bomber** class.
+- Abilities: **Survivor** (Grenade / Airstrike) and **Bomber** (Satchel / Short Fuse / Blast Dash).
 - Under hits ~80% over thin floors and almost nothing over thick rock. Turn on Smart depth.
 - Keys:
   - **F6:** auto shoot
