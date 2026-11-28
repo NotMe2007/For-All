@@ -50,7 +50,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 23 | Pop & Collect (Pop Bubbles) | (none) | Experimental |
 | 24 | Reeled | V6 | **Needs testing** |
 | 25 | Route 06 | V3 | **Needs testing** |
-| 26 | Soul Eater: Resonance | V3 | Stable |
+| 26 | Soul Eater: Resonance | V4 | Stable (Q dash experimental) |
 | 27 | Soul Hero | V5 | **Needs testing** |
 | 28 | Steal An Egg | V6 | Stable |
 | 29 | The Lost Land | V2 | Stable (no GUI) |
@@ -375,16 +375,19 @@ Zombie co-op:
 - RISKY toggles (gun aura, fast fire, reach, speed > 1.15x, noclip, car autopilot) are likely kick sources. Test them last.
 - **End** = kill switch.
 
-## 26. Soul Eater: Resonance (V3)
+## 26. Soul Eater: Resonance (V4)
 Covers:
-- Attack aura with smart block
-- Auto skills and silent aim
-- Paced auto-quest loop
+- Attack aura with smart block, gun range slider (death sniper hits up to ~48 studs)
+- Auto skills (or all skills 1-5) and silent aim
+- Auto-quest loop with a speed preset: Walk (safe) / Fast (tp hops, default) / Max
+- Auto farm mobs (FARM tab): mob types, radius, max time-to-kill, skips mobs other players are fighting
+- Rescue quests clear the surrounding enemies by themselves
 - ESP, stats, codes, souls, spins
 
 **Notes:**
 - Main place only. The PvP place does nothing.
-- Keep quest pacing at defaults. Quests done too fast give no reward.
+- Fast quests pay ~540 yen each at lv 45-65 (~100k yen/h). The farm pauses while a quest runs.
+- **Q dash is experimental: leave it off.** It only fires while Roblox is the focused window, and the first test was slower than walking.
 - Re-execute after every teleport.
 - **"Redeem resetmystats" really resets your stats.**
 
