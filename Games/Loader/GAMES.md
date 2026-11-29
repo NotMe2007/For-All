@@ -58,7 +58,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 29 | Steal An Egg | V6 | Stable |
 | 30 | The Lost Land | V2 | Stable (no GUI) |
 | 31 | Ultra Unfair | V2 | Stable |
-| 32 | Wanted | V0.1.3 | **Needs testing** |
+| 32 | Wanted | V0.2.7 | **Needs testing** (dropped-bag pickup) |
 | 33 | Watch Number Go Up | V3 | Stable |
 | 34 | Wingblade Arena | V3 | Stable |
 | 35 | World // Zero | V3 | Stable |
@@ -451,13 +451,18 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 32. Wanted (V0.1.3)
+## 32. Wanted (V0.2.7)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
 - Sell bag, quests, dailies
 
 Plus police-side silent aim/ESP and crate opening.
+
+V0.2.7 adds:
+- **Quests first** (QUESTS tab, on by default): your picked missions go before every event.
+- The car is used more often on long trips, and it no longer parks up in the sky.
+- After a death it goes back for your dropped bag sooner, and sells first if the bag won't fit. A bag from before a crash or rejoin stays in the old server.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
