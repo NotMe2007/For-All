@@ -9,7 +9,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 
 - **No key or a wrong key:** nothing happens. That's intended, and it isn't a bug.
 - **Unsupported game:** you get a "This game is not supported" popup and a line in the F9 console.
-- **Hops:** hubs that reload themselves after a teleport (Break Your Bones, Gorilla Warfare, Hunt Giant Fish, Jujutsu: Zero raids, PS99, Route 06, Wanted, Watch Number Go Up, World // Zero) check for your tester key when they load. If it's there, the reload after a hop comes back as the **tester** build. Every other game needs a manual re-execute after a hop or rejoin.
+- **Hops:** hubs that reload themselves after a teleport (Break Your Bones, Gorilla Warfare, Hunt Giant Fish, Jujutsu: Zero raids, PS99, Route 06, Wanted, Watch Number Go Up, World // Zero) check for your tester key when they load. If it's there, the reload after a hop comes back as the **tester** build. Attack on Titan Revolution reloads itself too, through the public ZenX loader. Every other game needs a manual re-execute after a hop or rejoin.
 - **Window after a hop (SeneX V3.7):** the menu comes back the way you left it: closed, minimised, and where it was on screen.
 - **Silent mode (SeneX V3.7):** Settings (gear) > Loading > **Silent mode (next load)**. From the next load on there is no splash, no window and no notifications; the script runs in the background. Press **End** to show the window; after that, hops keep it the way you have it until your next execute. In hubs where End is the panic key, that first press only shows the window and does not panic. Needs a keyboard.
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
@@ -30,7 +30,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 1 | Adopt Me! | V2 | New, needs testing |
 | 2 | Anime Card Clash | 2026.10.13 | Stable |
 | 3 | Anime Warriors III | V0.4.4 | Stable |
-| 4 | Attack on Titan Revolution | V6 | Combat tab experimental |
+| 4 | Attack on Titan Revolution | V7 | New: auto farm + auto play, **needs testing** on other executors |
 | 5 | Bee Swarm Simulator | 0.0.19 | Stable |
 | 6 | Blade Ball | V0.7.2 | **Needs testing** |
 | 7 | Break Your Bones | V3 | Stable |
@@ -108,19 +108,25 @@ Full hub covering:
 - "Auto Hatch - server" needs the game's auto-hatch unlock. Otherwise use "Auto Open - manual loop".
 - Panic: "Stop ALL server auto". Use "Unload ZenX" before re-running.
 
-## 4. Attack on Titan Revolution (V6)
-Hub economy:
-- Host/join missions
-- Claim quests, battle pass and titles
-- Sell, shop buys, crates, gold upgrades, heal injuries
+## 4. Attack on Titan Revolution (V7)
+Rebuilt from scratch. Lobby tabs: LOBBY, REWARDS, GEAR, MARKET, ESP, SETTINGS. In a mission: MATCH, ESP, SETTINGS.
 
-V5 also adds an in-mission Combat auto farm.
+- **Auto farm (MATCH tab):** flies with your real ODM gear, slashes napes from behind and refills at the gas tanks. It rests at the HQ tanks when HP is low, escapes titan grabs, and can use Hand Grinder from your hotbar.
+- **Auto play (LOBBY tab):** hosts and starts a solo mission, votes Retry, and comes back to the lobby every few runs to upgrade. It can cycle through every map.
+- **Lobby:** host missions (auto pick: boosted map, best difficulty you can do), modifiers, auto heal injuries.
+- **Rewards:** quests, battle pass tiers, achievements and the daily login. It only claims what the game's own menus show as ready.
+- **Gear:** weapon upgrades (Gold; raises your potential), skill tree, hotbar fill, perks and perk enhancing.
+- **Market:** auto buy picked Perks/Progression rows with Gems or Shards, plus auto use of your own boost items.
+- **ESP:** titan napes in matches; players' level and "flagged" accounts.
 
 **Notes:**
-- Start in the hub. It doesn't follow you into a mission, so run the loader again inside the mission for Combat/ESP.
-- Combat needs an executor with actor support (`getactors`/`run_on_actor`). Without it, the tab shows "Engine unavailable" and the rest still works. **Say which executor** if Combat fails.
-- Claims are sent blind. "Nothing happened" can be normal if you weren't eligible.
-- No config saving, so toggles reset every run.
+- Everything is OFF at boot, except "reload the hub after teleports". **PANIC = End**, which turns everything off, that one included.
+- Settings are saved (`ZenX_AOT_settings.json` in your executor workspace). Delete that file to reset.
+- The hub follows you through teleports (lobby -> mission -> lobby), so you load it once. Turn the MATCH auto farm + grab escape on once in a match; they stay on through the loop.
+- Needs an executor with actor support (`getactors` + `run_on_actor`). Without it you only get ESP. **Say which executor** in reports.
+- Auto farm and auto play are **solo only**. Dying ends a solo mission.
+- It never spends Robux and never opens purchase prompts. Gold, Gems and Shards are only spent by the options you turn on, each with a "keep at least" slider.
+- Skill branch picks are permanent in the game (only the 999 Gem reset undoes them). The hub leaves them on "Don't choose" unless you change that.
 
 ## 5. Bee Swarm Simulator (0.0.19)
 Macro V3 on SeneX. It covers:
