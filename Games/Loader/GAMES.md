@@ -58,7 +58,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 29 | Steal An Egg | V6 | Stable |
 | 30 | The Lost Land | V2 | Stable (no GUI) |
 | 31 | Ultra Unfair | V2 | Stable |
-| 32 | Wanted | V0.2.7 | **Needs testing** (dropped-bag pickup) |
+| 32 | Wanted | V0.2.8 | **Needs testing** (incognito buy) |
 | 33 | Watch Number Go Up | V3 | Stable |
 | 34 | Wingblade Arena | V3 | Stable |
 | 35 | World // Zero | V3 | Stable |
@@ -457,7 +457,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 32. Wanted (V0.2.7)
+## 32. Wanted (V0.2.8)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -469,6 +469,12 @@ V0.2.7 adds:
 - **Quests first** (QUESTS tab, on by default): your picked missions go before every event.
 - The car is used more often on long trips, and it no longer parks up in the sky.
 - After a death it goes back for your dropped bag sooner, and sells first if the bag won't fit. A bag from before a crash or rejoin stays in the old server.
+
+V0.2.8 adds (all on the AUTO FARM tab):
+- **Missions only** (under Mode): it only does the stops your picked Sir B missions need, nothing else.
+- **Incognito from anywhere**: a "Buy incognito now" button and a "Keep incognito on" toggle that re-buys it when it runs out, farm on or off. If the game wants you at a Syndicate NPC, it flies there by itself. **Needs testing.**
+- **Car fix**: car trips no longer ride or park hundreds of studs up in the sky.
+- **Stuck in a car**: if the game's exit key is gone, the farm gets you out by itself, or press "Get out of the car".
 
 **Notes:**
 - Server hop reloads the tester build automatically.
