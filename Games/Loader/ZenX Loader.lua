@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V3"
+local LOADER_VERSION = "V4"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -164,6 +164,9 @@ local GAMES = {
 	[6067859303] = { "The Lost Land", {
 		{ "Main hub", forall = "Games/Misc/The Lost Land.lua" },
 	} },
+	[10768934591] = { "TrenchLine: Tower Defense", {
+		{ "Main hub", forall = "Games/Misc/TrenchLine.lua" },
+	} },
 	[4957566524] = { "Ultra Unfair", {
 		{ "Main hub", forall = "Games/Misc/Ultra Unfair.lua" },
 	} },
@@ -256,6 +259,8 @@ local PLACES = {
 	[107778070777162] = 10563114921,
 	-- The Lost Land
 	[17715563868] = 6067859303,
+	-- TrenchLine: Tower Defense (lobby, match)
+	[127959636828836] = 10768934591, [123751707515386] = 10768934591,
 	-- Ultra Unfair
 	[14339696091] = 4957566524,
 	-- Wanted

@@ -9,7 +9,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 
 - **No key or a wrong key:** nothing happens. That's intended, and it isn't a bug.
 - **Unsupported game:** you get a "This game is not supported" popup and a line in the F9 console.
-- **Hops:** hubs that reload themselves after a teleport (Break Your Bones, Gorilla Warfare, Hunt Giant Fish, Jujutsu: Zero raids, PS99, Route 06, Wanted, Watch Number Go Up, World // Zero) check for your tester key when they load. If it's there, the reload after a hop comes back as the **tester** build. Attack on Titan Revolution reloads itself too, through the public ZenX loader. Every other game needs a manual re-execute after a hop or rejoin.
+- **Hops:** hubs that reload themselves after a teleport (Break Your Bones, Gorilla Warfare, Hunt Giant Fish, Jujutsu: Zero raids, PS99, Route 06, Wanted, Watch Number Go Up, World // Zero) check for your tester key when they load. If it's there, the reload after a hop comes back as the **tester** build. Attack on Titan Revolution and TrenchLine reload themselves too, through the public ZenX loader. Every other game needs a manual re-execute after a hop or rejoin.
 - **Window after a hop (SeneX V3.7):** the menu comes back the way you left it: closed, minimised, and where it was on screen.
 - **Silent mode (SeneX V3.7):** Settings (gear) > Loading > **Silent mode (next load)**. From the next load on there is no splash, no window and no notifications; the script runs in the background. Press **End** to show the window; after that, hops keep it the way you have it until your next execute. In hubs where End is the panic key, that first press only shows the window and does not panic. Needs a keyboard.
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
@@ -57,11 +57,12 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 28 | Soul Hero | V5 | **Needs testing** |
 | 29 | Steal An Egg | V6 | Stable |
 | 30 | The Lost Land | V2 | Stable (no GUI) |
-| 31 | Ultra Unfair | V2 | Stable |
-| 32 | Wanted | V0.2.8 | **Needs testing** (incognito buy) |
-| 33 | Watch Number Go Up | V3 | Stable |
-| 34 | Wingblade Arena | V3 | Stable |
-| 35 | World // Zero | V3 | Stable |
+| 31 | TrenchLine: Tower Defense | V1 | **New, needs testing** |
+| 32 | Ultra Unfair | V2 | Stable |
+| 33 | Wanted | V0.2.8 | **Needs testing** (incognito buy) |
+| 34 | Watch Number Go Up | V3 | Stable |
+| 35 | Wingblade Arena | V3 | Stable |
+| 36 | World // Zero | V3 | Stable |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -445,7 +446,22 @@ Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink
 - Stop it with `_G.TLL_FARM = false`.
 - Status prints in F9 as `[TLL]` lines.
 
-## 31. Ultra Unfair (V2)
+## 31. TrenchLine: Tower Defense (V1)
+Tower defense autopilot. Tabs: MATCH, LOBBY, SETTINGS.
+- **MATCH:** auto place troops on the spots that cover the most road, auto upgrade (Balanced = always the cheapest next move), auto repair / revive, auto call-in, and IFVs pointed at the strongest zombie.
+- **Smart skip:** calls the next wave only when the field is almost clear. It turns off the game's own Auto-skip, which stacks waves and breaks the line around wave 22-24.
+- **Match end:** Start over (replay), back to base camp, or do nothing. In **Infinite** it can also leave at a set wave, or when the HQ is about to fall (Infinite keeps what you earned when you leave).
+- **LOBBY:** auto claim the daily login, quests, daily missions, match rewards, playtime and event rewards. Auto deploy steps onto the map pad you pick (solo).
+
+**Notes:**
+- Everything is OFF at boot, except "reload the hub after teleports". **PANIC = End**, which turns everything off, that one included.
+- The hub follows you lobby <-> match, so you load it once. For a farm loop: MATCH auto place + upgrade + smart skip, "When the match ends" = Start over or base camp, and LOBBY auto deploy.
+- Leaving Easy / Medium / Hard mid-match pays nothing, so the leave options only work in Infinite.
+- It plays with your match loadout. It never buys troops, perks or slots, and never opens Robux prompts. In a match it only spends the match cash (place, upgrade, repair).
+- Settings are saved in `ZenX_TrenchLine_settings.json` (executor workspace). Delete it to reset.
+- Say which map, mode and wave when you report.
+
+## 32. Ultra Unfair (V2)
 Covers:
 - Auto attack with the game's own input
 - Kill aura, float, clone summons
@@ -457,7 +473,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 32. Wanted (V0.2.8)
+## 33. Wanted (V0.2.8)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -481,7 +497,7 @@ V0.2.8 adds (all on the AUTO FARM tab):
 - Cargo jet, gas station safes and office PCs are beta. Report them separately.
 - When reporting, use **"Save incident snapshot now"**. Files go in `workspace/ZenX/Wanted`.
 
-## 33. Watch Number Go Up (V3)
+## 34. Watch Number Go Up (V3)
 Incremental farmer:
 - Runes and every upgrade tier
 - Prestige layers on timers
@@ -491,7 +507,7 @@ Incremental farmer:
 - Rejoin/Server Hop reload the tester build by themselves.
 - Use **Unload ZenX** (System tab) before re-executing.
 
-## 34. Wingblade Arena (V3)
+## 35. Wingblade Arena (V3)
 PvP spear arena:
 - Silent spear aim, aim assist, auto-block
 - Movement boosts, anti-knockback
@@ -506,7 +522,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 35. World // Zero (V3)
+## 36. World // Zero (V3)
 Covers:
 - Kill aura with the game's own attacks and skills
 - Dungeon loop (start, clear, chests, repeat/auto-level)
