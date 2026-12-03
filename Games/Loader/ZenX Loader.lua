@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V4"
+local LOADER_VERSION = "V5"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -62,7 +62,7 @@ end
 local SNIPER_HINT = "Set your getgenv().BoothSniper settings first (it spends diamonds), then run the loader again."
 
 -- GameId (universe) -> { name, { entries } [, quiet = true] }
--- jnkie = the public build that was already on jnkie (PS99 / FAF have their own public builds);
+-- jnkie = the public build that was already on jnkie (PS99 has its own public build);
 -- forall = the key-gated For-All build (needs Script__Key___ from the jnkie stub)
 local GAMES = {
 	[383310974] = { "Adopt Me!", {
@@ -102,7 +102,7 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/ERLC.lua" },
 	}, quiet = true },
 	[8243724761] = { "Farm a Fish", {
-		{ "Main hub", jnkie = "4b11a094ed5bdc4603772910eb707219dddea13fb1206c69ba29fee3356aed94" },
+		{ "Main hub", forall = "Games/FarmAFish/FarmAFish.lua" },
 	} },
 	[9551044479] = { "Final Swarm", {
 		{ "Main hub", forall = "Games/Misc/Final Swarm.lua" },
