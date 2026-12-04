@@ -32,7 +32,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 3 | Anime Warriors III | V0.4.4 | Stable |
 | 4 | Attack on Titan Revolution | V7 | New: auto farm + auto play, **needs testing** on other executors |
 | 5 | Bee Swarm Simulator | 0.0.19 | Stable |
-| 6 | Blade Ball | V0.7.2 | **Needs testing** |
+| 6 | Blade Ball | V1.0.3 | **Needs testing** |
 | 7 | Break Your Bones | V3 | Stable |
 | 8 | Catch And Tame | V3 | **Needs testing** |
 | 9 | Claw Fishing | V7 | **Needs testing** |
@@ -48,9 +48,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 19 | Jujutsu: Zero | V5 | Stable |
 | 20 | My Cafe | V2 | **Needs testing** |
 | 21 | Pay Your Debts! | V2 | **Needs testing** |
-| 22 | Pet Simulator 99 | V1.0 | Stable (Season Pass untested) |
+| 22 | Pet Simulator 99 | V1.1 | Stable (Season Pass + Halloween Games untested) |
 | 23 | Pop & Collect (Pop Bubbles) | V3 | Experimental |
-| 24 | Reeled | V6 | **Needs testing** |
+| 24 | Reeled | V8 | **Needs testing** |
 | 25 | RoWorld | V2 | **Needs testing** |
 | 26 | Route 06 | V3 | **Needs testing** |
 | 27 | Soul Eater: Resonance | V5 | Stable (Q dash experimental) |
@@ -142,11 +142,12 @@ Macro V3 on SeneX. It covers:
 - Hidden stickers are per account, so hopping won't find new ones on the same account.
 - Some travel is detectable and the game has server-side cheater flags. **Use an alt.**
 
-## 6. Blade Ball (V0.7.2)
+## 6. Blade Ball (V1.0.3)
 Auto parry with:
-- Pre-parry and clash spam
-- Target choice (mouse, farthest, closest, bounty...)
-- Curve shots and auto ability
+- 1v1 prediction, rhythm parry, close-range pre-parry and clash spam
+- Two-ball split and keep distance (these two walk you)
+- Target choice (mouse, farthest, closest, bounty...) and curve shots (experimental)
+- Auto ability: uses your ability to save you (Forcefield, Swap, Infinity...) or to attack, Freeze to break a clash
 - Lobby auto vote/claim
 
 **Notes:**
@@ -155,6 +156,8 @@ Auto parry with:
 - LOBBY auto vote/claim has kick history. **Alt only.**
 - Use the Training place to test parry timing.
 - The DEBUG tab has logging/recording for reports.
+- Everything starts OFF. "Parry the frozen ball" is untested.
+- If you get kicked, the hub saves `BladeBall_kick_<time>.json` in your executor's workspace folder. Send it with the report.
 
 ## 7. Break Your Bones (V3)
 Farms bone breaks (slam or slide-push) with auto cash-out. Also automates:
@@ -343,11 +346,12 @@ The game swings for you. The hub steers your aim at the best piggy cluster and a
 - You only need Auto Aim + Auto Start Run.
 - **Leave "Unlock destructive actions" OFF.** Rebirth, Bankruptcy and Next Cycle wipe cycle progress, and "All In" is a real gamble.
 
-## 22. Pet Simulator 99 (V1.0)
+## 22. Pet Simulator 99 (V1.1)
 Covers:
 - Zone farm and the Hatch Wars event
 - Enchants, potions, pets, items, keys
 - Quests (incl. auto accept for the 1 Day / 3 Day / 1 Week quest machines), rewards, minigames
+- Halloween Games tab (only shows inside the Halloween Games match; untested)
 
 **Notes:**
 - Re-runs itself after hops, so **don't** re-execute by hand.
@@ -363,18 +367,21 @@ Small helper with long-range drop collect, rapid fire multiplier, and a Stop & r
 - Wait until your weapon is ready, or you get "Weapon controller is not ready".
 - Report whether drops and kills actually **count** server-side.
 
-## 24. Reeled (V6)
+## 24. Reeled (V8)
 Covers:
-- Auto-cast fishing
-- Silent headshot aim to clear fish zones
+- Auto-cast fishing (insta cast, cast lock, no camera shake)
+- Silent headshot aim + auto fire, full-auto, zero recoil, fast reload
+- Auto farm with the best gun/rod per zone
 - Sell, ammo, upgrades, gear, claims
-- World events (Leviathan)
+- World events (Leviathan, Pirates Brew)
+- Halloween tab (Gravedigger, Reaper, candy crates). It only does something while that event is in the game.
 
 **Notes:**
 - Run it in the main game server, not the lobby.
 - **Say your executor.** Some executors need a special mode, which the hub picks automatically.
 - **Never press the death-screen Revive.** It costs Robux.
 - Auto refill ammo only works at the Ammo Box.
+- The menu shows up first. Buttons say "still loading" until the game has finished loading.
 
 ## 25. RoWorld (V2)
 Territory-conquest bot (Airfront maps):
