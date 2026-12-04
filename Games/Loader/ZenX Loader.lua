@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V5"
+local LOADER_VERSION = "V6"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -62,8 +62,10 @@ end
 local SNIPER_HINT = "Set your getgenv().BoothSniper settings first (it spends diamonds), then run the loader again."
 
 -- GameId (universe) -> { name, { entries } [, quiet = true] }
--- jnkie = the public build that was already on jnkie (PS99 has its own public build);
--- forall = the key-gated For-All build (needs Script__Key___ from the jnkie stub)
+-- forall = the key-gated For-All build (needs Script__Key___ from the jnkie stub).
+-- Every main hub loads from For-All (V6, 12-04: the 12 hubs that still loaded their old
+-- jnkie copy broke when those jnkie scripts were switched off). Only the booth snipers
+-- stay on jnkie: their free / VIP keys are jnkie keys.
 local GAMES = {
 	[383310974] = { "Adopt Me!", {
 		{ "Main hub", forall = "Games/Misc/Adopt Me.lua" },
@@ -72,7 +74,7 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/Anime Card Clash.lua" },
 	} },
 	[6409513651] = { "Anime Warriors III", {
-		{ "Main hub", jnkie = "49ed2b30735c5526699617d373a80e49f34504b13606b3d7a92b5746b0844f4c" },
+		{ "Main hub", forall = "Games/Misc/Anime Warriors 3.lua" },
 	} },
 	[4658598196] = { "Attack on Titan Revolution", {
 		{ "Main hub", forall = "Games/Misc/AOT.lua" },
@@ -81,22 +83,22 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/BSS.lua" },
 	} },
 	[4777817887] = { "Blade Ball", {
-		{ "Main hub", jnkie = "fedf295a2f84abafb65418aa0a71f1f4ee597a8bb43a93e7c8b586dded08b986" },
+		{ "Main hub", forall = "Games/Misc/Blade Ball.lua" },
 	} },
 	[7848646653] = { "Break Your Bones", {
-		{ "Main hub", jnkie = "56126cdb4bf8780cccc1accce25cc8ce193ef9d8ec9aaa1a999582da5ca748fb" },
+		{ "Main hub", forall = "Games/Misc/Break Your Bones.lua" },
 	} },
 	[9091133975] = { "Catch And Tame", {
 		{ "Main hub", forall = "Games/Misc/Catch And Tame.lua" },
 	} },
 	[10008606756] = { "Claw Fishing", {
-		{ "Main hub", jnkie = "5844c7e42cc423cdb45af7a7b41bee367ca0728b17f11dabdb2bb7d45b35fbcb" },
+		{ "Main hub", forall = "Games/Misc/Claw Fishing.lua" },
 	} },
 	[1831550657] = { "Creatures of Sonaria", {
 		{ "Main hub", forall = "Games/Misc/Creatures of Sonaria.lua" },
 	} },
 	[1202096104] = { "Driving Empire", {
-		{ "Main hub", jnkie = "c40fe1cd7698bc6bc8b1f96169a26d734c0ea64501fbafff675804f85d48d7cc" },
+		{ "Main hub", forall = "Games/Misc/Driving Empire.lua" },
 	} },
 	[903807016] = { "Emergency Response: Liberty County (ERLC)", {
 		{ "Main hub", forall = "Games/Misc/ERLC.lua" },
@@ -111,13 +113,13 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/Gorilla Warfare.lua" },
 	} },
 	[10200395747] = { "Grow a Garden 2", {
-		{ "Main hub", jnkie = "2d7044aa2160636f187a0fc3a14634598d613b62843cdf4648d083c43e092883" },
+		{ "Main hub", forall = "Games/Misc/Grow a Garden 2.lua" },
 	} },
 	[8108508529] = { "Hatch 1 Million Chickens", {
 		{ "Main hub", forall = "Games/Misc/Hatch 1 Million Chicken.lua" },
 	} },
 	[9195537400] = { "Hunt Giant Fish", {
-		{ "Main hub", jnkie = "f44981fb113b01734ec8ba04030a6fac2f740decab01e41407a1e0d3e1814661" },
+		{ "Main hub", forall = "Games/Misc/Hunt Giant Fish.lua" },
 	} },
 	[6760085372] = { "Jujutsu: Zero", {
 		{ "Main hub", forall = "Games/Misc/Jujutsu Zero.lua" },
@@ -129,7 +131,7 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/Pay Your Debts.lua" },
 	} },
 	[3317771874] = { "Pet Simulator 99", {
-		{ "Main hub", jnkie = "e3794d591ea2381618c0b576fad63d790dec2b7c2595f1a75982ce9c5ac945ab" },
+		{ "Main hub", forall = "Games/Misc/PS99.lua" },
 		{ "Booth Sniper", "trading plaza sniper, hops servers (free key)",
 			jnkie = "9de577cc4b8c88f3311b1383c0a9b60a3f4277c0cf12f1e4e4d6c1b73aa4376b",
 			ownKey = true, needs = sniperConfigured, hint = SNIPER_HINT },
@@ -141,7 +143,7 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/Pop Bubbles.lua" },
 	} },
 	[9511524806] = { "Reeled", {
-		{ "Main hub", jnkie = "e710ed5bddb18dfaa0942569e38c6b05433d02ab87b62d13cf15237533274aea" },
+		{ "Main hub", forall = "Games/Misc/Reeled.lua" },
 	} },
 	[7599404611] = { "Route 06", {
 		{ "Main hub", forall = "Games/Misc/Route 06.lua" },
@@ -159,7 +161,7 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/Soul Hero.lua" },
 	} },
 	[10563114921] = { "Steal An Egg", {
-		{ "Main hub", jnkie = "791d780fbc9ccd5a82d96ece343e46507044d32f034d2a593e727302aa193e3c" },
+		{ "Main hub", forall = "Games/Misc/Steal An Egg.lua" },
 	} },
 	[6067859303] = { "The Lost Land", {
 		{ "Main hub", forall = "Games/Misc/The Lost Land.lua" },
@@ -171,10 +173,10 @@ local GAMES = {
 		{ "Main hub", forall = "Games/Misc/Ultra Unfair.lua" },
 	} },
 	[4987856151] = { "Wanted", {
-		{ "Main hub", jnkie = "1428bef9d22c054dc9f7c2d63d9360e8f228fc2cba1dbe0fe4c648fa7e455aad" },
+		{ "Main hub", forall = "Games/Misc/Wanted.lua" },
 	} },
 	[9582636207] = { "Watch Number Go Up", {
-		{ "Main hub", jnkie = "f9426ecf52a3e3418af4b0e6c8f632d372cc1bba09b25781c428c0a50d7613d7" },
+		{ "Main hub", forall = "Games/Misc/watch numbers go up.lua" },
 	} },
 	[10509003146] = { "Wingblade Arena", {
 		{ "Main hub", forall = "Games/Misc/Wingblade Arena.lua" },
@@ -304,6 +306,9 @@ local function run(e, gameName)
 	local ok, body = pcall(game.HttpGet, game, url)
 	if not ok or type(body) ~= "string" or #body == 0 then
 		done()
+		if e.jnkie then
+			return notify(e[1] .. " is hosted on jnkie and jnkie did not send it. Try again later.")
+		end
 		return notify("Could not download " .. e[1] .. " for " .. gameName .. ". Try again in a bit.")
 	end
 	local fn, err = loadstring(body)
