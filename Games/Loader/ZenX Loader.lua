@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V6"
+local LOADER_VERSION = "V7"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -188,7 +188,9 @@ local GAMES = {
 
 -- other universes that use a game's scripts
 local ALIAS = {
-	[9753559254] = 4777817887,   -- Blade Ball place 101792363513541
+	[9753559254] = 4777817887,   -- Blade Ball: March Battles (place 101792363513541)
+	[6706783149] = 4777817887,   -- Blade Ball Event (places 130710618219168, 97797226605681)
+	[6894451805] = 4777817887,   -- Blade League (place 80316691895873)
 }
 
 -- PlaceId -> GameId, for when GameId reads 0 (tester loader + old jnkie loader places)
@@ -207,6 +209,7 @@ local PLACES = {
 	[13772394625] = 4777817887, [15144787112] = 4777817887, [15185247558] = 4777817887,
 	[15234596844] = 4777817887, [16281300371] = 4777817887, [16456370330] = 4777817887,
 	[16581648071] = 4777817887, [97204747083036] = 4777817887, [101792363513541] = 4777817887,
+	[130710618219168] = 4777817887, [97797226605681] = 4777817887, [80316691895873] = 4777817887,
 	-- Break Your Bones
 	[123821081589134] = 7848646653,
 	-- Catch And Tame

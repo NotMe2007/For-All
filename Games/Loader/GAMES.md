@@ -32,7 +32,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 3 | Anime Warriors III | V0.4.4 | Stable |
 | 4 | Attack on Titan Revolution | V7 | New: auto farm + auto play, **needs testing** on other executors |
 | 5 | Bee Swarm Simulator | 0.0.19 | Stable |
-| 6 | Blade Ball | V1.0.3 | **Needs testing** |
+| 6 | Blade Ball | V1.0.4 | **Needs testing** |
 | 7 | Break Your Bones | V3 | Stable |
 | 8 | Catch And Tame | V3 | **Needs testing** |
 | 9 | Claw Fishing | V7 | **Needs testing** |
@@ -142,7 +142,7 @@ Macro V3 on SeneX. It covers:
 - Hidden stickers are per account, so hopping won't find new ones on the same account.
 - Some travel is detectable and the game has server-side cheater flags. **Use an alt.**
 
-## 6. Blade Ball (V1.0.3)
+## 6. Blade Ball (V1.0.4)
 Auto parry with:
 - 1v1 prediction, rhythm parry, close-range pre-parry and clash spam
 - Two-ball split and keep distance (these two walk you)
@@ -157,6 +157,7 @@ Auto parry with:
 - Use the Training place to test parry timing.
 - The DEBUG tab has logging/recording for reports.
 - Everything starts OFF. "Parry the frozen ball" is untested.
+- Works in every Blade Ball experience: the main game, March Battles (50 players), Blade Ball Event and Blade League. Before V1.0.4 the last three said "Wrong game". Auto parry stays idle in Soccer / Hovergoal rounds (goal targets are not supported yet), so in Blade League it may do nothing.
 - If you get kicked, the hub saves `BladeBall_kick_<time>.json` in your executor's workspace folder. Send it with the report.
 
 ## 7. Break Your Bones (V3)
