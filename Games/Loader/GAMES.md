@@ -63,7 +63,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 33 | Wanted | V0.2.9 | **Needs testing** (incognito buy) |
 | 34 | Watch Number Go Up | V3 | Stable |
 | 35 | Wingblade Arena | V4 | Stable |
-| 36 | World // Zero | V3 | Stable |
+| 36 | World // Zero | V5 | **Public testing** (big update: towers + Infinite Tower, boss dodging, gear and pet tools) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -535,14 +535,20 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 36. World // Zero (V3)
+## 36. World // Zero (V5, public testing)
 Covers:
-- Kill aura with the game's own attacks and skills
-- Dungeon loop (start, clear, chests, repeat/auto-level)
-- Quest claiming and gear management
+- Kill aura with the game's own attacks and skills, and dodging of boss attacks
+- Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
+- Towers, including the Infinite Tower (endless: a run ends at the death and the next one starts)
+- Quests, codes, battle pass and Collection Book claims
+- Gear: auto equip, gold-only upgrades, bank storing, auto sell by your rules
+- Pets: hatching, auto equip, auto sell below a kept rarity
 
 **Notes:**
-- Start in a world hub (e.g. Crescent Cove).
-- With "Re-run after a dungeon teleport" on, dungeon teleports reload the tester build.
-- Gear auto-clear deletes or sells items. Keep **"Preview only" ON** first.
-- "Direct wire" attack is UNTESTED. Leave it off unless asked.
+- Start in a world hub (e.g. Crescent Cove) or inside a supported dungeon.
+- A dungeon the script has no plan for yet: Auto Dungeon switches itself off and tells you. Play that one by hand.
+- With "Re-run after a dungeon teleport" on, dungeon teleports reload the hub by themselves.
+- Auto sell and pet selling remove items for gold. Locked, favourited, worn and upgraded items are always kept, but check your rules before you turn them on.
+- It never spends crystals or Robux (upgrades are gold only).
+- "Send the attack myself" (direct wire) is off by default.
+- The Guild Hub's baby boarwolves are skipped (they can't be killed).
