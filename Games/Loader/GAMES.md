@@ -40,7 +40,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 10 | Creatures of Sonaria | V0.7.7 | Stable |
 | 11 | Driving Empire | V6 | **Needs testing** |
 | 12 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
-| 13 | Farm a Fish | V2.5.1.2 | Stable (public build) |
+| 13 | Farm a Fish | V2.5.1.3 | Stable (public build) |
 | 14 | Final Swarm | V5 | Stable |
 | 15 | Gorilla Warfare (Survive a Million Monkeys) | V7 | **Needs testing** (11-27 game update) |
 | 16 | Grow a Garden 2 | V0.1.5 | Stable |
@@ -235,7 +235,7 @@ New build, nothing has been played in-game yet. Tabs:
 - Config: `workspace/ZenX_Studio/ERLC`. Delete it to reset.
 - Executor needs `getconnections`, `debug.getupvalue(s)` and `Drawing` (ESP + FOV circle).
 
-## 13. Farm a Fish (V2.5.1.2, public build)
+## 13. Farm a Fish (V2.5.1.3, public build)
 Autopilot that:
 - Farms, buys, crafts
 - Feeds and mutates pets
@@ -248,6 +248,8 @@ Plus shop restock tools, event automation and your own Discord webhook. V2.5.1.0
 - Auto Buy #1 Value/Sec Bait now buys the best bait you can afford
 
 V2.5.1.1 fixes "The Paper event isn't live.": the book and Mr Paper count as live for as long as they stand in the world.
+
+V2.5.1.3: the shop stock report is only sent when the stock changes (a restock, or a merchant arriving or leaving), not every minute.
 
 **Notes:**
 - Workspace folder `ZenX_Studio/Farm a Fish` holds the configs (an old `MentalHubFAF` folder is imported once). Delete it to get a fresh config.
