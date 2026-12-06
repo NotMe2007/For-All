@@ -50,7 +50,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 20 | My Cafe | V2 | **Needs testing** |
 | 21 | Pay Your Debts! | V3 | **Needs testing** |
 | 22 | Pet Simulator 99 | V1.2 | Stable (Season Pass + Halloween Games untested) |
-| 23 | Pop & Collect (Pop Bubbles) | V4 | Experimental |
+| 23 | Pop & Collect (Pop Bubbles) | V5 | Public build (fix: auto attack really throws now) |
 | 24 | Reeled | V9 | **Needs testing** |
 | 25 | RoWorld | V3 | **Needs testing** |
 | 26 | Route 06 | V4 | **Needs testing** |
@@ -364,12 +364,21 @@ Covers:
 - If the HUD vanishes after a minigame, use **Minigames > Fix HUD**.
 - Config folder: `workspace/ZenX`.
 
-## 23. Pop & Collect / Pop Bubbles (experimental)
-Small helper with long-range drop collect, rapid fire multiplier, and a Stop & restore button.
+## 23. Pop & Collect / Pop Bubbles (V5, public build)
+Covers:
+- Auto attack: keeps the game's own Auto Attack on, 360 auto attack (hits bubbles all around you, not only where the camera looks) and fast auto attack (fire rate slider)
+- Collect range for cash / gems / essence drops
+- Progress: auto best island, auto unlock the next zone (breaks the seal once you are strong enough), auto upgrade, auto rebirth, auto perk points
+- Pets: auto equip best bubblets / pets / weapon, auto level up bubblets, auto hatch (keeps a gem reserve you set)
+- Rewards: daily, playtime, offline earnings, free spins, objectives, daily missions
+- Boss: auto join, shockwave immunity, auto dodge (bombs, charge, implosion dome, inhale)
 
 **Notes:**
-- Wait until your weapon is ready, or you get "Weapon controller is not ready".
-- Report whether drops and kills actually **count** server-side.
+- Everything is OFF when it loads. End = PANIC (everything off).
+- New in V5: Auto Attack really throws now (before, it only switched the game's setting on and nothing threw until a rejoin). If it still does not throw, report it with your executor name.
+- Fire rate above ~2x: the server throws the extra hits away. 1.5x is the sweet spot.
+- Boss HP is server-side: there is no god mode, the dodge does the work.
+- It never spends Robux and does not unlock gamepass features (Auto Target, Auto Collect).
 
 ## 24. Reeled (V9)
 Covers:
