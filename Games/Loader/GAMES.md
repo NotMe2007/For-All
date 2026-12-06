@@ -63,7 +63,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 33 | Wanted | V0.2.9 | **Needs testing** (incognito buy) |
 | 34 | Watch Number Go Up | V3 | Stable |
 | 35 | Wingblade Arena | V4 | Stable |
-| 36 | World // Zero | V5 | **Public testing** (big update: towers + Infinite Tower, boss dodging, gear and pet tools) |
+| 36 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -535,7 +535,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 36. World // Zero (V5, public testing)
+## 36. World // Zero (V6, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
@@ -543,6 +543,10 @@ Covers:
 - Quests, codes, battle pass and Collection Book claims
 - Gear: auto equip, gold-only upgrades, bank storing, auto sell by your rules
 - Pets: hatching, auto equip, auto sell below a kept rarity
+- PARTY tab: a leader waits for 2-6 friends before it starts; members join or follow the leader by themselves
+- Game-menu buttons (Settings): Hub, Bank, Upgrade / Transmog and Pet Fuse (plus Sell, Storage, Charms) in the game's own menu, handy on mobile
+- Your switches stay as you left them after a server hop
+- Nightmare dungeons (the 3 rotating slots); Treasure Hunt is skipped
 
 **Notes:**
 - Start in a world hub (e.g. Crescent Cove) or inside a supported dungeon.
@@ -552,3 +556,4 @@ Covers:
 - It never spends crystals or Robux (upgrades are gold only).
 - "Send the attack myself" (direct wire) is off by default.
 - The Guild Hub's baby boarwolves are skipped (they can't be killed).
+- Party: friends only by default. The leader only starts with the whole party there; members never start or hop on their own and follow the leader's choice after a run. Party play is new: report anything odd.
