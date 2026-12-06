@@ -41,7 +41,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 11 | Creatures of Sonaria | V0.7.7 | Stable |
 | 12 | Driving Empire | V6 | **Needs testing** |
 | 13 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
-| 14 | Farm a Fish | V2.5.1.3 | Stable (public build) |
+| 14 | Farm a Fish | V2.5.1.4 | Stable (public build) |
 | 15 | Final Swarm | V5 | Stable |
 | 16 | Gorilla Warfare (Survive a Million Monkeys) | V7 | **Needs testing** (11-27 game update) |
 | 17 | Grow a Garden 2 | V0.1.5 | Stable |
@@ -253,7 +253,7 @@ New build, nothing has been played in-game yet. Tabs:
 - Config: `workspace/ZenX_Studio/ERLC`. Delete it to reset.
 - Executor needs `getconnections`, `debug.getupvalue(s)` and `Drawing` (ESP + FOV circle).
 
-## 14. Farm a Fish (V2.5.1.3, public build)
+## 14. Farm a Fish (V2.5.1.4, public build)
 Autopilot that:
 - Farms, buys, crafts
 - Feeds and mutates pets
@@ -268,6 +268,14 @@ Plus shop restock tools, event automation and your own Discord webhook. V2.5.1.0
 V2.5.1.1 fixes "The Paper event isn't live.": the book and Mr Paper count as live for as long as they stand in the world.
 
 V2.5.1.3: the shop stock report is only sent when the stock changes (a restock, or a merchant arriving or leaving), not every minute.
+
+V2.5.1.4 (Christmas update, 12-06), Event tab:
+- Auto Feed Santa: gives him your Christmas-mutated fish (a gift every 100 points), off by default
+- Auto Open Santa Gifts: opens the gifts under the tree (Santa stops at 10 unopened)
+- Auto Claim Advent Gift: today's free advent gift after 10 min of play (Dec 5-25, missed days are never bought)
+- Auto Feed Elf: ready for when the Elf shows up, off by default
+- Fixed: "Lock Only Fish Worth At Least" crashed with "base out of range"
+- Fallback prices match the game again (prices doubled back up)
 
 **Notes:**
 - Workspace folder `ZenX_Studio/Farm a Fish` holds the configs (an old `MentalHubFAF` folder is imported once). Delete it to get a fresh config.
