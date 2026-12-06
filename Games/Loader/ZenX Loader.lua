@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V7"
+local LOADER_VERSION = "V8"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -78,6 +78,9 @@ local GAMES = {
 	} },
 	[4658598196] = { "Attack on Titan Revolution", {
 		{ "Main hub", forall = "Games/Misc/AOT.lua" },
+	} },
+	[2619619496] = { "BedWars", {
+		{ "Vape V4 (revived)", forall = "Games/Misc/BedWars Vape.lua" },
 	} },
 	[601130232] = { "Bee Swarm Simulator", {
 		{ "Main hub", forall = "Games/Misc/BSS.lua" },
@@ -203,6 +206,8 @@ local PLACES = {
 	[18923620224] = 6409513651,
 	-- Attack on Titan Revolution
 	[13379208636] = 4658598196, [13379349730] = 4658598196,
+	-- BedWars (lobby, match, mega, micro)
+	[6872265039] = 2619619496, [6872274481] = 2619619496, [8444591321] = 2619619496, [8560631822] = 2619619496,
 	-- Bee Swarm Simulator
 	[1537690962] = 601130232,
 	-- Blade Ball
