@@ -60,7 +60,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 30 | The Lost Land | V2 | Stable (no GUI) |
 | 31 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 32 | Ultra Unfair | V3 | Stable |
-| 33 | Wanted | V0.2.9 | **Needs testing** (incognito buy) |
+| 33 | Wanted | V0.3.0 | Public build, **needs testing** (new: auto reset after a Sir B sale, auto arrest for police) |
 | 34 | Watch Number Go Up | V3 | Stable |
 | 35 | Wingblade Arena | V4 | Stable |
 | 36 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
@@ -495,7 +495,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 33. Wanted (V0.2.9)
+## 33. Wanted (V0.3.0)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -513,6 +513,10 @@ V0.2.8 adds (all on the AUTO FARM tab):
 - **Incognito from anywhere**: a "Buy incognito now" button and a "Keep incognito on" toggle that re-buys it when it runs out, farm on or off. If the game wants you at a Syndicate NPC, it flies there by itself. **Needs testing.**
 - **Car fix**: car trips no longer ride or park hundreds of studs up in the sky.
 - **Stuck in a car**: if the game's exit key is gone, the farm gets you out by itself, or press "Get out of the car".
+
+V0.3.0 adds (both on the AUTO FARM tab, both **need testing**):
+- **Auto reset after a Sir B sale** (under Selling, off by default): once Sir B buys your bag, it resets you so you respawn at Bayview next to Ofy instead of flying all the way back. Not for the Syndicate (your spawn is already next to Sir B). It skips the reset, and says why, if anything is left in the bag, if you would lose carried tools, at 3+ stars, or when a Sir B mission is next. A second switch resets even if you lose carried tools (they are gone for good, Restore Items costs Robux).
+- **Auto arrest** (right under Mode): with Mode on Police payroll and Auto farm on, it hunts wanted criminals and takes out a loaded gun by itself. Its settings stay in the SILENT AIM tab.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
