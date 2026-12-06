@@ -33,7 +33,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 3 | Anime Warriors III | V0.4.5 | Stable |
 | 4 | Attack on Titan Revolution | V8 | New: auto farm + auto play, **needs testing** on other executors |
 | 5 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
-| 6 | Bee Swarm Simulator | 0.0.19 | Stable |
+| 6 | Bee Swarm Simulator | 0.0.25 | **Needs testing** (new: Progress tab, Configuration tab, mob kiting, Walk Speed) |
 | 7 | Blade Ball | V1.0.5 | **Needs testing** |
 | 8 | Break Your Bones | V4 | Stable |
 | 9 | Catch And Tame | V4 | **Needs testing** |
@@ -50,7 +50,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 20 | Jujutsu: Zero | V6 | Stable |
 | 21 | My Cafe | V2 | **Needs testing** |
 | 22 | Pay Your Debts! | V3 | **Needs testing** |
-| 23 | Pet Simulator 99 | V1.2 | Stable (Season Pass + Halloween Games untested) |
+| 23 | Pet Simulator 99 | V1.4 | **Needs testing** (new: Mystery Store tab; Gumball + Auto Enter untested) |
 | 24 | Pop & Collect (Pop Bubbles) | V5 | Public build (fix: auto attack really throws now) |
 | 25 | Reeled | V9 | **Needs testing** |
 | 26 | RoWorld | V3 | **Needs testing** |
@@ -148,12 +148,16 @@ An unofficial BedWars revival of 7GrandDad's Vape V4: the classic Vape GUI and m
 - AutoBank needs you within ~20 studs of your personal chest: the game refuses chest moves from further away.
 - New in the ZenX loader: report anything broken with the module name.
 
-## 6. Bee Swarm Simulator (0.0.19)
+## 6. Bee Swarm Simulator (0.0.25)
 Macro V3 on SeneX. It covers:
 - Field farming with auto convert
 - Quests, planters, bosses/Vicious Bee
 - Hive/royal jelly, blender, stickers, amulets
 - Server hop and your own Discord webhook
+- **New:** Progress tab (Auto Progress runs a fresh account's first hours: codes, bear quests, eggs, Jar/Clippers/Canister, badge fields)
+- **New:** Configuration tab (named configs, autoload, Unload Script). Old saved settings are imported once
+- **New:** mobs in your field are kited and killed before farming; Walk Speed switch in Settings (off by default)
+- Home > Changelog lists every change since 0.0.19
 
 **Notes:**
 - Config: `workspace/macrov3/`. Delete the folder to reset.
@@ -376,12 +380,14 @@ The game swings for you. The hub steers your aim at the best piggy cluster and a
 - You only need Auto Aim + Auto Start Run.
 - **Leave "Unlock destructive actions" OFF.** Rebirth, Bankruptcy and Next Cycle wipe cycle progress, and "All In" is a real gamble.
 
-## 23. Pet Simulator 99 (V1.2)
+## 23. Pet Simulator 99 (V1.4)
 Covers:
-- Zone farm and the Hatch Wars event
+- **New:** Mystery Store tab (event): auto enter, farm, stock booth, store levels + upgrades + decor, combine boxes, Bulk Buyer sales, rainbow chests, Gumball crank, Season Pass. Gumball and Auto Enter are untested
+- Zone farm
 - Enchants, potions, pets, items, keys
 - Quests (incl. auto accept for the 1 Day / 3 Day / 1 Week quest machines), rewards, minigames
-- Halloween Games tab (only shows inside the Halloween Games match; untested)
+- Secret Rooms, Fishing, Digsite, Flower Garden, Chest Raid, Claw Machine tabs
+- V1.4 fixes number boxes that errored when you typed a value (public build only)
 
 **Notes:**
 - Re-runs itself after hops, so **don't** re-execute by hand.
