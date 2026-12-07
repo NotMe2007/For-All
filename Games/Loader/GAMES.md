@@ -62,7 +62,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 32 | The Lost Land | V2 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 34 | Ultra Unfair | V3 | Stable |
-| 35 | Wanted | V0.3.1 | Public build, **needs testing** (7 Dec game update: travel speed is 70 now, the server pulls you back above ~77) |
+| 35 | Wanted | V0.3.2 | Public build, **needs testing** (7 Dec game update: travel speed is 70 now, the server pulls you back above ~77. V0.3.2: car trips up to 1.5x the car's top speed) |
 | 36 | Watch Number Go Up | V3 | Stable |
 | 37 | Wingblade Arena | V4 | Stable |
 | 38 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
@@ -550,7 +550,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 35. Wanted (V0.3.1)
+## 35. Wanted (V0.3.2)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -577,6 +577,12 @@ V0.3.1 (7 Dec game update):
 - The server now puts you back when you fly faster than about 77 studs/s (90 and 120 were fine before the update). **Travel speed** and **Long-trip speed** are 70 now and both sliders stop at 75. A speed you saved before the update loads as 70.
 - In testing 70 had no pull-backs. 75 gets pulled back now and then, and the hub slows down by itself for 20 s when that happens.
 - **Car trips** are not affected. Re-tested on 7 Dec from 60 up to 220 studs/s (a Camaro at its own top speed, 4,900-stud drives and a farm run with 8 car trips): no pull-backs. Cars faster than 220 were not tested. If a faster car gets pulled back, report it.
+
+V0.3.2 (car trips, AUTO FARM tab):
+- **Fix**: the hub did not know which of your cars was parked next to you. Now it does, so on a long trip it swaps to your faster car when that saves time.
+- **Faster car trips**: "Car trip speed" goes up to 400 now (it was 200). Turn **"Car trips: drive at the car's top speed"** off and set the slider: the car is driven at that speed, up to 1.5x its own top speed (Camaro 330, Charger 312). With the toggle on (the default) nothing changes: the car drives at its own top speed.
+- Tested on 7 Dec with a Camaro and a Charger on 4,900-stud drives: no pull-backs at 1.5x. At about 2x the game sets the car back to where it was a second before (no flag, no stars), so 1.5x is the limit. Cars with a top speed over 220 were not tested. If your car gets set back, report it with the car's name and the speed.
+- A wrecked car is left where it is and a fresh one is spawned.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
