@@ -45,7 +45,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 15 | Final Swarm | V5 | Stable |
 | 16 | Gorilla Warfare (Survive a Million Monkeys) | V7 | **Needs testing** (11-27 game update) |
 | 17 | Grow a Garden 2 | V0.1.5 | Stable |
-| 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V2 | **Needs testing** (12-07 game update) |
+| 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V1 (ZenX Studio rebuild) | **Needs testing** (new hub 12-07) |
 | 19 | Hunt Giant Fish | V6 | **Needs testing** |
 | 20 | Illegal Soccer | V2 | **New, needs testing** |
 | 21 | Jujutsu: Zero | V6 | Stable |
@@ -328,17 +328,22 @@ Covers:
 - Config: `workspace/ZenX/GrowAGarden2`. Delete it to reset.
 - Say whether "Only sell during market boost" / Double-or-Nothing were on when reporting coin issues.
 
-## 18. Hatch 99 Chickens (V2)
-The game was renamed from Hatch 1 Million Chickens. Full farm:
-- Auto click and upgrades, eggs and crates
-- Ship, prestige/ascend
-- Event quests and rewards
+## 18. Hatch 99 Chickens (V1)
+New ZenX Studio hub (SeneX UI), rebuilt from scratch. Everything runs through one scheduler, so features never fight over your character: the obby (Suspicious Tiles) is never pulled away mid-run.
+- Smart auto click (upgrades when the coops are full), click helper, auto buy buildings, main + sub upgrades
+- Coop / duplicator crates, refine, giant eggs, mutate, ship, foxes
+- Suspicious Tiles (Hard/Easy), robot chickens, falling stars + empower, Chicken Roller, Egg Rain, King Cluck, global event info
+- Prestige, skill tree, ascend, Golden Ascend + Golden Tree
+- Statues (buy / place / upgrade), bio lab, crafting, Play Time shop + cosmetics
+- Playtime chest, daily, quests, weekly challenges, achievements, free Forever Pack items, group reward
+- Walkspeed, jump, fly, noclip, teleports, performance mode
 
 **Notes:**
-- Uses the stock Rayfield UI, not SeneX. If the GUI fails, report the console error.
-- Config: `workspace/MentalHub`. Delete it to reset.
-- **Leave "Auto Gift Items to Player" OFF.** It gives your items away.
-- V2 (12-07 game update): the game swapped its E prompts for a new interact system. Crate pickup, robot chickens, prestige statue, ascend and playtime chest now use it. The hub no longer presses E for you. If one of those stops working, report which one.
+- Config: SeneX Configuration tab (ZenX_Config). Everything starts OFF except Anti-AFK.
+- Roblox now rejoins the same server after 20 min idle. With Anti-AFK on the hub reloads itself and turns your toggles back on.
+- A teleport button pauses the auto jobs for 60 s so you stay there (Plot button = back now).
+- **Leave the gift toggles OFF** unless you mean it. They give your items away and are never saved.
+- End key = PANIC (everything off).
 
 ## 19. Hunt Giant Fish (V6)
 Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses, sells/keeps catches, buys upgrades and claims every free reward.
