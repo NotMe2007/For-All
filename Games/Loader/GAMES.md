@@ -45,7 +45,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 15 | Final Swarm | V5 | Stable |
 | 16 | Gorilla Warfare (Survive a Million Monkeys) | V7 | **Needs testing** (11-27 game update) |
 | 17 | Grow a Garden 2 | V0.1.5 | Stable |
-| 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V1 (ZenX Studio rebuild) | **Needs testing** (new hub 12-07) |
+| 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V2 (anti-AFK rework) | **Needs testing** (new hub 12-07) |
 | 19 | Hunt Giant Fish | V6 | **Needs testing** |
 | 20 | Illegal Soccer | V2 | **New, needs testing** |
 | 21 | Jujutsu: Zero | V6 | Stable |
@@ -328,7 +328,7 @@ Covers:
 - Config: `workspace/ZenX/GrowAGarden2`. Delete it to reset.
 - Say whether "Only sell during market boost" / Double-or-Nothing were on when reporting coin issues.
 
-## 18. Hatch 99 Chickens (V1)
+## 18. Hatch 99 Chickens (V2)
 New ZenX Studio hub (SeneX UI), rebuilt from scratch. Everything runs through one scheduler, so features never fight over your character: the obby (Suspicious Tiles) is never pulled away mid-run.
 - Smart auto click (upgrades when the coops are full), click helper, auto buy buildings, main + sub upgrades
 - Coop / duplicator crates, refine, giant eggs, mutate, ship, foxes
@@ -340,7 +340,7 @@ New ZenX Studio hub (SeneX UI), rebuilt from scratch. Everything runs through on
 
 **Notes:**
 - Config: SeneX Configuration tab (ZenX_Config). Everything starts OFF except Anti-AFK.
-- Roblox now rejoins the same server after 20 min idle. With Anti-AFK on the hub reloads itself and turns your toggles back on.
+- Roblox now rejoins the same server 20 min after your last real input. No script can stop that (tested: VirtualUser, fake keys/mouse, Idled tricks all fail). With Anti-AFK on the hub reloads itself ~5 s after the rejoin with your toggles back on, and the obby / robot quest wait until after it instead of getting cut off. The Status box shows when it is due.
 - A teleport button pauses the auto jobs for 60 s so you stay there (Plot button = back now).
 - **Leave the gift toggles OFF** unless you mean it. They give your items away and are never saved.
 - End key = PANIC (everything off).
