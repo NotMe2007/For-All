@@ -14,7 +14,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 - **Silent mode (SeneX V3.7):** Settings (gear) > Loading > **Silent mode (next load)**. From the next load on there is no splash, no window and no notifications; the script runs in the background. Press **End** to show the window; after that, hops keep it the way you have it until your next execute. In hubs where End is the panic key, that first press only shows the window and does not panic. Needs a keyboard.
 - **Error reports (SeneX V3.9):** when a hub feature breaks, the hub sends the error to ZenX so we can fix it: the message, which feature, and the script / SeneX / executor version. Usernames, display names, user ids, the server id, keys, webhooks, cookies, emails and IPs are removed on your PC before anything is sent. If you linked Discord in SeneX (Settings > Discord), your Discord id is attached so a support ticket can find your reports. Each error is sent once per PC. Turn it off in Settings (gear) > **Error reports**.
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
-- **Your report:** the loader prints `[ZenX tester V9] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
+- **Your report:** the loader prints `[ZenX tester V10] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
 - **Script version:** shown in the hub window title or on its Info/Settings tab.
 
 ## Before you report anything
@@ -47,24 +47,25 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 17 | Grow a Garden 2 | V0.1.5 | Stable |
 | 18 | Hatch 1 Million Chickens | (title only) | Stable |
 | 19 | Hunt Giant Fish | V6 | **Needs testing** |
-| 20 | Jujutsu: Zero | V6 | Stable |
-| 21 | My Cafe | V2 | **Needs testing** |
-| 22 | Pay Your Debts! | V3 | **Needs testing** |
-| 23 | Pet Simulator 99 | V1.4 | **Needs testing** (new: Mystery Store tab; Gumball + Auto Enter untested) |
-| 24 | Pop & Collect (Pop Bubbles) | V5 | Public build (fix: auto attack really throws now) |
-| 25 | Reeled | V9 | **Needs testing** |
-| 26 | RoWorld | V3 | **Needs testing** |
-| 27 | Route 06 | V4 | **Needs testing** |
-| 28 | Soul Eater: Resonance | V6 | Stable (Q dash experimental) |
-| 29 | Soul Hero | V6 | **Needs testing** |
-| 30 | Steal An Egg | V7 | Stable |
-| 31 | The Lost Land | V2 | Stable (no GUI) |
-| 32 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
-| 33 | Ultra Unfair | V3 | Stable |
-| 34 | Wanted | V0.3.0 | Public build, **needs testing** (new: auto reset after a Sir B sale, auto arrest for police) |
-| 35 | Watch Number Go Up | V3 | Stable |
-| 36 | Wingblade Arena | V4 | Stable |
-| 37 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
+| 20 | Illegal Soccer | V2 | **New, needs testing** |
+| 21 | Jujutsu: Zero | V6 | Stable |
+| 22 | My Cafe | V2 | **Needs testing** |
+| 23 | Pay Your Debts! | V3 | **Needs testing** |
+| 24 | Pet Simulator 99 | V1.4 | **Needs testing** (new: Mystery Store tab; Gumball + Auto Enter untested) |
+| 25 | Pop & Collect (Pop Bubbles) | V5 | Public build (fix: auto attack really throws now) |
+| 26 | Reeled | V9 | **Needs testing** |
+| 27 | RoWorld | V3 | **Needs testing** |
+| 28 | Route 06 | V4 | **Needs testing** |
+| 29 | Soul Eater: Resonance | V6 | Stable (Q dash experimental) |
+| 30 | Soul Hero | V6 | **Needs testing** |
+| 31 | Steal An Egg | V7 | Stable |
+| 32 | The Lost Land | V2 | Stable (no GUI) |
+| 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
+| 34 | Ultra Unfair | V3 | Stable |
+| 35 | Wanted | V0.3.0 | Public build, **needs testing** (new: auto reset after a Sir B sale, auto arrest for police) |
+| 36 | Watch Number Go Up | V3 | Stable |
+| 37 | Wingblade Arena | V4 | Stable |
+| 38 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -346,7 +347,23 @@ Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses
 - Executor needs `queue_on_teleport`, `readfile`/`writefile` and `debug.getupvalue`.
 - If the hub draws over the game's start screen, report it.
 
-## 20. Jujutsu: Zero (V6)
+## 20. Illegal Soccer (V2)
+4v4 soccer autopilot + combat helpers. Tabs: AUTOPLAY, BALL, DEFENSE, ANTI, ITEMS, VISUALS, MATCH, SETTINGS.
+- **AUTOPLAY:** plays the match for you: chases the ball, dribbles round blockers, shoots from a good angle, passes when pressured, calls for the ball, tackles, and keeps goal when the game makes you GK.
+- **BALL:** auto shoot (range, power, aim away from keeper / center / random corner), auto pass, auto call for pass.
+- **DEFENSE:** auto tackle (slides into the carrier), auto kick players (charged kick, carrier only option), auto dodge (dribble away from kicks / slides), auto goalkeeper (position, dive, clear).
+- **ANTI:** anti knockback with a "Knockback taken" slider (0% = kicks don't push you), anti oil trip and anti landmine (bends your movement around enemy oil / mines, also while you play yourself), walk around barricades, hazard ESP.
+- **ITEMS / VISUALS / MATCH:** auto use items on the enemy carrier, auto collect boxes, ball + player ESP, auto join (team pick), anti-AFK, infinite stamina.
+
+**Notes:**
+- Everything is OFF at boot. **PANIC = End**. Sliders and dropdowns are saved in the Configuration tab; toggles are not.
+- Casual matches only. **Don't use it in Ranked** (separate anticheat + ban waves).
+- Ragdoll, stun and freeze are timed by the server; the ANTI tab can't skip them (a tackle still ragdolls you). Anti knockback stops the push from kicks.
+- A new account has to do its 3 free starter rolls by hand before Auto join can get it into a match (the game's rule).
+- Infinite stamina is client side and marked risky.
+- Say whether you were GK, which items you had, and what the hub did when you report.
+
+## 21. Jujutsu: Zero (V6)
 PvE grinder:
 - NPC farm with your skills
 - Level/story/board quests, auto grade up
@@ -361,7 +378,7 @@ It never targets players.
 - Keep **Re-run hub after raid teleport** on: the raid teleport reloads the tester build. If your executor has no `queue_on_teleport`, re-run the loader inside the raid.
 - If an old `GUI.lua` / `SeneX.lua` sits in your workspace folder, delete it.
 
-## 21. My Cafe (V2)
+## 22. My Cafe (V2)
 Order bot (take, make, serve). It also:
 - Restocks and optimizes the menu
 - Buys upgrades and expansions
@@ -373,14 +390,14 @@ Order bot (take, make, serve). It also:
 - When reporting, turn on **Settings > Debug log** and copy the `[ZenX]` console lines.
 - Say if the game updated.
 
-## 22. Pay Your Debts! (V3)
+## 23. Pay Your Debts! (V3)
 The game swings for you. The hub steers your aim at the best piggy cluster and automates runs, bills, shopping, perks and rewards.
 
 **Notes:**
 - You only need Auto Aim + Auto Start Run.
 - **Leave "Unlock destructive actions" OFF.** Rebirth, Bankruptcy and Next Cycle wipe cycle progress, and "All In" is a real gamble.
 
-## 23. Pet Simulator 99 (V1.4)
+## 24. Pet Simulator 99 (V1.4)
 Covers:
 - **New:** Mystery Store tab (event): auto enter, farm, stock booth, store levels + upgrades + decor, combine boxes, Bulk Buyer sales, rainbow chests, Gumball crank, Season Pass. Gumball and Auto Enter are untested
 - Zone farm
@@ -396,7 +413,7 @@ Covers:
 - If the HUD vanishes after a minigame, use **Minigames > Fix HUD**.
 - Config folder: `workspace/ZenX`.
 
-## 24. Pop & Collect / Pop Bubbles (V5, public build)
+## 25. Pop & Collect / Pop Bubbles (V5, public build)
 Covers:
 - Auto attack: keeps the game's own Auto Attack on, 360 auto attack (hits bubbles all around you, not only where the camera looks) and fast auto attack (fire rate slider)
 - Collect range for cash / gems / essence drops
@@ -412,7 +429,7 @@ Covers:
 - Boss HP is server-side: there is no god mode, the dodge does the work.
 - It never spends Robux and does not unlock gamepass features (Auto Target, Auto Collect).
 
-## 25. Reeled (V9)
+## 26. Reeled (V9)
 Covers:
 - Auto-cast fishing (insta cast, cast lock, no camera shake)
 - Silent headshot aim + auto fire, full-auto, zero recoil, fast reload
@@ -428,7 +445,7 @@ Covers:
 - Auto refill ammo only works at the Ammo Box.
 - The menu shows up first. Buttons say "still loading" until the game has finished loading.
 
-## 26. RoWorld (V3)
+## 27. RoWorld (V3)
 Territory-conquest bot (Airfront maps):
 - PLAY: auto spawn, expand, attack, boats, build, warships, alliances
 - MATCH: auto play solo, or join live public matches (auto queue)
@@ -440,7 +457,7 @@ Territory-conquest bot (Airfront maps):
 - Never buy anything with Robux from the shop prompts.
 - Say which map and mode (solo / online) when you report.
 
-## 27. Route 06 (V4)
+## 28. Route 06 (V4)
 Zombie co-op:
 - Silent aim, auto shoot, kill aura
 - Objectives, loot/shop at checkpoints
@@ -451,7 +468,7 @@ Zombie co-op:
 - RISKY toggles (gun aura, fast fire, reach, speed > 1.15x, noclip, car autopilot) are likely kick sources. Test them last.
 - **End** = kill switch.
 
-## 28. Soul Eater: Resonance (V6)
+## 29. Soul Eater: Resonance (V6)
 Covers:
 - Attack aura with smart block, gun range slider (death sniper hits up to ~48 studs)
 - Auto skills (or all skills 1-5) and silent aim
@@ -467,7 +484,7 @@ Covers:
 - Re-execute after every teleport.
 - **"Redeem resetmystats" really resets your stats.**
 
-## 29. Soul Hero (V6)
+## 30. Soul Hero (V6)
 Idle auto-battler:
 - Progress levels, skill tree, rebirth
 - Totems, summon/hatch/evolve heroes
@@ -480,7 +497,7 @@ Robux-prompt killswitch is on by default.
 - Being in a party blocks rebirth.
 - Re-execute after rejoin.
 
-## 30. Steal An Egg (V7)
+## 31. Steal An Egg (V7)
 Covers:
 - Place/hatch eggs, sell pets
 - Auto-steal with safe-escape prediction
@@ -492,7 +509,7 @@ Covers:
 - Guards can still catch you.
 - "Auto trade up + craft essence" is irreversible.
 
-## 31. The Lost Land (V2, no GUI)
+## 32. The Lost Land (V2, no GUI)
 Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink/heal. It never touches player buildings.
 
 **Notes:**
@@ -500,7 +517,7 @@ Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink
 - Stop it with `_G.TLL_FARM = false`.
 - Status prints in F9 as `[TLL]` lines.
 
-## 32. TrenchLine: Tower Defense (V2)
+## 33. TrenchLine: Tower Defense (V2)
 Tower defense autopilot. Tabs: MATCH, LOBBY, SETTINGS.
 - **MATCH:** auto place troops on the spots that cover the most road, auto upgrade (Balanced = always the cheapest next move), auto repair / revive, auto call-in, and IFVs pointed at the strongest zombie.
 - **Smart skip:** calls the next wave only when the field is almost clear. It turns off the game's own Auto-skip, which stacks waves and breaks the line around wave 22-24.
@@ -515,7 +532,7 @@ Tower defense autopilot. Tabs: MATCH, LOBBY, SETTINGS.
 - Settings are saved in `ZenX_TrenchLine_settings.json` (executor workspace). Delete it to reset.
 - Say which map, mode and wave when you report.
 
-## 33. Ultra Unfair (V3)
+## 34. Ultra Unfair (V3)
 Covers:
 - Auto attack with the game's own input
 - Kill aura, float, clone summons
@@ -527,7 +544,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 34. Wanted (V0.3.0)
+## 35. Wanted (V0.3.0)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -555,7 +572,7 @@ V0.3.0 adds (both on the AUTO FARM tab, both **need testing**):
 - Cargo jet, gas station safes and office PCs are beta. Report them separately.
 - When reporting, use **"Save incident snapshot now"**. Files go in `workspace/ZenX/Wanted`.
 
-## 35. Watch Number Go Up (V3)
+## 36. Watch Number Go Up (V3)
 Incremental farmer:
 - Runes and every upgrade tier
 - Prestige layers on timers
@@ -565,7 +582,7 @@ Incremental farmer:
 - Rejoin/Server Hop reload the tester build by themselves.
 - Use **Unload ZenX** (System tab) before re-executing.
 
-## 36. Wingblade Arena (V4)
+## 37. Wingblade Arena (V4)
 PvP spear arena:
 - Silent spear aim, aim assist, auto-block
 - Movement boosts, anti-knockback
@@ -580,7 +597,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 37. World // Zero (V6, public build)
+## 38. World // Zero (V6, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)

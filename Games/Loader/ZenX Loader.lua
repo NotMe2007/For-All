@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V8"
+local LOADER_VERSION = "V9"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -123,6 +123,9 @@ local GAMES = {
 	} },
 	[9195537400] = { "Hunt Giant Fish", {
 		{ "Main hub", forall = "Games/Misc/Hunt Giant Fish.lua" },
+	} },
+	[10155360168] = { "Illegal Soccer", {
+		{ "Main hub", forall = "Games/Misc/Illegal Soccer.lua" },
 	} },
 	[6760085372] = { "Jujutsu: Zero", {
 		{ "Main hub", forall = "Games/Misc/Jujutsu Zero.lua" },
@@ -240,6 +243,8 @@ local PLACES = {
 	[112781992170158] = 8108508529,
 	-- Hunt Giant Fish
 	[115511501544785] = 9195537400,
+	-- Illegal Soccer
+	[126987974021910] = 10155360168,
 	-- Jujutsu: Zero
 	[70619325627859] = 6760085372, [79798556893707] = 6760085372, [95895371078599] = 6760085372,
 	[106439364164364] = 6760085372, [122227472089439] = 6760085372, [128451689942376] = 6760085372,
