@@ -14,7 +14,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 - **Silent mode (SeneX V3.7):** Settings (gear) > Loading > **Silent mode (next load)**. From the next load on there is no splash, no window and no notifications; the script runs in the background. Press **End** to show the window; after that, hops keep it the way you have it until your next execute. In hubs where End is the panic key, that first press only shows the window and does not panic. Needs a keyboard.
 - **Error reports (SeneX V3.9):** when a hub feature breaks, the hub sends the error to ZenX so we can fix it: the message, which feature, and the script / SeneX / executor version. Usernames, display names, user ids, the server id, keys, webhooks, cookies, emails and IPs are removed on your PC before anything is sent. If you linked Discord in SeneX (Settings > Discord), your Discord id is attached so a support ticket can find your reports. Each error is sent once per PC. Turn it off in Settings (gear) > **Error reports**.
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
-- **Your report:** the loader prints `[ZenX tester V10] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
+- **Your report:** the loader prints `[ZenX tester V11] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
 - **Script version:** shown in the hub window title or on its Info/Settings tab.
 
 ## Before you report anything
@@ -45,7 +45,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 15 | Final Swarm | V5 | Stable |
 | 16 | Gorilla Warfare (Survive a Million Monkeys) | V7 | **Needs testing** (11-27 game update) |
 | 17 | Grow a Garden 2 | V0.1.5 | Stable |
-| 18 | Hatch 1 Million Chickens | (title only) | Stable |
+| 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V2 | **Needs testing** (12-07 game update) |
 | 19 | Hunt Giant Fish | V6 | **Needs testing** |
 | 20 | Illegal Soccer | V2 | **New, needs testing** |
 | 21 | Jujutsu: Zero | V6 | Stable |
@@ -328,8 +328,8 @@ Covers:
 - Config: `workspace/ZenX/GrowAGarden2`. Delete it to reset.
 - Say whether "Only sell during market boost" / Double-or-Nothing were on when reporting coin issues.
 
-## 18. Hatch 1 Million Chickens
-Full farm:
+## 18. Hatch 99 Chickens (V2)
+The game was renamed from Hatch 1 Million Chickens. Full farm:
 - Auto click and upgrades, eggs and crates
 - Ship, prestige/ascend
 - Event quests and rewards
@@ -338,6 +338,7 @@ Full farm:
 - Uses the stock Rayfield UI, not SeneX. If the GUI fails, report the console error.
 - Config: `workspace/MentalHub`. Delete it to reset.
 - **Leave "Auto Gift Items to Player" OFF.** It gives your items away.
+- V2 (12-07 game update): the game swapped its E prompts for a new interact system. Crate pickup, robot chickens, prestige statue, ascend and playtime chest now use it. The hub no longer presses E for you. If one of those stops working, report which one.
 
 ## 19. Hunt Giant Fish (V6)
 Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses, sells/keeps catches, buys upgrades and claims every free reward.

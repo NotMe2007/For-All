@@ -30,7 +30,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V9"
+local LOADER_VERSION = "V10"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local AUTO_SECONDS = 15
@@ -118,7 +118,7 @@ local GAMES = {
 	[10200395747] = { "Grow a Garden 2", {
 		{ "Main hub", forall = "Games/Misc/Grow a Garden 2.lua" },
 	} },
-	[8108508529] = { "Hatch 1 Million Chickens", {
+	[8108508529] = { "Hatch 99 Chickens", {
 		{ "Main hub", forall = "Games/Misc/Hatch 1 Million Chicken.lua" },
 	} },
 	[9195537400] = { "Hunt Giant Fish", {
@@ -239,7 +239,7 @@ local PLACES = {
 	[99409088950210] = 10673920146,
 	-- Grow a Garden 2
 	[77085202503540] = 10200395747, [97598239454123] = 10200395747,
-	-- Hatch 1 Million Chickens
+	-- Hatch 99 Chickens (was Hatch 1 Million Chickens)
 	[112781992170158] = 8108508529,
 	-- Hunt Giant Fish
 	[115511501544785] = 9195537400,
