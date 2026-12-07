@@ -576,7 +576,7 @@ V0.3.0 adds (both on the AUTO FARM tab, both **need testing**):
 V0.3.1 (7 Dec game update):
 - The server now puts you back when you fly faster than about 77 studs/s (90 and 120 were fine before the update). **Travel speed** and **Long-trip speed** are 70 now and both sliders stop at 75. A speed you saved before the update loads as 70.
 - In testing 70 had no pull-backs. 75 gets pulled back now and then, and the hub slows down by itself for 20 s when that happens.
-- Driving was not re-tested against the new check. If the car gets pulled back, report it.
+- **Car trips** are not affected. Re-tested on 7 Dec from 60 up to 220 studs/s (a Camaro at its own top speed, 4,900-stud drives and a farm run with 8 car trips): no pull-backs. Cars faster than 220 were not tested. If a faster car gets pulled back, report it.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
