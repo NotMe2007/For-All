@@ -62,7 +62,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 32 | The Lost Land | V2 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 34 | Ultra Unfair | V3 | Stable |
-| 35 | Wanted | V0.3.2 | Public build, **needs testing** (7 Dec game update: travel speed is 70 now, the server pulls you back above ~77. V0.3.2: car trips up to 1.5x the car's top speed) |
+| 35 | Wanted | V0.3.4 | Public build, **needs testing** (10 Dec game update: Bunker 01 auto farm (beta), military loot sold at Chief, new codes. V0.3.4: car trips to and from the fort) |
 | 36 | Watch Number Go Up | V3 | Stable |
 | 37 | Wingblade Arena | V4 | Stable |
 | 38 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
@@ -550,7 +550,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 35. Wanted (V0.3.2)
+## 35. Wanted (V0.3.4)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -583,6 +583,13 @@ V0.3.2 (car trips, AUTO FARM tab):
 - **Faster car trips**: "Car trip speed" goes up to 400 now (it was 200). Turn **"Car trips: drive at the car's top speed"** off and set the slider: the car is driven at that speed, up to 1.5x its own top speed (Camaro 330, Charger 312). With the toggle on (the default) nothing changes: the car drives at its own top speed.
 - Tested on 7 Dec with a Camaro and a Charger on 4,900-stud drives: no pull-backs at 1.5x. At about 2x the game sets the car back to where it was a second before (no flag, no stars), so 1.5x is the limit. Cars with a top speed over 220 were not tested. If your car gets set back, report it with the car's name and the speed.
 - A wrecked car is left where it is and a fresh one is spawned.
+
+V0.3.3 + V0.3.4 (10 Dec game update: Bunker 01 + the Military career), **need testing**:
+- **Military loot sells at Chief** (AUTO FARM > Selling, on): Sir B and Ofy don't buy it, so it used to sit in your bag. The farm takes it to Chief in Fort Emberreach once it's worth $10,000 (slider) or the bag is full. There is also a "Sell military loot at Chief now" button.
+- **Codes**: MILITARY, HELIX and HALLOWEEN added. New codes are read from the game's patch notes and redeemed too.
+- **Auto farm Bunker 01** (EVENTS tab, beta, off by default): rides the lift down while the bunker is open (9+ minutes left), opens locked doors with the codes it finds inside, loots, and rides the exit lift out with 5.5 minutes left (or at half health / a full bag), then sells at Chief. While the exit lift comes it grabs loot near it. Dying in the bunker, or being inside when it seals, loses everything: try it on an alt first. Floors 2 and 3 are a separate toggle (off).
+- **Car trips to and from the fort**: the car now drives to the edge of Fort Emberreach and the last bit is flown (before, every trip to Chief was flown all the way). Needs "Car trips on long legs" on.
+- Military shipping crates broke but gave nothing in our test. If they give you loot, report it.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
