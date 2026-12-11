@@ -62,7 +62,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 32 | The Lost Land | V2 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 34 | Ultra Unfair | V3 | Stable |
-| 35 | Wanted | V0.3.4 | Public build, **needs testing** (10 Dec game update: Bunker 01 auto farm (beta), military loot sold at Chief, new codes. V0.3.4: car trips to and from the fort) |
+| 35 | Wanted | V0.3.5 | Public build, **needs testing** (11 Dec: Bunker 01 keeps away from the mutants and shoots the ones in the way, loot behind opened lab doors, Faceless Man gems (beta), auto rejoin, car trips back to the bunker) |
 | 36 | Watch Number Go Up | V3 | Stable |
 | 37 | Wingblade Arena | V4 | Stable |
 | 38 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
@@ -550,7 +550,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 35. Wanted (V0.3.4)
+## 35. Wanted (V0.3.5)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -590,6 +590,16 @@ V0.3.3 + V0.3.4 (10 Dec game update: Bunker 01 + the Military career), **need te
 - **Auto farm Bunker 01** (EVENTS tab, beta, off by default): rides the lift down while the bunker is open (9+ minutes left), opens locked doors with the codes it finds inside, loots, and rides the exit lift out with 5.5 minutes left (or at half health / a full bag), then sells at Chief. While the exit lift comes it grabs loot near it. Dying in the bunker, or being inside when it seals, loses everything: try it on an alt first. Floors 2 and 3 are a separate toggle (off).
 - **Car trips to and from the fort**: the car now drives to the edge of Fort Emberreach and the last bit is flown (before, every trip to Chief was flown all the way). Needs "Car trips on long legs" on.
 - Military shipping crates broke but gave nothing in our test. If they give you loot, report it.
+
+V0.3.5 (11 Dec, game v40187), **needs testing**:
+- **Bunker 01 keeps away from the mutants** (EVENTS, on): loot with a mutant close by waits, a mutant coming close sends you straight up out of reach, and under 70% health it waits up there until it heals.
+- **Bunker 01 shoots the mutants in the way** (EVENTS, on): needs a gun with ammo in your bag. It never shoots a Bloater. The M9 is weak for this (10 damage a body shot), a bigger gun works much better.
+- **Loot behind opened doors**: the run opened the far lab doors but never took the loot inside. Fixed.
+- **Faceless Man gems** (EVENTS, beta, off): in an opening with the Faceless Man Lab code it opens his door, talks to him, takes the Void Gem or Anti-Matter Gem, rides out and sells at Chief, then (option) hops servers. Not tested in game yet.
+- **Bunker with 3+ stars**: when the bunker is open and only your stars stop the run, the farm lies low until they drop instead of robbing on.
+- **Keypads**: a mutant at a keypad no longer holds the run up for minutes.
+- **Car back to the bunker**: the trip from Sir B to the bunker lift drives now (about 30 s instead of 2 minutes of flying).
+- **Auto rejoin** (Settings, on): on the game's own "error loading your game, please rejoin" screen it rejoins and the hub comes back with your settings (3 times in 10 minutes at most). Automatic server hops now wait until the game has loaded.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
