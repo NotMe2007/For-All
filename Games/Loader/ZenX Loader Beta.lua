@@ -21,6 +21,8 @@
 	the right hub loads there through the jnkie stub = the key gate still applies.
 	  getgenv().ZenX_NoGamePicker = true      -> just the notification, no picker
 	  getgenv().ZenX_TeleportSource = "<lua>" -> queue that instead of the loader
+	Run without the key (no jnkie stub, e.g. the beta test line) in a supported
+	game: hands over to the official line once instead of failing.
 
 	Entry sources:
 	  jnkie  = "<hash>"   -> api.jnkie.com/.../luascripts/public/<hash>/download
@@ -40,6 +42,7 @@ G.__ZENX_PUBLIC_LOADER = true
 local LOADER_VERSION = "V11"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
+local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
 local AUTO_SECONDS = 15
 local KEY_NAME = "Script__Key___"   -- the For-All gate reads getgenv()[KEY_NAME], then _G
 
@@ -526,7 +529,7 @@ end
 -- queued script only runs in the picked game, so a teleport that fails here and a
 -- later one by the game itself does not pop ZenX up somewhere else. No key goes in
 -- the queue: the jnkie stub sets it there like a manual run (key gate unchanged).
-local OFFICIAL_LINE = 'loadstring(game:HttpGet("https://jnkie.com/loaders/zenx-studios"))()'
+local OFFICIAL_LINE = 'loadstring(game:HttpGet("' .. OFFICIAL_URL .. '"))()'
 
 local function queueFn()
 	local q = queue_on_teleport or queueonteleport
@@ -780,6 +783,20 @@ local gameName, list = info[1], info[2]
 quiet = info.quiet == true
 if not quiet then
 	print(("[ZenX loader %s] %s | GameId %d | PlaceId %d"):format(LOADER_VERSION, gameName, game.GameId, game.PlaceId))
+end
+
+-- No For-All key = this file ran without the jnkie stub (e.g. a beta / test line). Hand
+-- over to the official line once: the stub sets the key and the live loader routes as
+-- usual, so a supported game loads its hub instead of a "use the official line" toast.
+-- __ZENX_HANDOFF stops a loop if that run comes back here still without a key.
+if G[KEY_NAME] == nil and _G[KEY_NAME] == nil and not G.__ZENX_HANDOFF then
+	done()
+	G.__ZENX_HANDOFF = true
+	if type(G.SCRIPT_KEY) ~= "string" then G.SCRIPT_KEY = "KEYLESS" end   -- jnkie stubs kick without it
+	local okH, errH = pcall(function() loadstring(game:HttpGet(OFFICIAL_URL))() end)
+	G.__ZENX_HANDOFF = nil
+	if not okH then notify("Could not start the ZenX loader: " .. tostring(errH)) end
+	return
 end
 
 local pick = G.ZenX_Pick
