@@ -300,6 +300,12 @@ local PLACES = {
 	[137151641329864] = 10768172922, -- RoWorld
 }
 
+-- Universal scripts: run in any game, listed on top of the game picker with a Run button.
+-- Plain (ungated) For-All files, so they load without the key.
+local UNIVERSAL = {
+	{ "Dex++", url = FORALL .. "Universal/dex.lua" },
+}
+
 -- GameId -> the place the game picker's Teleport button sends you to (the game's
 -- start place = games.roblox.com rootPlaceId, checked 12-12). No entry = not listed.
 -- route_test checks every one maps back to its game through PLACES.
@@ -569,7 +575,7 @@ local function gamePicker()
 			rows[#rows + 1] = { name = info[1], gid = gid, place = START_PLACES[gid] }
 		end
 	end
-	if #rows == 0 then return false end
+	if #rows == 0 and #UNIVERSAL == 0 then return false end
 	table.sort(rows, function(a, b) return a.name:lower() < b.name:lower() end)
 
 	local TeleportService, holder, gui, frame, conn
@@ -622,7 +628,7 @@ local function gamePicker()
 			LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
 			BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 13, TextColor3 = DIM,
 			TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left,
-			Text = ("ZenX has no script for this game yet. Pick one of the %d games below: ZenX takes you there and loads it."):format(#rows),
+			Text = ("ZenX has no script for this game yet. Run a universal script, or pick one of the %d games: ZenX takes you there and loads it."):format(#rows),
 		}, frame)
 
 		local search = make("TextBox", {
@@ -641,7 +647,7 @@ local function gamePicker()
 		make("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 
 		local footer = make("TextLabel", {
-			LayoutOrder = 100, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			Name = "Footer", LayoutOrder = 100, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
 			BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = DIM,
 			TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, Text = "",
 		}, frame)
@@ -728,9 +734,16 @@ local function gamePicker()
 			failed(attempt, why)
 		end)
 
-		for i, row in ipairs(rows) do
+		local function header(order, text)
+			return make("TextLabel", {
+				Name = "Header", LayoutOrder = order, Size = UDim2.new(1, -6, 0, 18), BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left,
+				Text = text,
+			}, list)
+		end
+		local function addRow(order, row, label, onClick)
 			local r = make("Frame", {
-				LayoutOrder = i, Size = UDim2.new(1, -6, 0, 34), BackgroundColor3 = BTN, BorderSizePixel = 0,
+				Name = "Row", LayoutOrder = order, Size = UDim2.new(1, -6, 0, 34), BackgroundColor3 = BTN, BorderSizePixel = 0,
 			}, list)
 			make("UICorner", { CornerRadius = UDim.new(0, 8) }, r)
 			make("TextLabel", {
@@ -741,26 +754,49 @@ local function gamePicker()
 			local btn = make("TextButton", {
 				AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -5, 0.5, 0), Size = UDim2.fromOffset(90, 24),
 				BackgroundColor3 = ACCENT, AutoButtonColor = true, Font = Enum.Font.GothamBold, TextSize = 13,
-				TextColor3 = TEXT, Text = "Teleport",
+				TextColor3 = TEXT, Text = label,
 			}, r)
 			make("UICorner", { CornerRadius = UDim.new(0, 6) }, btn)
 			r.MouseEnter:Connect(function() r.BackgroundColor3 = BTN_HOVER end)
 			r.MouseLeave:Connect(function() r.BackgroundColor3 = BTN end)
-			btn.Activated:Connect(function() go(row) end)
+			btn.Activated:Connect(onClick)
 			row.frame = r
 			buttons[#buttons + 1] = btn
 		end
 
+		-- universal scripts on top: Run closes the picker and loads the script here
+		local uni = {}
+		local uniHeader = (#UNIVERSAL > 0) and header(1, "Universal scripts (any game)") or nil
+		for i, e in ipairs(UNIVERSAL) do
+			local row = { name = e[1] }
+			uni[#uni + 1] = row
+			addRow(1 + i, row, "Run", function()
+				if busy or closed then return end
+				close()
+				run(e, "this game")
+			end)
+		end
+		local gamesHeader = header(1000, "Teleport to a ZenX game")
+		for i, row in ipairs(rows) do
+			addRow(1000 + i, row, "Teleport", function() go(row) end)
+		end
+
 		search:GetPropertyChangedSignal("Text"):Connect(function()
 			local s = search.Text:lower()
-			local shown = 0
-			for _, row in ipairs(rows) do
-				local hit = s == "" or row.name:lower():find(s, 1, true) ~= nil
-				row.frame.Visible = hit
-				if hit then shown = shown + 1 end
+			local function filter(list_)
+				local n = 0
+				for _, row in ipairs(list_) do
+					local hit = s == "" or row.name:lower():find(s, 1, true) ~= nil
+					row.frame.Visible = hit
+					if hit then n = n + 1 end
+				end
+				return n
 			end
+			local nUni, nGames = filter(uni), filter(rows)
+			if uniHeader then uniHeader.Visible = nUni > 0 end
+			gamesHeader.Visible = nGames > 0
 			if not busy and not pending then
-				footer.Text = (shown == 0) and "No ZenX game matches that." or idle
+				footer.Text = (nUni + nGames == 0) and "Nothing in ZenX matches that." or idle
 			end
 		end)
 
