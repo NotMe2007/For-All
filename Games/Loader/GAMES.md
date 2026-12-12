@@ -51,7 +51,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 21 | Jujutsu: Zero | V6 | Stable |
 | 22 | My Cafe | V2 | **Needs testing** |
 | 23 | Pay Your Debts! | V3 | **Needs testing** |
-| 24 | Pet Simulator 99 | V1.5 | **Needs testing** (new: huges and better pets are never fed to machines, safer configs, Unload Hub button) |
+| 24 | Pet Simulator 99 | V1.6 | **Needs testing** (new: Christmas RNG event tab: auto roll, upgrades, zones, dice, pet sell, potions) |
 | 25 | Pop & Collect (Pop Bubbles) | V5 | Public build (fix: auto attack really throws now) |
 | 26 | Reeled | V9 | **Needs testing** |
 | 27 | RoWorld | V3 | **Needs testing** |
@@ -403,15 +403,25 @@ The game swings for you. The hub steers your aim at the best piggy cluster and a
 - You only need Auto Aim + Auto Start Run.
 - **Leave "Unlock destructive actions" OFF.** Rebirth, Bankruptcy and Next Cycle wipe cycle progress, and "All In" is a real gamble.
 
-## 24. Pet Simulator 99 (V1.5)
+## 24. Pet Simulator 99 (V1.6)
 Covers:
-- Mystery Store tab (event): auto enter, farm, stock booth, store levels + upgrades + decor, combine boxes, Bulk Buyer sales, rainbow chests, Gumball crank, Season Pass. Gumball and Auto Enter are untested
+- Christmas RNG tab (event): auto enter, auto roll, hide rolls, upgrades, zones, weather boost zones, dice, Pet Merchant sell, potion craft + drink, luck chests, stations, daily elf, Season Pass
 - Zone farm
 - Enchants, potions, pets, items, keys
 - Quests (incl. auto accept for the 1 Day / 3 Day / 1 Week quest machines), rewards, minigames
 - Secret Rooms, Fishing, Digsite, Flower Garden, Chest Raid, Claw Machine tabs
 
-V1.5 (11 Dec), **needs testing**:
+V1.6 (12 Dec), **needs testing**:
+- **Christmas RNG** (Update 106) replaces the Mystery Store tab, which ended with its event.
+  - **Rolling:** auto roll and hide rolls. Once you own the Auto Roll upgrade it uses the game's own auto roll.
+  - **Upgrades:** auto buy, rolling upgrades first or cheapest first, with a coins-to-keep amount.
+  - **Zones:** auto unlock the next zone, and stand in the zone whose weather gives the boosts you pick (like roll faster or more coins), or in a zone you pick.
+  - **Dice:** auto buy the dice you pick.
+  - **Pet Merchant:** auto sell pets up to the rarity you set, keeping shiny and gold / rainbow pets if you want. Huge, titanic, gargantuan and exclusive pets are never sold.
+  - **Potions:** auto craft (tier and perks you pick) and auto drink.
+  - **Extras:** equip best pets, luck and mega chests, station loot, the daily elf, Season Pass buy.
+
+V1.5 (11 Dec):
 - **Pet protection:** the hub never puts a huge, titanic, gargantuan or exclusive pet in the Gold, Rainbow or Fuse machine and never sells one, whatever a config says. Huges in Exclusive Daycare still work.
 - **Anti-Mailstealer:** switched off now really means off (mail goes through).
 - **Safer configs:** a config that turns Anti-Mailstealer off or sets a webhook asks you first. Webhook URLs stay on your PC and are no longer saved inside config files, so sharing a config doesn't share your webhook. An old config that still has your webhook asks once.
