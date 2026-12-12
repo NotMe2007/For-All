@@ -672,9 +672,29 @@ local function gamePicker()
 		end
 
 		-- the teleport did not happen: say why, hand over the link, unlock the buttons
+		-- Roblox's own in-client join (what the app uses to open a game). It gets past a game
+		-- that blocks teleports to other experiences. Needs identity 8 (errors elsewhere);
+		-- worked on Volt 2026-10-09 (private server join). queue_on_teleport may not carry over.
+		local function launchExperience(place)
+			return pcall(function()
+				game:GetService("ExperienceService"):LaunchExperience({ placeId = place })
+			end)
+		end
+
 		local function failed(n, why)
 			if closed or n ~= attempt or not pending then return end
 			local row = pending
+			if not row.launched then
+				row.launched = true
+				if launchExperience(row.place) then
+					attempt = attempt + 1
+					local m = attempt
+					footer.Text = ("The teleport was blocked (%s), joining %s the Roblox app way... "
+						.. "If ZenX does not load there by itself, run it again."):format(why, row.name)
+					task.delay(30, function() failed(m, "timed out") end)
+					return
+				end
+			end
 			pending = nil
 			setBusy(false)
 			footer.Text = ("Could not teleport to %s (%s). %s"):format(row.name, why, linkText(row))
@@ -685,6 +705,7 @@ local function gamePicker()
 			attempt = attempt + 1
 			local n = attempt
 			pending = row
+			row.launched = nil
 			setBusy(true)
 			footer.Text = "Teleporting to " .. row.name .. "..."
 			if q and not queued[row.place] then
@@ -725,7 +746,7 @@ local function gamePicker()
 			make("UICorner", { CornerRadius = UDim.new(0, 6) }, btn)
 			r.MouseEnter:Connect(function() r.BackgroundColor3 = BTN_HOVER end)
 			r.MouseLeave:Connect(function() r.BackgroundColor3 = BTN end)
-			btn.MouseButton1Click:Connect(function() go(row) end)
+			btn.Activated:Connect(function() go(row) end)
 			row.frame = r
 			buttons[#buttons + 1] = btn
 		end
@@ -743,7 +764,7 @@ local function gamePicker()
 			end
 		end)
 
-		closeBtn.MouseButton1Click:Connect(close)
+		closeBtn.Activated:Connect(close)
 	end)
 	if not okBuild then
 		close()
