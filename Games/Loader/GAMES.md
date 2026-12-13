@@ -54,7 +54,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 24 | Pet Simulator 99 | V1.6 | **Needs testing** (new: Christmas RNG event tab: auto roll, upgrades, zones, dice, pet sell, potions) |
 | 25 | Pop & Collect (Pop Bubbles) | V5 | Public build (fix: auto attack really throws now) |
 | 26 | Reeled | V9 | **Needs testing** |
-| 27 | RoWorld | V4 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
+| 27 | RoWorld | V5 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
 | 28 | Route 06 | V4 | **Needs testing** |
 | 29 | Soul Eater: Resonance | V6 | Stable (Q dash experimental) |
 | 30 | Soul Hero | V6 | **Needs testing** |
@@ -469,7 +469,7 @@ Covers:
 - Auto refill ammo only works at the Ammo Box.
 - The menu shows up first. Buttons say "still loading" until the game has finished loading.
 
-## 27. RoWorld (V4)
+## 27. RoWorld (V5)
 Territory-conquest bot (Airfront maps):
 - PLAY: auto spawn, expand, attack, boats, build, warships, alliances
 - MATCH: auto play solo, or join live public matches (auto queue)
