@@ -47,7 +47,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 17 | Grow a Garden 2 | V0.1.5 | Stable |
 | 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V2 (anti-AFK rework) | **Needs testing** (new hub 12-07) |
 | 19 | Hunt Giant Fish | V6 | **Needs testing** |
-| 20 | Illegal Soccer | V3 | **Needs testing** (new: smart pathing, keeper throws, cam lock, volley / jump kick, fake-out shots) |
+| 20 | Illegal Soccer | V4 | **Needs testing** (new: sweeper keeper that reads the shooter's aim, wall-proof shots, jump shot / chip / flick, goal celebration, screens their keeper's throws) |
 | 21 | Jujutsu: Zero | V6 | Stable |
 | 22 | My Cafe | V2 | **Needs testing** |
 | 23 | Pay Your Debts! | V3 | **Needs testing** |
@@ -353,11 +353,11 @@ Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses
 - Executor needs `queue_on_teleport`, `readfile`/`writefile` and `debug.getupvalue`.
 - If the hub draws over the game's start screen, report it.
 
-## 20. Illegal Soccer (V3)
+## 20. Illegal Soccer (V4)
 4v4 soccer autopilot + combat helpers. Tabs: AUTOPLAY, BALL, DEFENSE, ANTI, ITEMS, VISUALS, MATCH, SETTINGS.
-- **AUTOPLAY:** plays the match for you: chases the ball, dribbles round blockers, shoots from a good angle, passes when pressured, calls for the ball, tackles, and keeps goal when the game makes you GK. New in V3: smart pathing walks round barricades and walls (and hops + sidesteps when stuck), and it volleys balls in the air.
-- **BALL:** auto shoot (range, power, aim away from keeper / center / random corner), fake-out shots (looks at one corner, shoots the other), auto volley / jump kick (bicycle kick when it can jump first), auto pass (now checks the lane is clear), auto call for pass.
-- **DEFENSE:** auto tackle (slides into the carrier), auto kick players (charged kick, carrier only option), auto dodge (dribble away from kicks / slides), auto goalkeeper (position, dive, and when you hold the ball: throw to an open teammate, else clear up the emptier wing).
+- **AUTOPLAY:** plays the match for you: chases the ball, dribbles round blockers, shoots from a good angle, passes when pressured, calls for the ball, tackles, and keeps goal when the game makes you GK. Smart pathing walks round barricades and walls (and hops + sidesteps when stuck), and it volleys balls in the air. New in V4: after a goal it stops chasing, walks back to the centre and emotes when your team scored; when their keeper holds the ball it stops trying to hit him (he can't be hit) and hangs back in front of the player he'll throw to, then jumps to catch the throw.
+- **BALL:** auto shoot (range, power, aim away from keeper / center / random corner), fake-out shots (looks at one corner, shoots the other), auto volley / jump kick (bicycle kick when it can jump first), auto pass (now checks the lane is clear), auto call for pass. New in V4: every shot is test-fired with the game's own ball physics first, so it shoots through gaps or over the walls placed on the goal instead of into them; jump shots, chips and rainbow flicks.
+- **DEFENSE:** auto tackle (slides into the carrier), auto kick players (charged kick, carrier only option), auto dodge (dribble away from kicks / slides), auto goalkeeper. New in V4: a sweeper keeper. It reads where the ball goes with the game's physics, steps into shots, jumps for high ones, dives when it can't get there on foot, sweeps up loose balls, closes down a striker who is through, and reads the shooter's aim before he kicks. It stays inside the map's keeper area so you don't lose the role. Keeper range + reaction time sliders. When you hold the ball: throw to an open teammate, else clear up the emptier wing.
 - **ANTI:** anti knockback with a "Knockback taken" slider (0% = kicks don't push you), anti oil trip and anti landmine (bends your movement around enemy oil / mines, also while you play yourself), walk around barricades, hazard ESP.
 - **ITEMS / VISUALS / MATCH:** auto use items on the enemy carrier, auto collect boxes, ball + player ESP, lock camera on ball (the game's own snap-to-ball camera, your mouse still works), auto join (team pick), anti-AFK, infinite stamina.
 
