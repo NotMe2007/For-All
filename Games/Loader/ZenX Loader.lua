@@ -15,6 +15,15 @@
 	Skip the picker: getgenv().ZenX_Pick = "Booth Sniper" (entry name or number)
 	before the loadstring.
 
+	Game with no ZenX script (V11): a game picker lists every game in GAMES that
+	has a START_PLACES entry, each with a Teleport button. queue_on_teleport
+	re-runs the official loadstring after the teleport (only in that game), so
+	the right hub loads there through the jnkie stub = the key gate still applies.
+	  getgenv().ZenX_NoGamePicker = true      -> just the notification, no picker
+	  getgenv().ZenX_TeleportSource = "<lua>" -> queue that instead of the loader
+	Run without the key (no jnkie stub, e.g. the beta test line) in a supported
+	game: hands over to the official line once instead of failing.
+
 	Entry sources:
 	  jnkie  = "<hash>"   -> api.jnkie.com/.../luascripts/public/<hash>/download
 	  forall = "Games/..." -> raw For-All file (key-gated build, spaces ok)
@@ -30,9 +39,10 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V10"
+local LOADER_VERSION = "V11"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
+local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
 local AUTO_SECONDS = 15
 local KEY_NAME = "Script__Key___"   -- the For-All gate reads getgenv()[KEY_NAME], then _G
 
@@ -290,6 +300,60 @@ local PLACES = {
 	[137151641329864] = 10768172922, -- RoWorld
 }
 
+-- Universal scripts: run in any game, listed on top of the game picker with a Run button.
+-- They load without the key: ungated For-All files, or a third-party script straight from its
+-- author's GitHub (never a scriptblox / reupload wrapper). Third-party ones checked 12-13:
+-- readable source, nothing sent out except their own GitHub loads.
+local UNIVERSAL = {
+	{ "Dex++", url = FORALL .. "Universal/dex.lua" },
+	{ "SimpleSpy (remote spy)", url = "https://raw.githubusercontent.com/78n/SimpleSpy/main/SimpleSpyBeta.lua" },
+	{ "Emote GUI", url = "https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua" },
+}
+
+-- GameId -> the place the game picker's Teleport button sends you to (the game's
+-- start place = games.roblox.com rootPlaceId, checked 12-12). No entry = not listed.
+-- route_test checks every one maps back to its game through PLACES.
+local START_PLACES = {
+	[383310974] = 920587237,          -- Adopt Me!
+	[6682487255] = 110829983956014,   -- Anime Card Clash
+	[6409513651] = 18923620224,       -- Anime Warriors III
+	[4658598196] = 13379208636,       -- Attack on Titan Revolution
+	[2619619496] = 6872265039,        -- BedWars (lobby)
+	[601130232] = 1537690962,         -- Bee Swarm Simulator
+	[4777817887] = 13772394625,       -- Blade Ball
+	[7848646653] = 123821081589134,   -- Break Your Bones
+	[9091133975] = 96645548064314,    -- Catch And Tame
+	[10008606756] = 128931272139211,  -- Claw Fishing
+	[1831550657] = 5233782396,        -- Creatures of Sonaria
+	[1202096104] = 3351674303,        -- Driving Empire
+	[903807016] = 2534724415,         -- ERLC
+	[8243724761] = 91296119701853,    -- Farm a Fish
+	[9551044479] = 99521272836282,    -- Final Swarm
+	[10673920146] = 99409088950210,   -- Gorilla Warfare (Survive a Million Monkeys)
+	[10200395747] = 97598239454123,   -- Grow a Garden 2
+	[8108508529] = 112781992170158,   -- Hatch 99 Chickens
+	[9195537400] = 115511501544785,   -- Hunt Giant Fish
+	[10155360168] = 126987974021910,  -- Illegal Soccer
+	[6760085372] = 128451689942376,   -- Jujutsu: Zero
+	[9929870476] = 133345376331809,   -- My Cafe
+	-- Pay Your Debts! (10647180866): the games API shows it as unavailable (12-12), left out
+	[3317771874] = 8737899170,        -- Pet Simulator 99
+	[10503838245] = 72390882197205,   -- Pop & Collect (Pop Bubbles)
+	[9511524806] = 137783946150684,   -- Reeled
+	[7599404611] = 92141204718989,    -- Route 06 (8942664819 is its dev build, left out)
+	[10768172922] = 137151641329864,  -- RoWorld
+	[1442319803] = 4505214429,        -- Soul Eater: Resonance
+	[10124456377] = 99388466709359,   -- Soul Hero
+	[10563114921] = 107778070777162,  -- Steal An Egg
+	[6067859303] = 17715563868,       -- The Lost Land
+	[10768934591] = 127959636828836,  -- TrenchLine: Tower Defense (lobby)
+	[4957566524] = 14339696091,       -- Ultra Unfair
+	[4987856151] = 14438406081,       -- Wanted
+	[9582636207] = 78491332555415,    -- Watch Number Go Up
+	[10509003146] = 131914532531025,  -- Wingblade Arena
+	[985731078] = 2727067538,         -- World // Zero
+}
+
 local function sourceUrl(e)
 	if e.jnkie then return JNKIE:format(e.jnkie) end
 	if e.forall then return FORALL .. e.forall:gsub(" ", "%%20") end
@@ -352,20 +416,23 @@ local function make(class, props, parent)
 	return o
 end
 
-local function picker(gameName, list)
+-- where the panels go: gethui / CoreGui, else PlayerGui. Returns holder, own ScreenGui (or nil)
+local function openHolder()
 	local root = guiRoot()
-	local gui, holder
 	if root and root:IsA("LayerCollector") then
-		holder = root                     -- some executors hand back a ScreenGui
-	else
-		gui = make("ScreenGui", {
-			Name = "ZenXLoader", ResetOnSpawn = false, IgnoreGuiInset = true,
-			ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 1000,
-		}, nil)
-		pcall(function() gui.Parent = root end)
-		if not gui.Parent then gui.Parent = LP:WaitForChild("PlayerGui") end
-		holder = gui
+		return root, nil                  -- some executors hand back a ScreenGui
 	end
+	local gui = make("ScreenGui", {
+		Name = "ZenXLoader", ResetOnSpawn = false, IgnoreGuiInset = true,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 1000,
+	}, nil)
+	pcall(function() gui.Parent = root end)
+	if not gui.Parent then gui.Parent = LP:WaitForChild("PlayerGui") end
+	return gui, gui
+end
+
+local function picker(gameName, list)
+	local holder, gui = openHolder()
 
 	local TEXT, DIM, BTN, BTN_HOVER = Color3.fromRGB(235, 235, 240), Color3.fromRGB(150, 150, 160),
 		Color3.fromRGB(38, 38, 46), Color3.fromRGB(52, 52, 64)
@@ -466,19 +533,331 @@ local function picker(gameName, list)
 	return chosen
 end
 
+-- ─── game picker (this game has no ZenX script) ──────────────────────────────
+-- Every routed game with a START_PLACES entry, A-Z, each with a Teleport button.
+-- Before the teleport it queues the official loadstring for the next server; that
+-- queued script only runs in the picked game, so a teleport that fails here and a
+-- later one by the game itself does not pop ZenX up somewhere else. No key goes in
+-- the queue: the jnkie stub sets it there like a manual run (key gate unchanged).
+local OFFICIAL_LINE = 'loadstring(game:HttpGet("' .. OFFICIAL_URL .. '"))()'
+
+local function queueFn()
+	local q = queue_on_teleport or queueonteleport
+		or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
+	if type(q) == "function" then return q end
+	return nil
+end
+
+-- the Lua queued for after the teleport (only runs in that place / game, once)
+local function arrivalScript(placeId, gameId)
+	local body = G.ZenX_TeleportSource
+	if type(body) ~= "string" or body == "" then
+		-- jnkie stubs kick on a missing SCRIPT_KEY, and getgenv does not survive the teleport
+		local k = G.SCRIPT_KEY
+		if type(k) ~= "string" or k == "" or #k > 200 then k = "KEYLESS" end
+		body = "getgenv().SCRIPT_KEY = getgenv().SCRIPT_KEY or " .. string.format("%q", k) .. "\n" .. OFFICIAL_LINE
+	end
+	return table.concat({
+		"-- ZenX game picker: load ZenX once the teleport lands",
+		"if not game:IsLoaded() then game.Loaded:Wait() end",
+		("if game.PlaceId ~= %d and game.GameId ~= %d then return end"):format(placeId, gameId),
+		"local g = (getgenv and getgenv()) or _G",
+		"if g.__ZENX_TP_LANDED then return end",
+		"g.__ZENX_TP_LANDED = true",
+		"local ok = pcall(function()",
+		body,
+		"end)",
+		"if not ok then pcall(function() game:GetService(\"StarterGui\"):SetCore(\"SendNotification\", "
+			.. "{ Title = \"ZenX Studio\", Text = \"ZenX did not load after the teleport. Run it again.\", Duration = 8 }) end) end",
+	}, "\n")
+end
+
+local function gamePicker()
+	local rows = {}
+	for gid, info in pairs(GAMES) do
+		if START_PLACES[gid] then
+			rows[#rows + 1] = { name = info[1], gid = gid, place = START_PLACES[gid] }
+		end
+	end
+	if #rows == 0 and #UNIVERSAL == 0 then return false end
+	table.sort(rows, function(a, b) return a.name:lower() < b.name:lower() end)
+
+	local TeleportService, holder, gui, frame, conn
+	local closed = false
+	local function close()
+		if closed then return end
+		closed = true
+		if conn then pcall(function() conn:Disconnect() end) end
+		pcall(function() frame:Destroy() end)
+		if gui then pcall(function() gui:Destroy() end) end
+		done()
+	end
+
+	local okBuild, buildErr = pcall(function()
+		TeleportService = game:GetService("TeleportService")
+		holder, gui = openHolder()
+		local TEXT, DIM, BTN, BTN_HOVER, ACCENT = Color3.fromRGB(235, 235, 240), Color3.fromRGB(150, 150, 160),
+			Color3.fromRGB(38, 38, 46), Color3.fromRGB(52, 52, 64), Color3.fromRGB(88, 101, 242)
+
+		local listH = 300
+		pcall(function()
+			listH = math.max(120, math.min(300, workspace.CurrentCamera.ViewportSize.Y - 210))
+		end)
+
+		frame = make("Frame", {
+			Name = "ZenXGamePicker", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(340, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundColor3 = Color3.fromRGB(22, 22, 28), BorderSizePixel = 0, Active = true, Draggable = true,
+		}, holder)
+		make("UICorner", { CornerRadius = UDim.new(0, 10) }, frame)
+		make("UIStroke", { Color = Color3.fromRGB(70, 70, 86), Thickness = 1 }, frame)
+		make("UIPadding", {
+			PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12),
+			PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12),
+		}, frame)
+		make("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, frame)
+
+		local title = make("TextLabel", {
+			LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 22), BackgroundTransparency = 1,
+			Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = TEXT, TextXAlignment = Enum.TextXAlignment.Left,
+			Text = "ZenX Studio",
+		}, frame)
+		local closeBtn = make("TextButton", {
+			AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.fromOffset(22, 22),
+			BackgroundColor3 = BTN, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = DIM, Text = "X",
+			AutoButtonColor = true,
+		}, title)
+		make("UICorner", { CornerRadius = UDim.new(0, 6) }, closeBtn)
+		make("TextLabel", {
+			LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 13, TextColor3 = DIM,
+			TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left,
+			Text = ("ZenX has no script for this game yet. Run a universal script, or pick one of the %d games: ZenX takes you there and loads it."):format(#rows),
+		}, frame)
+
+		local search = make("TextBox", {
+			LayoutOrder = 3, Size = UDim2.new(1, 0, 0, 28), BackgroundColor3 = BTN, BorderSizePixel = 0,
+			Font = Enum.Font.Gotham, TextSize = 13, TextColor3 = TEXT, PlaceholderText = "Search games",
+			PlaceholderColor3 = DIM, Text = "", ClearTextOnFocus = false, TextXAlignment = Enum.TextXAlignment.Left,
+		}, frame)
+		make("UICorner", { CornerRadius = UDim.new(0, 6) }, search)
+		make("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, search)
+
+		local list = make("ScrollingFrame", {
+			LayoutOrder = 4, Size = UDim2.new(1, 0, 0, listH), BackgroundTransparency = 1, BorderSizePixel = 0,
+			ScrollBarThickness = 4, ScrollBarImageColor3 = DIM, CanvasSize = UDim2.new(0, 0, 0, 0),
+			AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollingDirection = Enum.ScrollingDirection.Y,
+		}, frame)
+		make("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, list)
+
+		local footer = make("TextLabel", {
+			Name = "Footer", LayoutOrder = 100, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = DIM,
+			TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, Text = "",
+		}, frame)
+
+		local q = queueFn()
+		local idle = q and "" or "Your executor can't run scripts after a teleport, so run ZenX again once you're in the game."
+		footer.Text = idle
+
+		local busy, pending, attempt = false, nil, 0
+		local queued = {}       -- place -> true once its arrival script is queued (queue it once)
+		local buttons = {}
+
+		local function setBusy(b)
+			busy = b
+			for _, btn in ipairs(buttons) do
+				btn.BackgroundColor3 = b and BTN or ACCENT
+				btn.TextColor3 = b and DIM or TEXT
+			end
+		end
+
+		local function linkText(row)
+			local link = "https://www.roblox.com/games/" .. string.format("%d", row.place)
+			local clip = setclipboard or toclipboard or (syn and syn.write_clipboard)
+			if type(clip) == "function" and pcall(clip, link) then
+				return "Link copied, open it in your browser: " .. link
+			end
+			return "Join it from Roblox: " .. link
+		end
+
+		-- the teleport did not happen: say why, hand over the link, unlock the buttons
+		-- Roblox's own in-client join (what the app uses to open a game). It gets past a game
+		-- that blocks teleports to other experiences. Needs identity 8 (errors elsewhere);
+		-- worked on Volt 2026-10-09 (private server join). queue_on_teleport may not carry over.
+		local function launchExperience(place)
+			return pcall(function()
+				game:GetService("ExperienceService"):LaunchExperience({ placeId = place })
+			end)
+		end
+
+		local function failed(n, why)
+			if closed or n ~= attempt or not pending then return end
+			local row = pending
+			if not row.launched then
+				row.launched = true
+				if launchExperience(row.place) then
+					attempt = attempt + 1
+					local m = attempt
+					footer.Text = ("The teleport was blocked (%s), joining %s the Roblox app way... "
+						.. "If ZenX does not load there by itself, run it again."):format(why, row.name)
+					task.delay(30, function() failed(m, "timed out") end)
+					return
+				end
+			end
+			pending = nil
+			setBusy(false)
+			footer.Text = ("Could not teleport to %s (%s). %s"):format(row.name, why, linkText(row))
+		end
+
+		local function go(row)
+			if busy or closed then return end
+			attempt = attempt + 1
+			local n = attempt
+			pending = row
+			row.launched = nil
+			setBusy(true)
+			footer.Text = "Teleporting to " .. row.name .. "..."
+			if q and not queued[row.place] then
+				queued[row.place] = pcall(q, arrivalScript(row.place, row.gid)) or nil
+			end
+			task.spawn(function()
+				local ok, err = pcall(function() TeleportService:Teleport(row.place, LP) end)
+				if not ok then return failed(n, tostring(err)) end
+			end)
+			-- still in this server long after the call = it did not go through
+			task.delay(30, function() failed(n, "timed out") end)
+		end
+
+		conn = TeleportService.TeleportInitFailed:Connect(function(plr, result, msg)
+			if plr ~= LP or not pending then return end
+			local why = (type(msg) == "string" and msg ~= "") and msg or tostring(result)
+			if result == Enum.TeleportResult.Unauthorized then
+				why = "this game blocks teleports to other games"
+			end
+			failed(attempt, why)
+		end)
+
+		local function header(order, text)
+			return make("TextLabel", {
+				Name = "Header", LayoutOrder = order, Size = UDim2.new(1, -6, 0, 18), BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left,
+				Text = text,
+			}, list)
+		end
+		local function addRow(order, row, label, onClick)
+			local r = make("Frame", {
+				Name = "Row", LayoutOrder = order, Size = UDim2.new(1, -6, 0, 34), BackgroundColor3 = BTN, BorderSizePixel = 0,
+			}, list)
+			make("UICorner", { CornerRadius = UDim.new(0, 8) }, r)
+			make("TextLabel", {
+				Position = UDim2.fromOffset(10, 0), Size = UDim2.new(1, -112, 1, 0), BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = TEXT, TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd, Text = row.name,
+			}, r)
+			local btn = make("TextButton", {
+				AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -5, 0.5, 0), Size = UDim2.fromOffset(90, 24),
+				BackgroundColor3 = ACCENT, AutoButtonColor = true, Font = Enum.Font.GothamBold, TextSize = 13,
+				TextColor3 = TEXT, Text = label,
+			}, r)
+			make("UICorner", { CornerRadius = UDim.new(0, 6) }, btn)
+			r.MouseEnter:Connect(function() r.BackgroundColor3 = BTN_HOVER end)
+			r.MouseLeave:Connect(function() r.BackgroundColor3 = BTN end)
+			btn.Activated:Connect(onClick)
+			row.frame = r
+			buttons[#buttons + 1] = btn
+		end
+
+		-- universal scripts on top: Run closes the picker and loads the script here
+		local uni = {}
+		local uniHeader = (#UNIVERSAL > 0) and header(1, "Universal scripts (any game)") or nil
+		for i, e in ipairs(UNIVERSAL) do
+			local row = { name = e[1] }
+			uni[#uni + 1] = row
+			addRow(1 + i, row, "Run", function()
+				if busy or closed then return end
+				close()
+				run(e, "this game")
+			end)
+		end
+		local gamesHeader = header(1000, "Teleport to a ZenX game")
+		for i, row in ipairs(rows) do
+			addRow(1000 + i, row, "Teleport", function() go(row) end)
+		end
+
+		search:GetPropertyChangedSignal("Text"):Connect(function()
+			local s = search.Text:lower()
+			local function filter(list_)
+				local n = 0
+				for _, row in ipairs(list_) do
+					local hit = s == "" or row.name:lower():find(s, 1, true) ~= nil
+					row.frame.Visible = hit
+					if hit then n = n + 1 end
+				end
+				return n
+			end
+			local nUni, nGames = filter(uni), filter(rows)
+			if uniHeader then uniHeader.Visible = nUni > 0 end
+			gamesHeader.Visible = nGames > 0
+			if not busy and not pending then
+				footer.Text = (nUni + nGames == 0) and "Nothing in ZenX matches that." or idle
+			end
+		end)
+
+		closeBtn.Activated:Connect(close)
+	end)
+	if not okBuild then
+		close()
+		if not quiet then warn("[ZenX] game picker failed: " .. tostring(buildErr)) end
+		return false
+	end
+	return true
+end
+
 -- ─── main ────────────────────────────────────────────────────────────────────
 local gid = game.GameId
 gid = ALIAS[gid] or gid
 local info = GAMES[gid] or GAMES[PLACES[game.PlaceId] or -1]
+if not info and game.GameId == 0 then
+	-- GameId can still read 0 right after joining: give it a moment before calling the game unknown
+	for _ = 1, 20 do
+		task.wait(0.25)
+		if game.GameId ~= 0 then break end
+	end
+	gid = ALIAS[game.GameId] or game.GameId
+	info = GAMES[gid]
+end
 if not info then
+	local msg = "No ZenX script for this game yet (PlaceId " .. tostring(game.PlaceId) .. ")."
+	if G.ZenX_NoGamePicker ~= true then
+		local ok, shown = pcall(gamePicker)
+		if ok and shown then
+			warn("[ZenX] " .. msg .. " Pick a game to teleport to.")
+			return   -- the picker clears the run guard when it closes
+		end
+	end
 	done()
-	return notify("No ZenX script for this game yet (PlaceId " .. tostring(game.PlaceId) .. ").")
+	return notify(msg)
 end
 
 local gameName, list = info[1], info[2]
 quiet = info.quiet == true
 if not quiet then
 	print(("[ZenX loader %s] %s | GameId %d | PlaceId %d"):format(LOADER_VERSION, gameName, game.GameId, game.PlaceId))
+end
+
+-- No For-All key = this file ran without the jnkie stub (e.g. a beta / test line). Hand
+-- over to the official line once: the stub sets the key and the live loader routes as
+-- usual, so a supported game loads its hub instead of a "use the official line" toast.
+-- __ZENX_HANDOFF stops a loop if that run comes back here still without a key.
+if G[KEY_NAME] == nil and _G[KEY_NAME] == nil and not G.__ZENX_HANDOFF then
+	done()
+	G.__ZENX_HANDOFF = true
+	if type(G.SCRIPT_KEY) ~= "string" then G.SCRIPT_KEY = "KEYLESS" end   -- jnkie stubs kick without it
+	local okH, errH = pcall(function() loadstring(game:HttpGet(OFFICIAL_URL))() end)
+	G.__ZENX_HANDOFF = nil
+	if not okH then notify("Could not start the ZenX loader: " .. tostring(errH)) end
+	return
 end
 
 local pick = G.ZenX_Pick
