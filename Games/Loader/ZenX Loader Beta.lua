@@ -301,9 +301,13 @@ local PLACES = {
 }
 
 -- Universal scripts: run in any game, listed on top of the game picker with a Run button.
--- Plain (ungated) For-All files, so they load without the key.
+-- They load without the key: ungated For-All files, or a third-party script straight from its
+-- author's GitHub (never a scriptblox / reupload wrapper). Third-party ones checked 12-13:
+-- readable source, nothing sent out except their own GitHub loads.
 local UNIVERSAL = {
 	{ "Dex++", url = FORALL .. "Universal/dex.lua" },
+	{ "SimpleSpy (remote spy)", url = "https://raw.githubusercontent.com/78n/SimpleSpy/main/SimpleSpyBeta.lua" },
+	{ "Emote GUI", url = "https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua" },
 }
 
 -- GameId -> the place the game picker's Teleport button sends you to (the game's
