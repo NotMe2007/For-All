@@ -65,7 +65,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 35 | Wanted | V0.3.5 | Public build, **needs testing** (11 Dec: Bunker 01 keeps away from the mutants and shoots the ones in the way, loot behind opened lab doors, Faceless Man gems (beta), auto rejoin, car trips back to the bunker) |
 | 36 | Watch Number Go Up | V3 | Stable |
 | 37 | Wingblade Arena | V4 | Stable |
-| 38 | World // Zero | V6.2 | Public build (14 Dec: auto world events, waystone unlock + fast travel, free advent day, daily quests, auto prestige) |
+| 38 | World // Zero | V6.3 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -649,7 +649,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 38. World // Zero (V6.2, public build)
+## 38. World // Zero (V6.3, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
@@ -668,6 +668,9 @@ Covers:
 - Fast travel: long trips in a town use an unlocked waystone or a running world event when that is faster
 - Advent calendar: claims today's free day
 - Auto prestige (off by default): levels up, does and claims every main quest, then prestiges, and starts again
+- SUBCLASS tab: pick one or more subclasses and it farms until you own them all (levels up, switches to the class each one needs, does the tower floors, bosses or kills it takes), then switches you back
+- Smart skill combos for every class; skills that cost your own HP only fire above the HP you set (never at or under 65%)
+- Starbreaker / Leviathan kills are farmed in the Infinite Tower (or the best dungeon). For Starbreaker it gathers the floor's mobs, waits above them while the skill cools down and fights only while its buff is up. It can start a new tower run after a set number of floors
 - Never attacks players, also not in PvP arenas or duels
 
 **Notes:**
@@ -680,5 +683,6 @@ Covers:
 - Daily and weekly quests with a chest reward are claimed only at max level, so the gear in them is max level. Dailies you leave unclaimed can be lost at the daily reset.
 - Auto prestige resets your level. It only prestiges once every main quest is done and claimed; quests it can't do itself (house quests) it lists for you.
 - "Send the attack myself" (direct wire) is off by default.
+- Subclass farm: prestiging for the legendary subclasses is off by default (it resets your level). Some subclasses take many hours (Starbreaker needs 7500 kills).
 - The Guild Hub's baby boarwolves are skipped (they can't be killed).
 - Party: friends only by default. The leader only starts with the whole party there; members never start or hop on their own and follow the leader's choice after a run. Party play is new: report anything odd.
