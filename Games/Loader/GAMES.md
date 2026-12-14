@@ -65,7 +65,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 35 | Wanted | V0.3.5 | Public build, **needs testing** (11 Dec: Bunker 01 keeps away from the mutants and shoots the ones in the way, loot behind opened lab doors, Faceless Man gems (beta), auto rejoin, car trips back to the bunker) |
 | 36 | Watch Number Go Up | V3 | Stable |
 | 37 | Wingblade Arena | V4 | Stable |
-| 38 | World // Zero | V6 | Public build (new: PARTY tab, game-menu buttons, switches kept after a hop, more boss dodging) |
+| 38 | World // Zero | V6.1 | Public build (14 Dec: Christmas codes, new auto sell order, world quests across all worlds, no more getting stuck on a mob it can't hit) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -649,24 +649,26 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 38. World // Zero (V6, public build)
+## 38. World // Zero (V6.1, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
 - Towers, including the Infinite Tower (endless: a run ends at the death and the next one starts)
 - Quests, codes, battle pass and Collection Book claims
-- Gear: auto equip, gold-only upgrades, bank storing, auto sell by your rules
+- Gear: auto equip, gold-only upgrades, bank storing, auto sell by your rules: every rarity under the one you keep sells, then the wrong level, and bad rolls wait (in the bank with auto bank on) until space runs low, then the worst go first
 - Pets: hatching, auto equip, auto sell below a kept rarity
 - PARTY tab: a leader waits for 2-6 friends before it starts; members join or follow the leader by themselves
 - Game-menu buttons (Settings): Hub, Bank, Upgrade / Transmog and Pet Fuse (plus Sell, Storage, Charms) in the game's own menu, handy on mobile
 - Your switches stay as you left them after a server hop
 - Nightmare dungeons (the 3 rotating slots); Treasure Hunt is skipped
+- World quests: travels world to world for kill quests, finds the mobs by itself and skips a quest that stops moving; can switch to Auto Dungeon when they're all done
 
 **Notes:**
 - Start in a world hub (e.g. Crescent Cove) or inside a supported dungeon.
 - A dungeon the script has no plan for yet: Auto Dungeon switches itself off and tells you. Play that one by hand.
 - With "Re-run after a dungeon teleport" on, dungeon teleports reload the hub by themselves.
 - Auto sell and pet selling remove items for gold. Locked, favourited, worn and upgraded items are always kept, but check your rules before you turn them on.
+- Auto sell writes every sale to `ZenX/wz_sold.log` in your executor's workspace.
 - It never spends crystals or Robux (upgrades are gold only).
 - "Send the attack myself" (direct wire) is off by default.
 - The Guild Hub's baby boarwolves are skipped (they can't be killed).
