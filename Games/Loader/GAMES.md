@@ -65,7 +65,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 35 | Wanted | V0.3.5 | Public build, **needs testing** (11 Dec: Bunker 01 keeps away from the mutants and shoots the ones in the way, loot behind opened lab doors, Faceless Man gems (beta), auto rejoin, car trips back to the bunker) |
 | 36 | Watch Number Go Up | V3 | Stable |
 | 37 | Wingblade Arena | V4 | Stable |
-| 38 | World // Zero | V6.1 | Public build (14 Dec: Christmas codes, new auto sell order, world quests across all worlds, no more getting stuck on a mob it can't hit) |
+| 38 | World // Zero | V6.2 | Public build (14 Dec: auto world events, waystone unlock + fast travel, free advent day, daily quests, auto prestige) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -649,7 +649,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 38. World // Zero (V6.1, public build)
+## 38. World // Zero (V6.2, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
@@ -662,6 +662,13 @@ Covers:
 - Your switches stay as you left them after a server hop
 - Nightmare dungeons (the 3 rotating slots); Treasure Hunt is skipped
 - World quests: travels world to world for kill quests, finds the mobs by itself and skips a quest that stops moving; can switch to Auto Dungeon when they're all done
+- Daily quests in your slots and world event quests (goes to the right world and waits for the event)
+- Auto world events: joins, fights and opens the 2 free chests
+- Waystones: a button unlocks the ones you don't have yet in that world; the waystone menu closes by itself while farming
+- Fast travel: long trips in a town use an unlocked waystone or a running world event when that is faster
+- Advent calendar: claims today's free day
+- Auto prestige (off by default): levels up, does and claims every main quest, then prestiges, and starts again
+- Never attacks players, also not in PvP arenas or duels
 
 **Notes:**
 - Start in a world hub (e.g. Crescent Cove) or inside a supported dungeon.
@@ -669,7 +676,9 @@ Covers:
 - With "Re-run after a dungeon teleport" on, dungeon teleports reload the hub by themselves.
 - Auto sell and pet selling remove items for gold. Locked, favourited, worn and upgraded items are always kept, but check your rules before you turn them on.
 - Auto sell writes every sale to `ZenX/wz_sold.log` in your executor's workspace.
-- It never spends crystals or Robux (upgrades are gold only).
+- It never spends crystals or Robux (upgrades are gold only). World events never open the 3rd chest (it needs a Robux pass) and the advent calendar never buys a missed day.
+- Daily and weekly quests with a chest reward are claimed only at max level, so the gear in them is max level. Dailies you leave unclaimed can be lost at the daily reset.
+- Auto prestige resets your level. It only prestiges once every main quest is done and claimed; quests it can't do itself (house quests) it lists for you.
 - "Send the attack myself" (direct wire) is off by default.
 - The Guild Hub's baby boarwolves are skipped (they can't be killed).
 - Party: friends only by default. The leader only starts with the whole party there; members never start or hop on their own and follow the leader's choice after a run. Party play is new: report anything odd.
