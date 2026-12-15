@@ -62,7 +62,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 32 | The Lost Land | V2 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 34 | Ultra Unfair | V3 | Stable |
-| 35 | Wanted | V0.3.5 | Public build, **needs testing** (11 Dec: Bunker 01 keeps away from the mutants and shoots the ones in the way, loot behind opened lab doors, Faceless Man gems (beta), auto rejoin, car trips back to the bunker) |
+| 35 | Wanted | V0.3.6 | Public build, **needs testing** (15 Dec: Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief; the bag keeps room for the gem. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
 | 36 | Watch Number Go Up | V3 | Stable |
 | 37 | Wingblade Arena | V4 | Stable |
 | 38 | World // Zero | V6.3 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
@@ -568,7 +568,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 35. Wanted (V0.3.5)
+## 35. Wanted (V0.3.6)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -618,6 +618,14 @@ V0.3.5 (11 Dec, game v40187), **needs testing**:
 - **Keypads**: a mutant at a keypad no longer holds the run up for minutes.
 - **Car back to the bunker**: the trip from Sir B to the bunker lift drives now (about 30 s instead of 2 minutes of flying).
 - **Auto rejoin** (Settings, on): on the game's own "error loading your game, please rejoin" screen it rejoins and the hub comes back with your settings (3 times in 10 minutes at most). Automatic server hops now wait until the game has loaded.
+
+V0.3.6 (15 Dec, game v40195; checked on the 13 Dec and 15 Dec game updates):
+- **Faceless Man gems tested in game** (EVENTS, beta, off): on 15 Dec it opened his door, talked to him, took the Anti-Matter Gem in the Faceless Dimension and sold it at Chief ($12,666), twice, in 2 servers of the same opening. A new server in the same opening has its own gem, so "hop after a gem" gets more than one per opening (the hop itself was not tested).
+- **The game brings you back by itself** a few seconds after you take the gem (to a spawn point, the gem stays in your bag). The hub waits for that now instead of looking for a way out.
+- **Room for the gem**: while the gem run is still to come, the bunker loot leaves 15 kg free in the bag for it (before, the bag was full within a minute and the gem never fit). If the room is short it sells first.
+- **The gem goes to Chief first**: a gem in your bag is sold before the next bunker run, so a death in there can't take it.
+- **Fixes**: a walk that never reached the Faceless Man no longer counts as one of the 3 tries, a gem counts only once it is in your bag, no server hop while the gem is still unsold, and his lab floor is searched until his door is found.
+- The bunker lift only answers a call from close to its button (about 18 studs worked, 40 did not), so the hub still walks up to it.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
