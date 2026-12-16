@@ -16,6 +16,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
 - **Your report:** the loader prints `[ZenX tester V11] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
 - **Script version:** shown in the hub window title or on its Info/Settings tab.
+- **Stronger protection (16 Dec):** 29 hubs were re-packed with the new ZenX Obfuscator and got a new version number (Anime Card Clash, BedWars, Blade Ball, Creatures of Sonaria, ERLC, Grow a Garden 2, My Cafe, TrenchLine and Watch Number Go Up are unchanged). Nothing in the features changed. The files are bigger, so the first load can take a few seconds longer. If a hub stopped working after this, report it with the version from its window title.
 
 ## Before you report anything
 
@@ -28,44 +29,44 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 
 | # | Game | Script version | Status |
 |---|------|----------------|--------|
-| 1 | Adopt Me! | V3 | New, needs testing |
+| 1 | Adopt Me! | V4 | New, needs testing |
 | 2 | Anime Card Clash | 2026.10.13 | Stable |
-| 3 | Anime Warriors III | V0.4.5 | Stable |
-| 4 | Attack on Titan Revolution | V8 | New: auto farm + auto play, **needs testing** on other executors |
+| 3 | Anime Warriors III | V0.4.6 | Stable |
+| 4 | Attack on Titan Revolution | V9 | New: auto farm + auto play, **needs testing** on other executors |
 | 5 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
-| 6 | Bee Swarm Simulator | 0.0.25 | **Needs testing** (new: Progress tab, Configuration tab, mob kiting, Walk Speed) |
+| 6 | Bee Swarm Simulator | 0.0.26 | **Needs testing** (new: Progress tab, Configuration tab, mob kiting, Walk Speed) |
 | 7 | Blade Ball | V1.0.5 | **Needs testing** |
-| 8 | Break Your Bones | V4 | Stable |
-| 9 | Catch And Tame | V4 | **Needs testing** |
-| 10 | Claw Fishing | V9 | **Needs testing** |
+| 8 | Break Your Bones | V5 | Stable |
+| 9 | Catch And Tame | V5 | **Needs testing** |
+| 10 | Claw Fishing | V0.1.0 | **Needs testing** |
 | 11 | Creatures of Sonaria | V0.7.7 | Stable |
-| 12 | Driving Empire | V6 | **Needs testing** |
+| 12 | Driving Empire | V7 | **Needs testing** |
 | 13 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
-| 14 | Farm a Fish | V2.5.1.4 | Stable (public build) |
-| 15 | Final Swarm | V5 | Stable |
-| 16 | Gorilla Warfare (Survive a Million Monkeys) | V7 | **Needs testing** (11-27 game update) |
+| 14 | Farm a Fish | V2.5.1.5 | Stable (public build) |
+| 15 | Final Swarm | V6 | Stable |
+| 16 | Gorilla Warfare (Survive a Million Monkeys) | V8 | **Needs testing** (11-27 game update) |
 | 17 | Grow a Garden 2 | V0.1.5 | Stable |
-| 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V2 (anti-AFK rework) | **Needs testing** (new hub 12-07) |
-| 19 | Hunt Giant Fish | V6 | **Needs testing** |
-| 20 | Illegal Soccer | V4 | **Needs testing** (new: sweeper keeper that reads the shooter's aim, wall-proof shots, jump shot / chip / flick, goal celebration, screens their keeper's throws) |
-| 21 | Jujutsu: Zero | V6 | Stable |
+| 18 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V3 | **Needs testing** (new hub 12-07) |
+| 19 | Hunt Giant Fish | V7 | **Needs testing** |
+| 20 | Illegal Soccer | V5 | **Needs testing** (new: sweeper keeper that reads the shooter's aim, wall-proof shots, jump shot / chip / flick, goal celebration, screens their keeper's throws) |
+| 21 | Jujutsu: Zero | V7 | Stable |
 | 22 | My Cafe | V2 | **Needs testing** |
-| 23 | Pay Your Debts! | V3 | **Needs testing** |
-| 24 | Pet Simulator 99 | V1.6 | **Needs testing** (new: Christmas RNG event tab: auto roll, upgrades, zones, dice, pet sell, potions) |
-| 25 | Pop & Collect (Pop Bubbles) | V5 | Public build (fix: auto attack really throws now) |
-| 26 | Reeled | V9 | **Needs testing** |
-| 27 | RoWorld | V5 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
-| 28 | Route 06 | V4 | **Needs testing** |
-| 29 | Soul Eater: Resonance | V6 | Stable (Q dash experimental) |
-| 30 | Soul Hero | V6 | **Needs testing** |
-| 31 | Steal An Egg | V7 | Stable |
-| 32 | The Lost Land | V2 | Stable (no GUI) |
+| 23 | Pay Your Debts! | V4 | **Needs testing** |
+| 24 | Pet Simulator 99 | V1.7 | **Needs testing** (new: Christmas RNG event tab: auto roll, upgrades, zones, dice, pet sell, potions) |
+| 25 | Pop & Collect (Pop Bubbles) | V6 | Public build (fix: auto attack really throws now) |
+| 26 | Reeled | V0.1.0 | **Needs testing** |
+| 27 | RoWorld | V6 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
+| 28 | Route 06 | V5 | **Needs testing** |
+| 29 | Soul Eater: Resonance | V7 | Stable (Q dash experimental) |
+| 30 | Soul Hero | V7 | **Needs testing** |
+| 31 | Steal An Egg | V8 | Stable |
+| 32 | The Lost Land | V3 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
-| 34 | Ultra Unfair | V3 | Stable |
-| 35 | Wanted | V0.3.7 | Public build, **needs testing** (15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
+| 34 | Ultra Unfair | V4 | Stable |
+| 35 | Wanted | V0.3.8 | Public build, **needs testing** (15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
 | 36 | Watch Number Go Up | V3 | Stable |
-| 37 | Wingblade Arena | V4 | Stable |
-| 38 | World // Zero | V6.3 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
+| 37 | Wingblade Arena | V5 | Stable |
+| 38 | World // Zero | V6.4 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -75,7 +76,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 
 ---
 
-## 1. Adopt Me! (V3)
+## 1. Adopt Me! (V4)
 Farms pet and baby needs with the game's own timers. It also rotates Full Grown pets, can buy eggs with bucks, and claims paychecks, daily login, achievements and battle pass. It never trades, sells or releases.
 
 **Features:**
@@ -101,7 +102,7 @@ Collects world pickups (elixirs, potions, boxes) with priority/exclude filters. 
 - Leave **Auto Update / Update URL** blank.
 - Auto Rejoin doesn't re-run the script. Put the loader in autoexec if you test it.
 
-## 3. Anime Warriors III (V0.4.5)
+## 3. Anime Warriors III (V0.4.6)
 Full hub covering:
 - Auto farm, kill aura, priority queue
 - Eggs, quests, shop, trait reroller
@@ -112,7 +113,7 @@ Full hub covering:
 - "Auto Hatch - server" needs the game's auto-hatch unlock. Otherwise use "Auto Open - manual loop".
 - Panic: "Stop ALL server auto". Use "Unload ZenX" before re-running.
 
-## 4. Attack on Titan Revolution (V8)
+## 4. Attack on Titan Revolution (V9)
 Rebuilt from scratch. Lobby tabs: LOBBY, REWARDS, GEAR, MARKET, ESP, SETTINGS. In a mission: MATCH, ESP, SETTINGS.
 
 - **Auto farm (MATCH tab):** flies with your real ODM gear, slashes napes from behind and refills at the gas tanks. It rests at the HQ tanks when HP is low, escapes titan grabs, and can use Hand Grinder from your hotbar.
@@ -149,7 +150,7 @@ An unofficial BedWars revival of 7GrandDad's Vape V4: the classic Vape GUI and m
 - AutoBank needs you within ~20 studs of your personal chest: the game refuses chest moves from further away.
 - New in the ZenX loader: report anything broken with the module name.
 
-## 6. Bee Swarm Simulator (0.0.25)
+## 6. Bee Swarm Simulator (0.0.26)
 Macro V3 on SeneX. It covers:
 - Field farming with auto convert
 - Quests, planters, bosses/Vicious Bee
@@ -184,7 +185,7 @@ Auto parry with:
 - Works in every Blade Ball experience: the main game, March Battles (50 players), Blade Ball Event and Blade League. Before V1.0.4 the last three said "Wrong game". Auto parry stays idle in Soccer / Hovergoal rounds (goal targets are not supported yet), so in Blade League it may do nothing.
 - If you get kicked, the hub saves `BladeBall_kick_<time>.json` in your executor's workspace folder. Send it with the report.
 
-## 8. Break Your Bones (V4)
+## 8. Break Your Bones (V5)
 Farms bone breaks (slam or slide-push) with auto cash-out. Also automates:
 - Spells, upgrades, rebirths
 - Quests, pals, forge, free rewards
@@ -195,7 +196,7 @@ Farms bone breaks (slam or slide-push) with auto cash-out. Also automates:
 - If quest progress goes negative, press **Restart Quest**.
 - After a teleport it reloads the tester build by itself.
 
-## 9. Catch And Tame (V4)
+## 9. Catch And Tame (V5)
 Covers:
 - Auto lasso/catch by rarity, minigames, fishing
 - Submarine, farming, fruit/food buying
@@ -207,7 +208,7 @@ Covers:
 - Auto Fish: stand at the water, facing it, with the rod in your backpack.
 - Settings warns you if the game updated. Report that warning.
 
-## 10. Claw Fishing (V9)
+## 10. Claw Fishing (V0.1.0)
 Drives the boat and catches fish by rarity/value filters. It also:
 - Docks to deposit and collect cash
 - Buys gear, aquarium upgrades and rebirths
@@ -231,7 +232,7 @@ Covers:
 - Toggles with a warning sign are riskier. **Alt only.**
 - Don't spam toggles.
 
-## 12. Driving Empire (V6)
+## 12. Driving Empire (V7)
 Job farm: it drives your own car to ATMs, deliveries and crime scenes (Criminal, Police and Delivery money). Also has vehicle mods, ESP and teleports.
 
 **Notes:**
@@ -258,7 +259,7 @@ New build, nothing has been played in-game yet. Tabs:
 - Config: `workspace/ZenX_Studio/ERLC`. Delete it to reset.
 - Executor needs `getconnections`, `debug.getupvalue(s)` and `Drawing` (ESP + FOV circle).
 
-## 14. Farm a Fish (V2.5.1.4, public build)
+## 14. Farm a Fish (V2.5.1.5, public build)
 Autopilot that:
 - Farms, buys, crafts
 - Feeds and mutates pets
@@ -286,7 +287,7 @@ V2.5.1.4 (Christmas update, 12-06), Event tab:
 - Workspace folder `ZenX_Studio/Farm a Fish` holds the configs (an old `MentalHubFAF` folder is imported once). Delete it to get a fresh config.
 - Don't put anything in `SCRIPT_KEY` for tester runs.
 
-## 15. Final Swarm (V5)
+## 15. Final Swarm (V6)
 Wave survival helper:
 - Auto dodge boss attacks and units
 - Lava avoid, no knockback/slow
@@ -298,7 +299,7 @@ Wave survival helper:
 - Settings aren't saved. Set them again each execute.
 - Report damage taken with Auto Dodge + Keep away **on**.
 
-## 16. Gorilla Warfare (V7)
+## 16. Gorilla Warfare (V8)
 Auto-shoots monkeys and bosses through the game's aim system and dodges telegraphed blasts. It can also shift your hitbox **under** the map (the default). V6 (game update 11-27) adds:
 - Medal Vault (Medals, replaces the Halloween Cauldron) and the CitySquare map with auto unlock
 - Dodges Sniper shots and Spitter spit, and shoots Shamans and Snipers first
@@ -328,7 +329,7 @@ Covers:
 - Config: `workspace/ZenX/GrowAGarden2`. Delete it to reset.
 - Say whether "Only sell during market boost" / Double-or-Nothing were on when reporting coin issues.
 
-## 18. Hatch 99 Chickens (V2)
+## 18. Hatch 99 Chickens (V3)
 New ZenX Studio hub (SeneX UI), rebuilt from scratch. Everything runs through one scheduler, so features never fight over your character: the obby (Suspicious Tiles) is never pulled away mid-run.
 - Smart auto click (upgrades when the coops are full), click helper, auto buy buildings, main + sub upgrades
 - Coop / duplicator crates, refine, giant eggs, mutate, ship, foxes
@@ -345,7 +346,7 @@ New ZenX Studio hub (SeneX UI), rebuilt from scratch. Everything runs through on
 - **Leave the gift toggles OFF** unless you mean it. They give your items away and are never saved.
 - End key = PANIC (everything off).
 
-## 19. Hunt Giant Fish (V6)
+## 19. Hunt Giant Fish (V7)
 Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses, sells/keeps catches, buys upgrades and claims every free reward.
 
 **Notes:**
@@ -353,7 +354,7 @@ Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses
 - Executor needs `queue_on_teleport`, `readfile`/`writefile` and `debug.getupvalue`.
 - If the hub draws over the game's start screen, report it.
 
-## 20. Illegal Soccer (V4)
+## 20. Illegal Soccer (V5)
 4v4 soccer autopilot + combat helpers. Tabs: AUTOPLAY, BALL, DEFENSE, ANTI, ITEMS, VISUALS, MATCH, SETTINGS.
 - **AUTOPLAY:** plays the match for you: chases the ball, dribbles round blockers, shoots from a good angle, passes when pressured, calls for the ball, tackles, and keeps goal when the game makes you GK. Smart pathing walks round barricades and walls (and hops + sidesteps when stuck), and it volleys balls in the air. New in V4: after a goal it stops chasing, walks back to the centre and emotes when your team scored; when their keeper holds the ball it stops trying to hit him (he can't be hit) and hangs back in front of the player he'll throw to, then jumps to catch the throw.
 - **BALL:** auto shoot (range, power, aim away from keeper / center / random corner), fake-out shots (looks at one corner, shoots the other), auto volley / jump kick (bicycle kick when it can jump first), auto pass (now checks the lane is clear), auto call for pass. New in V4: every shot is test-fired with the game's own ball physics first, so it shoots through gaps or over the walls placed on the goal instead of into them; jump shots, chips and rainbow flicks.
@@ -369,7 +370,7 @@ Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses
 - Infinite stamina is client side and marked risky.
 - Say whether you were GK, which items you had, and what the hub did when you report.
 
-## 21. Jujutsu: Zero (V6)
+## 21. Jujutsu: Zero (V7)
 PvE grinder:
 - NPC farm with your skills
 - Level/story/board quests, auto grade up
@@ -396,14 +397,14 @@ Order bot (take, make, serve). It also:
 - When reporting, turn on **Settings > Debug log** and copy the `[ZenX]` console lines.
 - Say if the game updated.
 
-## 23. Pay Your Debts! (V3)
+## 23. Pay Your Debts! (V4)
 The game swings for you. The hub steers your aim at the best piggy cluster and automates runs, bills, shopping, perks and rewards.
 
 **Notes:**
 - You only need Auto Aim + Auto Start Run.
 - **Leave "Unlock destructive actions" OFF.** Rebirth, Bankruptcy and Next Cycle wipe cycle progress, and "All In" is a real gamble.
 
-## 24. Pet Simulator 99 (V1.6)
+## 24. Pet Simulator 99 (V1.7)
 Covers:
 - Christmas RNG tab (event): auto enter, auto roll, hide rolls, upgrades, zones, weather boost zones, dice, Pet Merchant sell, potion craft + drink, luck chests, stations, daily elf, Season Pass
 - Zone farm
@@ -437,7 +438,7 @@ V1.5 (11 Dec):
 - If the HUD vanishes after a minigame, use **Minigames > Fix HUD**.
 - Config folder: `workspace/ZenX`.
 
-## 25. Pop & Collect / Pop Bubbles (V5, public build)
+## 25. Pop & Collect / Pop Bubbles (V6, public build)
 Covers:
 - Auto attack: keeps the game's own Auto Attack on, 360 auto attack (hits bubbles all around you, not only where the camera looks) and fast auto attack (fire rate slider)
 - Collect range for cash / gems / essence drops
@@ -453,7 +454,7 @@ Covers:
 - Boss HP is server-side: there is no god mode, the dodge does the work.
 - It never spends Robux and does not unlock gamepass features (Auto Target, Auto Collect).
 
-## 26. Reeled (V9)
+## 26. Reeled (V0.1.0)
 Covers:
 - Auto-cast fishing (insta cast, cast lock, no camera shake)
 - Silent headshot aim + auto fire, full-auto, zero recoil, fast reload
@@ -469,7 +470,7 @@ Covers:
 - Auto refill ammo only works at the Ammo Box.
 - The menu shows up first. Buttons say "still loading" until the game has finished loading.
 
-## 27. RoWorld (V5)
+## 27. RoWorld (V6)
 Territory-conquest bot (Airfront maps):
 - PLAY: auto spawn, expand, attack, boats, build, warships, alliances
 - MATCH: auto play solo, or join live public matches (auto queue)
@@ -481,7 +482,7 @@ Territory-conquest bot (Airfront maps):
 - Never buy anything with Robux from the shop prompts.
 - Say which map and mode (solo / online) when you report.
 
-## 28. Route 06 (V4)
+## 28. Route 06 (V5)
 Zombie co-op:
 - Silent aim, auto shoot, kill aura
 - Objectives, loot/shop at checkpoints
@@ -492,7 +493,7 @@ Zombie co-op:
 - RISKY toggles (gun aura, fast fire, reach, speed > 1.15x, noclip, car autopilot) are likely kick sources. Test them last.
 - **End** = kill switch.
 
-## 29. Soul Eater: Resonance (V6)
+## 29. Soul Eater: Resonance (V7)
 Covers:
 - Attack aura with smart block, gun range slider (death sniper hits up to ~48 studs)
 - Auto skills (or all skills 1-5) and silent aim
@@ -508,7 +509,7 @@ Covers:
 - Re-execute after every teleport.
 - **"Redeem resetmystats" really resets your stats.**
 
-## 30. Soul Hero (V6)
+## 30. Soul Hero (V7)
 Idle auto-battler:
 - Progress levels, skill tree, rebirth
 - Totems, summon/hatch/evolve heroes
@@ -521,7 +522,7 @@ Robux-prompt killswitch is on by default.
 - Being in a party blocks rebirth.
 - Re-execute after rejoin.
 
-## 31. Steal An Egg (V7)
+## 31. Steal An Egg (V8)
 Covers:
 - Place/hatch eggs, sell pets
 - Auto-steal with safe-escape prediction
@@ -533,7 +534,7 @@ Covers:
 - Guards can still catch you.
 - "Auto trade up + craft essence" is irreversible.
 
-## 32. The Lost Land (V2, no GUI)
+## 32. The Lost Land (V3, no GUI)
 Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink/heal. It never touches player buildings.
 
 **Notes:**
@@ -556,7 +557,7 @@ Tower defense autopilot. Tabs: MATCH, LOBBY, SETTINGS.
 - Settings are saved in `ZenX_TrenchLine_settings.json` (executor workspace). Delete it to reset.
 - Say which map, mode and wave when you report.
 
-## 34. Ultra Unfair (V3)
+## 34. Ultra Unfair (V4)
 Covers:
 - Auto attack with the game's own input
 - Kill aura, float, clone summons
@@ -568,7 +569,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 35. Wanted (V0.3.7)
+## 35. Wanted (V0.3.8)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -650,7 +651,7 @@ Incremental farmer:
 - Rejoin/Server Hop reload the tester build by themselves.
 - Use **Unload ZenX** (System tab) before re-executing.
 
-## 37. Wingblade Arena (V4)
+## 37. Wingblade Arena (V5)
 PvP spear arena:
 - Silent spear aim, aim assist, auto-block
 - Movement boosts, anti-knockback
@@ -665,7 +666,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 38. World // Zero (V6.3, public build)
+## 38. World // Zero (V6.4, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
