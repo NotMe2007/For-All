@@ -64,7 +64,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 32 | The Lost Land | V3 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 34 | Ultra Unfair | V5 | Stable |
-| 35 | Wanted | V0.3.8 | Public build, **needs testing** (15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
+| 35 | Wanted | V0.4.1 | Public build, **needs testing** (16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
 | 36 | Watch Number Go Up | V5 | **Needs testing** |
 | 37 | Wingblade Arena | V5 | Stable |
 | 38 | World // Zero | V6.5 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
@@ -570,7 +570,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 35. Wanted (V0.3.8)
+## 35. Wanted (V0.4.1)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -636,6 +636,13 @@ V0.3.7 (15 Dec, game v40195), **needs testing** (not run in game yet):
 - Keys work while the hub is hidden, not while you type in chat. A toggle flips (a small note says on / off), a button runs.
 - Keys are saved (ZenX/Wanted/keybinds.json) and come back every server and every execute. Loading a config does not change them. **Clear every keybind** resets them.
 - If you move hide / show off K, the new key works at once and K keeps working too until you execute the hub again.
+
+V0.4.1 (16 Dec, game v40195):
+- **Bunker vaults open now** (EVENTS, part of "open locked doors"): when a door it has the code for has no power, it turns on the power panels on that floor first, then opens it. Tested in game: the Reserve Vault and the Armory opened and the fruit inside came along.
+- **Loot in a locked vault** is left until the vault opens (before, it kept trying to grab it and got nothing).
+- **Rare items first** (EVENTS): pick Bitcoin, Diamond, Amethyst, Emerald, Ruby, Sapphire or Rollie. They are grabbed first, on any floor, past the item filter, with a toast when one shows up. **Rare items only** takes nothing else in there. Not seen in game yet (no rare item spawned while testing, only a Sapphire was spotted).
+- **Item filter note**: when the bunker run leaves with nothing because of your loot filter, the log and a toast say so.
+- Shorter menu text.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
