@@ -13,6 +13,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 - **Window after a hop (SeneX V3.7):** the menu comes back the way you left it: closed, minimised, and where it was on screen.
 - **Silent mode (SeneX V3.7):** Settings (gear) > Loading > **Silent mode (next load)**. From the next load on there is no splash, no window and no notifications; the script runs in the background. Press **End** to show the window; after that, hops keep it the way you have it until your next execute. In hubs where End is the panic key, that first press only shows the window and does not panic. Needs a keyboard.
 - **Error reports (SeneX V3.9):** when a hub feature breaks, the hub sends the error to ZenX so we can fix it: the message, which feature, and the script / SeneX / executor version. Usernames, display names, user ids, the server id, keys, webhooks, cookies, emails and IPs are removed on your PC before anything is sent. If you linked Discord in SeneX (Settings > Discord), your Discord id is attached so a support ticket can find your reports. Each error is sent once per PC. Turn it off in Settings (gear) > **Error reports**.
+- **Language (SeneX V4.2):** Settings (gear) > **Language** picks English or Français. It is saved for every hub, and a French Roblox account starts in French. Wanted is fully in French; other hubs only have the settings in French for now.
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
 - **Your report:** the loader prints `[ZenX tester V11] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
 - **Script version:** shown in the hub window title or on its Info/Settings tab.
@@ -64,7 +65,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 32 | The Lost Land | V3 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 34 | Ultra Unfair | V5 | Stable |
-| 35 | Wanted | V0.4.1 | Public build, **needs testing** (16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
+| 35 | Wanted | V0.4.3 | Public build, **needs testing** (17 Dec: French (Language in Settings); bank vault no longer skipped when it loads in slowly. 16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
 | 36 | Watch Number Go Up | V5 | **Needs testing** |
 | 37 | Wingblade Arena | V5 | Stable |
 | 38 | World // Zero | V6.5 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
@@ -570,7 +571,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 35. Wanted (V0.4.1)
+## 35. Wanted (V0.4.3)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -643,6 +644,11 @@ V0.4.1 (16 Dec, game v40195):
 - **Rare items first** (EVENTS): pick Bitcoin, Diamond, Amethyst, Emerald, Ruby, Sapphire or Rollie. They are grabbed first, on any floor, past the item filter, with a toast when one shows up. **Rare items only** takes nothing else in there. Not seen in game yet (no rare item spawned while testing, only a Sapphire was spotted).
 - **Item filter note**: when the bunker run leaves with nothing because of your loot filter, the log and a toast say so.
 - Shorter menu text.
+
+V0.4.2 + V0.4.3 (17 Dec, game v40195), **needs testing**:
+- **French:** Settings (gear) > **Language** > Français. Menus, info text, toasts and status lines show in French; a French Roblox account starts in French. Silent aim, ESP and the logs stay English for now. Report any English left or odd French.
+- **Bank vault** (Discord: it only robbed ATMs): when the vault had not loaded in yet (slow PC or phone) the run took it as already robbed and skipped it for 20 minutes. Now it moves closer, waits for it to load, and tries again.
+- The VAULTS status says when it waits because another player is near the bank.
 
 **Notes:**
 - Server hop reloads the tester build automatically.
