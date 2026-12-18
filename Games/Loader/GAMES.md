@@ -65,7 +65,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 32 | The Lost Land | V3 | Stable (no GUI) |
 | 33 | TrenchLine: Tower Defense | V2 | **New, needs testing** |
 | 34 | Ultra Unfair | V5 | Stable |
-| 35 | Wanted | V0.4.3 | Public build, **needs testing** (17 Dec: French (Language in Settings); bank vault no longer skipped when it loads in slowly. 16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
+| 35 | Wanted | V0.4.4 | Public build, **needs testing** (18 Dec: bank vault and laundromat work again (the 10 Dec game update broke both: the vault was skipped every round, the laundromat never found its washers) - tested in game; the laundromat also stops when the route passes close by. 17 Dec: French (Language in Settings); bank vault no longer skipped when it loads in slowly. 16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
 | 36 | Watch Number Go Up | V5 | **Needs testing** |
 | 37 | Wingblade Arena | V5 | Stable |
 | 38 | World // Zero | V6.5 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
