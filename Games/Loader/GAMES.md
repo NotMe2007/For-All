@@ -68,7 +68,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 35 | Wanted | V0.4.5 | Public build, **needs testing** (18 Dec: car trips by Sir B no longer get stuck in the customs / repair garage - it leaves the garage and gets out of the car by itself, tested in game; bank vault and laundromat work again (the 10 Dec game update broke both: the vault was skipped every round, the laundromat never found its washers) - tested in game; the laundromat also stops when the route passes close by. 17 Dec: French (Language in Settings); bank vault no longer skipped when it loads in slowly. 16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
 | 36 | Watch Number Go Up | V5 | **Needs testing** |
 | 37 | Wingblade Arena | V5 | Stable |
-| 38 | World // Zero | V6.5 | Public build (14 Dec: SUBCLASS tab farms the subclasses you pick, smart skill combos, Starbreaker tower farm) |
+| 38 | World // Zero | V6.7 | Public build (19 Dec: North Pole / Korrupted Klaus auto farm incl. the sky phase, event hub dailies, CHARACTER tab) |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -680,7 +680,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 38. World // Zero (V6.5, public build)
+## 38. World // Zero (V6.7, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
@@ -703,6 +703,10 @@ Covers:
 - Smart skill combos for every class; skills that cost your own HP only fire above the HP you set (never at or under 65%)
 - Starbreaker / Leviathan kills are farmed in the Infinite Tower (or the best dungeon). For Starbreaker it gathers the floor's mobs, waits above them while the skill cools down and fights only while its buff is up. It can start a new tower run after a set number of floors
 - Never attacks players, also not in PvP arenas or duels
+- North Pole (Christmas event, Korrupted Klaus): Auto Dungeon runs it over and over. It rides your reindeer in the sky phase and hits every throw and counter on the game's own ring. It also grabs Klaus's green presents (the event quest) and the damage / ult charge orbs (heal and shield orbs have their own switches, off by default)
+- Event hub dailies: claims the daily reward, the daily obby prize and the 3 hidden presents in the Holiday Event Hub, once a day
+- CHARACTER tab: walk speed, jump power, infinite jump, noclip and fly (F6)
+- Dodging also gets you out of one-hit stomps, and the Infinite Tower picks up the chests of back-to-back boss floors
 
 **Notes:**
 - Start in a world hub (e.g. Crescent Cove) or inside a supported dungeon.
@@ -716,4 +720,5 @@ Covers:
 - "Send the attack myself" (direct wire) is off by default.
 - Subclass farm: prestiging for the legendary subclasses is off by default (it resets your level). Some subclasses take many hours (Starbreaker needs 7500 kills).
 - The Guild Hub's baby boarwolves are skipped (they can't be killed).
+- North Pole: pick "17 • North Pole" in DUNGEONS, Normal, "When the run clears" = Replay, then Auto Dungeon. Auto-level / Max exp never pick it. It never spends crystals on a revive.
 - Party: friends only by default. The leader only starts with the whole party there; members never start or hop on their own and follow the leader's choice after a run. Party play is new: report anything odd.
