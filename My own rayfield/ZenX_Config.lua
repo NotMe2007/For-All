@@ -96,6 +96,8 @@
 	  Refresh()            re-read the list + autoload status
 	  Autoload()           -> name, "account"/"global" (where the config lives), or nil
 	  Tab                  the Configuration tab
+	  Export()             -> the settings as one line of text ("ZenXConfig1:<game>:<json>"), or nil
+	  Import(text)         load such a line (refused when it is another game's) -> true / false
 	  Folder               the GLOBAL game folder (ZenX_Studio/<GameName>) - unchanged
 	  AccountFolder        this account's folder, or nil when the UserId couldn't be read
 =====================================================================================
@@ -311,6 +313,8 @@ function ZenXConfig.Setup(opts)
 		return false
 	end
 
+	local applyLoaded   -- below loadConfig (it uses it)
+
 	local function loadConfig(entry, scope)
 		if not fs then return false end
 		local name, tagScope = parseEntry(entry)
@@ -322,7 +326,12 @@ function ZenXConfig.Setup(opts)
 		local path = pathOf(name, scope)
 		local ok, data = pcall(function() return HttpService:JSONDecode(readfile(path)) end)
 		if not ok or type(data) ~= "table" then notify("Config", "Config '" .. label .. "' is corrupt."); return false end
+		return applyLoaded(data, "'" .. label .. "'")
+	end
 
+	-- Apply a decoded config table (a saved file or pasted settings). label = how the
+	-- notifications name it.
+	function applyLoaded(data, label)
 		-- Graceful / partial load: if the script updated and a saved setting no longer
 		-- exists, we skip just that field instead of dropping the whole config. Each
 		-- apply() call is isolated so one dead field can't abort the rest.
@@ -348,14 +357,14 @@ function ZenXConfig.Setup(opts)
 
 		if #skipped > 0 then
 			local list = table.concat(skipped, ", ")
-			notify("Script Updated", "Loaded '" .. label .. "', but " .. #skipped ..
+			notify("Script Updated", "Loaded " .. label .. ", but " .. #skipped ..
 				" saved setting(s) no longer exist and were skipped (" .. list ..
 				"). Please update to the latest version.")
 			if opts.OnPartialLoad then pcall(opts.OnPartialLoad, skipped) end
 			return true
 		end
 
-		notify("Config", "Loaded '" .. label .. "'.")
+		notify("Config", "Loaded " .. label .. ".")
 		return true
 	end
 
@@ -536,6 +545,64 @@ function ZenXConfig.Setup(opts)
 		refresh()
 	end })
 
+	-- ── Share (12-19, Discord ask) ───────────────────────────────────────────────
+	-- Settings as one line of text: copy on this device, paste on another (new phone,
+	-- new PC, another executor) and they load like a config. "ZenXConfig1:<game>:<json>",
+	-- so a line from another game's hub is refused instead of half-applied.
+	local SHARE_TAG = "ZenXConfig1"
+	local function exportText()
+		local ok, encoded = pcall(function() return HttpService:JSONEncode(GetData()) end)
+		if not ok or type(encoded) ~= "string" then return nil end
+		return SHARE_TAG .. ":" .. GameName .. ":" .. encoded
+	end
+	local function importText(text)
+		text = trim(text)
+		if text == "" then return false end
+		local tag, game, body = text:match("^(ZenXConfig%d+):([^:]*):(.+)$")
+		if not tag then
+			notify("Config", "That is not copied ZenX settings. Use 'Copy Settings to Clipboard' on the other device first.")
+			return false
+		end
+		if tag ~= SHARE_TAG then
+			notify("Config", "Those settings come from a newer script version. Update the script and paste them again.")
+			return false
+		end
+		if game ~= GameName then
+			notify("Config", "Those settings are for " .. game .. ", not " .. GameName .. ".")
+			return false
+		end
+		local ok, data = pcall(function() return HttpService:JSONDecode(body) end)
+		if not ok or type(data) ~= "table" then
+			notify("Config", "The pasted settings are cut off or broken. Copy them again.")
+			return false
+		end
+		return applyLoaded(data, "the pasted settings")
+	end
+	local function copyText(text)
+		local set = setclipboard or toclipboard or (syn and syn.write_clipboard)
+		if type(set) ~= "function" then return false end
+		return (pcall(set, text))
+	end
+
+	Tab:CreateSection("Share (another device)")
+	Tab:CreateButton({ Name = "Copy Settings to Clipboard", Callback = function()
+		local text = exportText()
+		if not text then notify("Config", "Couldn't read the settings to copy."); return end
+		if copyText(text) then
+			notify("Config", "Settings copied. On the other device paste them into 'Paste Settings' below.")
+		else
+			notify("Config", "This executor can't copy to the clipboard.")
+		end
+	end })
+	Tab:CreateInput({
+		Name = "Paste Settings",
+		PlaceholderText = "Paste copied settings here...",
+		RemoveTextAfterFocusLost = true,
+		Callback = function(t)
+			if trim(t) ~= "" then importText(t) end
+		end,
+	})
+
 	if opts.OnUnload or Library or opts.Discord then
 		Tab:CreateSection("System")
 		if opts.OnUnload or Library then
@@ -574,6 +641,8 @@ function ZenXConfig.Setup(opts)
 			return name, scope
 		end,
 		Tab = Tab,
+		Export = exportText,   -- 12-19: settings as one line of text
+		Import = importText,
 		Folder = gameFolder,
 		AccountFolder = accountFolder,
 	}
