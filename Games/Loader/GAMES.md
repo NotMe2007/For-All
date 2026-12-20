@@ -54,7 +54,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 21 | Jujutsu: Zero | V8 | Stable |
 | 22 | My Cafe | V4 | **Needs testing** |
 | 23 | Pay Your Debts! | V5 | **Needs testing** |
-| 24 | Pet Simulator 99 | V1.8 | **Needs testing** (new: Christmas RNG event tab: auto roll, upgrades, zones, dice, pet sell, potions) |
+| 24 | Pet Simulator 99 | V2.0 | **Needs testing** (new: Christmas RNG part 2: hidden gifts, decorate your tree, Santa's Workshop + sleigh, put pets in zone stations; fixed for the 20 Dec game update) |
 | 25 | Pop & Collect (Pop Bubbles) | V7 | Public build (fix: auto attack really throws now) |
 | 26 | Reeled | V0.1.1 | **Needs testing** |
 | 27 | RoWorld | V7 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
@@ -406,15 +406,24 @@ The game swings for you. The hub steers your aim at the best piggy cluster and a
 - You only need Auto Aim + Auto Start Run.
 - **Leave "Unlock destructive actions" OFF.** Rebirth, Bankruptcy and Next Cycle wipe cycle progress, and "All In" is a real gamble.
 
-## 24. Pet Simulator 99 (V1.8)
+## 24. Pet Simulator 99 (V2.0)
 Covers:
-- Christmas RNG tab (event): auto enter, auto roll, hide rolls, upgrades, zones, weather boost zones, dice, Pet Merchant sell, potion craft + drink, luck chests, stations, daily elf, Season Pass
+- Christmas RNG tab (event): auto enter, auto roll, hide rolls, upgrades, zones, weather boost zones, dice, Pet Merchant sell, potion craft + drink, luck chests, stations, daily elf, Season Pass, and part 2: hidden gifts, your tree, Santa's Workshop + sleigh, pets in zone stations
 - Zone farm
 - Enchants, potions, pets, items, keys
 - Quests (incl. auto accept for the 1 Day / 3 Day / 1 Week quest machines), rewards, minigames
 - Secret Rooms, Fishing, Digsite, Flower Garden, Chest Raid, Claw Machine tabs
 
-V1.6 (12 Dec), **needs testing**:
+V2.0 (20 Dec), **needs testing**:
+- **Fixed for the 20 Dec game update** (Christmas RNG part 2): auto sell, station loot and the daily elf work again. The elf now counts the game's own event day.
+- **New "Santa's Workshop (Part 2)" section** in the Christmas RNG tab, all off by default:
+  - **Hidden gifts:** goes to every hidden gift you haven't found yet.
+  - **Decorate my tree:** hangs only the ornaments your tree still needs, then claims its loot. **Rebirth my tree** (separate, off) restarts it for a better Huge chance once its luck boost ends.
+  - **Santa's Workshop:** stays in the Workshop and helps break it so the Mega Present fills.
+  - **Santa's Sleigh:** goes to the Workshop just before the sleigh flies and stays until it's gone.
+  - **Zone stations:** puts your strongest spare pets in free station slots so they farm for you. Never huge, exclusive, locked or equipped pets. They stay there until you pick them up.
+
+V1.6 (12 Dec):
 - **Christmas RNG** (Update 106) replaces the Mystery Store tab, which ended with its event.
   - **Rolling:** auto roll and hide rolls. Once you own the Auto Roll upgrade it uses the game's own auto roll.
   - **Upgrades:** auto buy, rolling upgrades first or cheapest first, with a coins-to-keep amount.
