@@ -1608,9 +1608,24 @@ run(function()
 	local rayCheck = RaycastParams.new()
 	rayCheck.RespectCanCollide = true
 
+	-- Fall damage: the game's FallDamageController reads the root's velocity every
+	-- frame while in Freefall and sends it on Freefall -> Landed (remote GroundHit),
+	-- the server turns it into damage (~85+ studs/s down hurts, see NoFall). A rescue
+	-- used to end high (the wall climb keeps top.Y up to 10 blocks over the target),
+	-- Collide landed on the floor at full void speed, Velocity bounced from ~25 studs.
+	-- The landing guard caps the fall at SAFE_FALL for a few seconds after any rescue
+	-- (and, in Collide mode, right above the floor), so the landing reads as a step.
+	local SAFE_FALL = 40
+	local GUARD_SECONDS = 3
+	local guardUntil = 0
+
 	local function isModuleOn(name)
 		local module = vape.Modules[name]
 		return module ~= nil and module.Enabled == true
+	end
+
+	local function flyOn()
+		return isModuleOn('Fly') or isModuleOn('InfiniteFly') or InfiniteFly.Enabled or isModuleOn('LongJump')
 	end
 
 	-- lowest open block Y, plus the middle of the map (X/Z) so the floor sits under the islands
@@ -1653,9 +1668,26 @@ run(function()
 					AntiFallPart.CanQuery = false
 					AntiFallPart.Parent = workspace
 					AntiFall:Clean(AntiFallPart)
+					guardUntil = 0
+					-- landing guard (see SAFE_FALL): only ever slows a fall, never pushes up
+					AntiFall:Clean(runService.PreSimulation:Connect(function()
+						if not entitylib.isAlive or flyOn() then return end
+						local root = entitylib.character.RootPart
+						local vel = root.AssemblyLinearVelocity
+						if vel.Y >= -SAFE_FALL then return end
+						local guarded = tick() < guardUntil
+						if not guarded and Mode.Value == 'Collide' then
+							-- Collide lands ON the floor: start braking before the touch
+							guarded = (root.Position.Y - AntiFallPart.Position.Y) < math.max(30, -vel.Y * 0.25)
+						end
+						if guarded then
+							root.AssemblyLinearVelocity = Vector3.new(vel.X, -SAFE_FALL, vel.Z)
+						end
+					end))
 					AntiFall:Clean(AntiFallPart.Touched:Connect(function(touched)
 						if touched.Parent == lplr.Character and entitylib.isAlive and debounce < tick() then
 							debounce = tick() + 0.1
+							guardUntil = tick() + GUARD_SECONDS
 							if Mode.Value == 'Normal' then
 								local top = getNearGround()
 								if top then
@@ -1664,13 +1696,15 @@ run(function()
 									connection = runService.PreSimulation:Connect(function()
 										-- InfiniteFly isn't a module in this build (only the base.lua placeholder), so
 										-- vape.Modules.InfiniteFly was nil and this line threw every frame = no rescue.
-										if isModuleOn('Fly') or isModuleOn('InfiniteFly') or InfiniteFly.Enabled or isModuleOn('LongJump') then
+										if flyOn() then
 											connection:Disconnect()
 											AntiFallDirection = nil
 											return
 										end
 
 										if entitylib.isAlive and lplr:GetAttribute('LastTeleported') == lastTeleport then
+											-- keep the guard armed while carrying, so it covers the drop after release
+											guardUntil = tick() + GUARD_SECONDS
 											local delta = ((top - entitylib.character.RootPart.Position) * Vector3.new(1, 0, 1))
 											local root = entitylib.character.RootPart
 											AntiFallDirection = delta.Unit == delta.Unit and delta.Unit or Vector3.zero
@@ -7786,6 +7820,48 @@ run(function()
 	local Value
 	local oldclickhold, oldshowprogress
 	
+	-- 2026-12-20 (revived fork): the game now sends StartConsume when an eat starts
+	-- (ConsumeController.onEnable) and the server REFUSES a ConsumeItem that comes too
+	-- early: no error, the item just stays (Timmie: "bar finishes fast, nothing happens").
+	-- The server's minimum isn't visible on the client, so for consumables FastConsume
+	-- learns it: every eat checks the item really got used; a refusal raises the floor
+	-- (the share of the normal eat time it waits) and saves it for the next matches.
+	-- The slider is now plainly "% of the normal time" (upstream: wait used Value/40 but
+	-- the bar Value/100, so 40 meant normal speed and anything above was slower).
+	local FLOOR_FILE = 'vaperevived/profiles/fastconsume_floor.txt'
+	local FLOOR_START = 0.75 -- unknown server rule: worst case two refused eats (0.75 -> 0.9 -> 1)
+	local FLOOR_STEP = 0.15
+	local CHECK_DELAY = 1.25 -- seconds after completing before the item count is checked
+	
+	local floor
+	local function readFloor()
+		if floor then return floor end
+		floor = FLOOR_START
+		local ok, saved = pcall(function()
+			return isfile(FLOOR_FILE) and tonumber(readfile(FLOOR_FILE))
+		end)
+		if ok and saved then
+			floor = math.clamp(saved, 0, 1)
+		end
+		return floor
+	end
+	
+	local function saveFloor(value)
+		floor = math.clamp(value, 0, 1)
+		pcall(writefile, FLOOR_FILE, tostring(floor))
+	end
+	
+	local function heldConsumable()
+		local tool = store.hand and store.hand.tool
+		local itemType = tool and tool.Name
+		local meta = itemType and bedwars.ItemMeta[itemType]
+		if meta and meta.consumable then
+			local item = getItem(itemType)
+			return itemType, item and item.amount or 0
+		end
+		return nil
+	end
+	
 	local FastConsume = vape.Categories.Inventory:CreateModule({
 		Name = 'FastConsume',
 		Function = function(callback)
@@ -7794,15 +7870,38 @@ run(function()
 				oldshowprogress = bedwars.ClickHold.showProgress
 				bedwars.ClickHold.startClick = function(self)
 					self.startedClickTime = tick()
+					local itemType, before = heldConsumable()
+					local share = math.clamp(Value.Value / 100, 0, 1)
+					if itemType then
+						share = math.max(share, readFloor())
+					end
+					self.fastConsumeShare = share
 					local handle = self:showProgress()
 					local clicktime = self.startedClickTime
 					bedwars.RuntimeLib.Promise.defer(function()
-						task.wait(self.durationSeconds * (Value.Value / 40))
+						task.wait(self.durationSeconds * share)
 						if handle == self.handle and clicktime == self.startedClickTime and self.closeOnComplete then
 							self:hideProgress()
 							if self.onComplete then self.onComplete() end
 							if self.onPartialComplete then self.onPartialComplete(1) end
 							self.startedClickTime = -1
+	
+							if itemType and share < 1 then
+								task.delay(CHECK_DELAY, function()
+									local item = getItem(itemType)
+									local now = item and item.amount or 0
+									if now >= before and before > 0 then
+										-- the server kept the item: too fast for it
+										local nextFloor = math.min(1, share + FLOOR_STEP)
+										saveFloor(nextFloor)
+										if nextFloor >= 1 then
+											notif('FastConsume', 'The server wants the full eat time now, so eating can\'t be sped up. Eats run at normal speed.', 6, 'warning')
+										else
+											notif('FastConsume', ('The server refused a %d%% eat, now using %d%% of the normal time.'):format(math.floor(share * 100 + 0.5), math.floor(nextFloor * 100 + 0.5)), 5, 'warning')
+										end
+									end
+								end)
+							end
 						end
 					end)
 				end
@@ -7827,7 +7926,8 @@ run(function()
 					local sizetween = tweenService:Create(self.wrapperRef:getValue(), TweenInfo.new(0.1), {
 						Size = UDim2.fromScale(0.11, 0.005)
 					})
-					local countdowntween = tweenService:Create(self.progressRef:getValue(), TweenInfo.new(self.durationSeconds * (Value.Value / 100), Enum.EasingStyle.Linear), {
+					local share = self.fastConsumeShare or math.clamp(Value.Value / 100, 0, 1)
+					local countdowntween = tweenService:Create(self.progressRef:getValue(), TweenInfo.new(math.max(self.durationSeconds * share, 0.05), Enum.EasingStyle.Linear), {
 						Size = UDim2.fromScale(1, 1)
 					})
 	
@@ -7835,7 +7935,7 @@ run(function()
 					countdowntween:Play()
 					table.insert(self.tweens, countdowntween)
 					table.insert(self.tweens, sizetween)
-					
+	
 					return countdown
 				end
 			else
@@ -7845,13 +7945,23 @@ run(function()
 				oldshowprogress = nil
 			end
 		end,
-		Tooltip = 'Use/Consume items quicker.'
+		Tooltip = 'Use/Consume items quicker.\nThe server now refuses eats that finish too early, so for food/potions it learns the fastest time the server accepts (saved between matches).'
 	})
 	Value = FastConsume:CreateSlider({
-		Name = 'Multiplier',
+		Name = 'Speed (% of time)',
 		Min = 0,
-		Max = 100
+		Max = 100,
+		Default = 0,
+		Tooltip = 'Share of the normal time to wait. Food/potions never go below what the server accepted.'
 	})
+	FastConsume:CreateButton({
+		Name = 'Re-learn server time',
+		Function = function()
+			saveFloor(FLOOR_START)
+			notif('FastConsume', ('Starting again from %d%% of the normal eat time.'):format(math.floor(FLOOR_START * 100 + 0.5)), 4)
+		end
+	})
+	
 end)
 
 run(function()
