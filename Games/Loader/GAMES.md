@@ -37,7 +37,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 4 | Attack on Titan Revolution | V0.1.0 | New: auto farm + auto play, **needs testing** on other executors |
 | 5 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
 | 6 | Bee Swarm Simulator | 0.0.27 | **Needs testing** (new: Progress tab, Configuration tab, mob kiting, Walk Speed) |
-| 7 | Blade Ball | V1.0.9 | **Needs testing** |
+| 7 | Blade Ball | V1.1.0 | **Needs testing** (23 Dec V1.1.0: checked for the 21 Dec game update, nothing had to change, so the "script is outdated" question is gone; auto parry, auto ability and dodge are not tested in a match on this game version yet) |
 | 8 | Break Your Bones | V6 | Stable |
 | 9 | Catch And Tame | V6 | **Needs testing** |
 | 10 | Claw Fishing | V0.1.1 | **Needs testing** |
