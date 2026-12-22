@@ -23,6 +23,27 @@
 	  getgenv().ZenX_TeleportSource = "<lua>" -> queue that instead of the loader
 	Run without the key (no jnkie stub, e.g. the beta test line) in a supported
 	game: hands over to the official line once instead of failing.
+	V12 (Discord: "takes about 20-30 sec to teleport"): most of that is Roblox's
+	own join + the game's load. What ZenX added on top is cut: the queued script
+	starts downloading the game's main hub while the game is still loading
+	(G.__ZENX_PREFETCH, run() takes it), shows a "Loading ZenX"
+	toast, and a game with a script picker (PS99) loads its main hub at once
+	instead of the 15 s countdown (G.__ZENX_TP_FAST, once).
+	V13: a "support ZenX" donate popup (Ko-fi / Buy Me a Coffee) when a hub loads. Never in the
+	way: the hub loads under it, it closes by itself if nobody touches it. At most
+	once an hour per PC: the time it may show again goes in SUPPORT_FILE before
+	it opens, so closing and reopening Roblox does not bring it back. "Don't show
+	for a week" pushes that time 7 days out. Off while SUPPORT_URL is empty (or
+	not a ko-fi.com / buymeacoffee.com page), and on executors without readfile / writefile
+	(no way to keep the hour there). The link is locked against other scripts
+	(see supportLinkOk / CLIPBOARD).
+	V14: a small progress file, ZenX_Studio/loader_progress_<UserId>.txt: which step the
+	load got to and when (loader started, download started, download done + size,
+	compiled by loadstring, script called, script running = it reached its first wait,
+	outdated question open, menu made, menu shown, script ready). A freeze or crash leaves it at the
+	step it died on; the next run says so once and keeps that log in the file. Fixed
+	step texts only: never the key, a username or an error text. No file functions =
+	nothing happens.
 
 	Entry sources:
 	  jnkie  = "<hash>"   -> api.jnkie.com/.../luascripts/public/<hash>/download
@@ -39,12 +60,54 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V11"
+local LOADER_VERSION = "V14"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
 local AUTO_SECONDS = 15
 local KEY_NAME = "Script__Key___"   -- the For-All gate reads getgenv()[KEY_NAME], then _G
+
+-- V13 support popup (section above main). SUPPORT_URL = "" turns it off.
+local SUPPORT_URL = "https://ko-fi.com/zenxstudio"   -- the donate page (ko-fi.com / buymeacoffee.com only), "" = off
+local SUPPORT_DISCORD = "https://discord.com/invite/2H4eVzUXR8"   -- ZenX Studio (permanent invite): Copy Discord button, "" = none
+local SUPPORT_EVERY = 60 * 60                 -- at most once an hour per PC
+local SUPPORT_SNOOZE = 7 * 24 * 60 * 60       -- "Don't show for a week"
+local SUPPORT_DELAY = 4                       -- s after the hub starts, so it opens on top of it
+local SUPPORT_AUTOCLOSE = 60                  -- s, closes by itself if nobody touches it
+local SUPPORT_DIR = "ZenX_Studio"
+local SUPPORT_FILE = SUPPORT_DIR .. "/support_next.txt"   -- os.time() it may show again
+
+-- V14 progress file (section above run)
+local PROGRESS_ALIVE = 20                     -- s after the script was called: still here = no freeze
+local PROGRESS_WATCH = 180                    -- s to look for the script's menu after the call
+
+-- The donate link can't be swapped by another script: it is a local here (never read
+-- from getgenv / shared), it must be a real ko-fi.com / buymeacoffee.com page (else no
+-- popup), the box that shows it snaps back if something edits it, and Copy uses the
+-- clipboard function as it was BEFORE any hub ran (a cloned copy where the executor
+-- can), so a script loaded later can't replace what gets copied by hooking setclipboard.
+-- Honest limit: code that runs before this file (autoexec) or a reupload of it can
+-- still change anything. Only a For-All push changes the real one.
+local DONATE_HOSTS = { ["ko-fi.com"] = true, ["www.ko-fi.com"] = true,
+	["buymeacoffee.com"] = true, ["www.buymeacoffee.com"] = true }
+local function supportLinkOk(u)
+	if type(u) ~= "string" then return false end
+	local host = u:match("^https://([%w%.%-]+)/[%w_%-%.]+/?$")
+	return host ~= nil and DONATE_HOSTS[host] == true and not u:find("..", 1, true)
+end
+local function discordLinkOk(u)
+	return type(u) == "string" and (u:match("^https://discord%.gg/[%w%-]+/?$")
+		or u:match("^https://discord%.com/invite/[%w%-]+/?$")) ~= nil
+end
+local CLIPBOARD = (function()
+	local f = setclipboard or toclipboard or (syn and syn.write_clipboard)
+	if type(f) ~= "function" then return nil end
+	if type(clonefunction) == "function" then
+		local ok, c = pcall(clonefunction, f)
+		if ok and type(c) == "function" then return c end
+	end
+	return f
+end)()
 
 local Players = game:GetService("Players")
 local LP = Players.LocalPlayer
@@ -364,6 +427,106 @@ local function done()
 	G.__ZENX_PUBLIC_LOADER = nil
 end
 
+-- ─── progress file (V14) ─────────────────────────────────────────────────────
+-- First line = "NOT FINISHED, last step: ..." until the load is through, so a freeze or
+-- crash leaves it that way. Written before every step that can hang. One file per
+-- account: two Roblox windows on one PC share the folder.
+local progress = nil   -- this run's log, nil = off
+local PROGRESS_BEFORE = "\n\nThe run before this one did not finish:\n"
+
+local function step(text, finished)
+	local p = progress
+	if not p or G.__ZENX_PROGRESS ~= p then return end   -- off, or a newer run owns the file
+	local at = os.clock() - p.t0
+	p.rows[#p.rows + 1] = ("%7.1f s  %s"):format(at, text)
+	pcall(function()
+		writefile(p.path, ("%s%s (%.1f s)\n%s\n%s%s\n"):format(
+			finished and "FINISHED: " or "NOT FINISHED, last step: ", text, at,
+			p.head, table.concat(p.rows, "\n"), p.before and (PROGRESS_BEFORE .. p.before) or ""))
+	end)
+end
+
+-- starts this run's log. Returns the step (and game) the last run died on, if it did
+local function progressStart(gameName)
+	if type(isfile) ~= "function" or type(readfile) ~= "function" or type(writefile) ~= "function" then return nil end
+	local last = G.__ZENX_PROGRESS   -- set = this window already ran the loader, so it did not crash
+	local p = { t0 = os.clock(), rows = {}, path = SUPPORT_DIR .. "/loader_progress_" .. tostring(LP and LP.UserId or 0) .. ".txt" }
+	local exec = "unknown executor"
+	pcall(function()
+		local name, ver = (identifyexecutor or getexecutorname)()
+		exec = (tostring(name) .. " " .. tostring(ver or "")):gsub("[^%w%.%-_ ]", ""):sub(1, 40)
+	end)
+	local okD, at = pcall(function() return os.date("!%Y-%m-%d %H:%M:%S") .. " UTC" end)
+	p.head = ("%s | ZenX loader %s | %s | %s"):format(gameName, LOADER_VERSION, exec, okD and at or tostring(os.time()))
+
+	local stopped, stoppedGame
+	if type(last) == "table" then
+		p.before = last.before
+	else
+		pcall(function()
+			if not isfile(p.path) then return end
+			local old = readfile(p.path):sub(1, 1500):gsub("\r", "")
+			local cut = old:find(PROGRESS_BEFORE, 1, true)
+			if cut then old = old:sub(1, cut - 1) end
+			local s = old:match("^NOT FINISHED, last step: ([^\n]+)")
+			if s then
+				stopped, stoppedGame = s:sub(1, 80), (old:match("^[^\n]+\n([^|\n]+) |") or "ZenX"):sub(1, 40)
+				p.before = old:gsub("%s+$", "")
+			end
+		end)
+	end
+	pcall(function()
+		if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder(SUPPORT_DIR) then
+			makefolder(SUPPORT_DIR)
+		end
+	end)
+	progress = p
+	G.__ZENX_PROGRESS = p
+	step("loader started")
+	return stopped, stoppedGame
+end
+
+-- What the called script gets to, seen from outside (nothing in the hubs reports to this).
+-- The first tick only runs once the script waits for the first time, so "script called" as
+-- the last step = it hung before that. st = { returned, failed, menu }, filled by run() too.
+local function progressWatch(st)
+	local p, t0 = progress, os.clock()
+	if not p then return end
+	local live, old, said = G.__SeneXLive, {}, {}
+	local function eachGui(f)
+		pcall(function()
+			local cg = game:GetService("CoreGui")
+			for _, root in ipairs({ gethui and gethui() or cg, cg, cg:FindFirstChild("RobloxGui") }) do
+				for _, g in ipairs(root:GetChildren()) do f(g) end
+			end
+		end)
+	end
+	eachGui(function(g) old[g] = true end)
+	local function once(text, finished)
+		if not said[text] then said[text] = true step(text, finished) end
+	end
+	local function look()
+		if st.failed or st.menu or G.__ZENX_PROGRESS ~= p or os.clock() - t0 > PROGRESS_WATCH then return end
+		if not st.returned then once("script running") end
+		local asks = type(G.__zx_vcheck) == "table" and G.__zx_vcheck[game.GameId]   -- ZenX Version Check's open question
+		if type(asks) == "table" and not asks.done and not st.returned then once("outdated question open") end
+		if G.__SeneXLive ~= live and G.__SeneXLive ~= nil then
+			once("menu made", st.returned)
+			eachGui(function(g)
+				if st.menu or old[g] or not g:IsA("ScreenGui") or not g.Enabled then return end
+				local main = g:FindFirstChild("Main")
+				if main and main.Visible then
+					st.menu = true
+					once("menu shown", true)
+				end
+			end)
+			if st.menu then return end
+		end
+		task.delay(0.1, look)
+	end
+	task.delay(0, look)
+end
+
 local function run(e, gameName)
 	-- jnkie stubs kick when SCRIPT_KEY is not a string; the service is keyless
 	if e.jnkie and not e.ownKey and type(G.SCRIPT_KEY) ~= "string" then
@@ -374,27 +537,52 @@ local function run(e, gameName)
 		local key = G[KEY_NAME]
 		if key == nil then key = _G[KEY_NAME] end
 		if key == nil then
+			step("not started from the official line", true)
 			done()
 			return notify("Load ZenX with the official loadstring from the ZenX Studio Discord.")
 		end
 		G[KEY_NAME] = key   -- hubs read it from getgenv to requeue themselves on hops
 	end
 	local url = sourceUrl(e)
-	local ok, body = pcall(game.HttpGet, game, url)
+	step("download started")
+	local ok, body = false, nil
+	-- V12: the game picker's teleport started this download while the game loaded
+	local pf = G.__ZENX_PREFETCH
+	G.__ZENX_PREFETCH = nil
+	if type(pf) == "table" and pf.url == url and type(pf.await) == "function" then
+		local okP, s = pcall(pf.await)
+		if okP and type(s) == "string" and #s > 0 then ok, body = true, s end
+	end
+	if not ok then ok, body = pcall(game.HttpGet, game, url) end
 	if not ok or type(body) ~= "string" or #body == 0 then
+		step("download failed", true)
 		done()
 		if e.jnkie then
 			return notify(e[1] .. " is hosted on jnkie and jnkie did not send it. Try again later.")
 		end
 		return notify("Could not download " .. e[1] .. " for " .. gameName .. ". Try again in a bit.")
 	end
+	step(("download done, %.2f MB"):format(#body / 1048576))
 	local fn, err = loadstring(body)
 	if not fn then
+		step("loadstring failed", true)
 		done()
 		return notify(e[1] .. " failed to start: " .. tostring(err))
 	end
+	step("compiled by loadstring")
 	done()   -- before running, so a script that re-runs the loader is not blocked
+	local st = {}
+	progressWatch(st)
+	step("script called")
+	-- a hub that never returns (own loop) still counts as fine once this fires; a frozen game never gets here
+	task.delay(PROGRESS_ALIVE, function()
+		if not st.failed then
+			step(("still running after %d s, %s"):format(PROGRESS_ALIVE, st.menu and "menu shown" or "no menu seen"), true)
+		end
+	end)
 	local okRun, runErr = pcall(fn)
+	st.returned, st.failed = true, not okRun
+	step(okRun and "script ready" or "script stopped with an error", true)
 	if not okRun then
 		notify(e[1] .. " stopped with an error: " .. tostring(runErr))
 	end
@@ -549,21 +737,50 @@ local function queueFn()
 end
 
 -- the Lua queued for after the teleport (only runs in that place / game, once)
-local function arrivalScript(placeId, gameId)
-	local body = G.ZenX_TeleportSource
-	if type(body) ~= "string" or body == "" then
+-- V12: the game's main hub starts downloading while the game is still loading
+-- (it used to start only after it, behind the jnkie line); the loader in there
+-- takes it from G.__ZENX_PREFETCH instead of fetching it again. The script
+-- picker is skipped once (G.__ZENX_TP_FAST): the game was picked here.
+local function arrivalScript(row)
+	local placeId, gameId = row.place, row.gid
+	local body, hubUrl = G.ZenX_TeleportSource, nil
+	local own = type(body) == "string" and body ~= ""
+	if not own then
 		-- jnkie stubs kick on a missing SCRIPT_KEY, and getgenv does not survive the teleport
 		local k = G.SCRIPT_KEY
 		if type(k) ~= "string" or k == "" or #k > 200 then k = "KEYLESS" end
 		body = "getgenv().SCRIPT_KEY = getgenv().SCRIPT_KEY or " .. string.format("%q", k) .. "\n" .. OFFICIAL_LINE
+		local info = GAMES[gameId]
+		local first = info and info[2][1]
+		if first and first.forall then hubUrl = sourceUrl(first) end
 	end
 	return table.concat({
 		"-- ZenX game picker: load ZenX once the teleport lands",
-		"if not game:IsLoaded() then game.Loaded:Wait() end",
-		("if game.PlaceId ~= %d and game.GameId ~= %d then return end"):format(placeId, gameId),
 		"local g = (getgenv and getgenv()) or _G",
+		("local PLACE, GAME = %d, %d"):format(placeId, gameId),
+		"local pre = {}",
+		"local function fetch(key, url)",
+		"\tpre[key] = \"wait\"",
+		"\ttask.spawn(function()",
+		"\t\tlocal ok, s = pcall(function() return game:HttpGet(url) end)",
+		"\t\tpre[key] = (ok and type(s) == \"string\" and s ~= \"\") and s or false",
+		"\tend)",
+		"end",
+		"local function ready(key, maxWait)",
+		"\tlocal t0 = os.clock()",
+		"\twhile pre[key] == \"wait\" and os.clock() - t0 < maxWait do task.wait(0.1) end",
+		"\treturn type(pre[key]) == \"string\" and pre[key] or nil",
+		"end",
+		"-- the hub download starts while the game is still loading",
+		hubUrl and ("if game.PlaceId == PLACE and not g.__ZENX_TP_LANDED then fetch(\"hub\", %q) end"):format(hubUrl) or "",
+		"if not game:IsLoaded() then game.Loaded:Wait() end",
+		"if game.PlaceId ~= PLACE and game.GameId ~= GAME then return end",
 		"if g.__ZENX_TP_LANDED then return end",
 		"g.__ZENX_TP_LANDED = true",
+		"g.__ZENX_TP_FAST = true",
+		hubUrl and ("g.__ZENX_PREFETCH = { url = %q, await = function() return ready(\"hub\", 20) end }"):format(hubUrl) or "",
+		("task.spawn(pcall, function() game:GetService(\"StarterGui\"):SetCore(\"SendNotification\", "
+			.. "{ Title = \"ZenX Studio\", Text = %q, Duration = 5 }) end)"):format("Loading ZenX for " .. tostring(row.name) .. "..."),
 		"local ok = pcall(function()",
 		body,
 		"end)",
@@ -719,7 +936,7 @@ local function gamePicker()
 			setBusy(true)
 			footer.Text = "Teleporting to " .. row.name .. "..."
 			if q and not queued[row.place] then
-				queued[row.place] = pcall(q, arrivalScript(row.place, row.gid)) or nil
+				queued[row.place] = pcall(q, arrivalScript(row)) or nil
 			end
 			task.spawn(function()
 				local ok, err = pcall(function() TeleportService:Teleport(row.place, LP) end)
@@ -814,6 +1031,177 @@ local function gamePicker()
 	return true
 end
 
+-- ─── support popup (V13) ─────────────────────────────────────────────────────
+-- Asks for a donation (Ko-fi / Buy Me a Coffee) when a hub loads. The hub loads under it, it
+-- opens SUPPORT_DELAY s later and closes by itself after SUPPORT_AUTOCLOSE s if
+-- nobody touches it. At most once per SUPPORT_EVERY: the time it may show again is
+-- written to SUPPORT_FILE BEFORE it opens and read back, so an executor that cannot
+-- keep that file never gets it (it would pop up every time Roblox is reopened).
+local function supportNext()
+	local ok, v = pcall(function()
+		if isfile(SUPPORT_FILE) then return tonumber(readfile(SUPPORT_FILE)) end
+		return nil
+	end)
+	return ok and v or nil
+end
+
+local function supportSave(at)
+	pcall(function()
+		if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder(SUPPORT_DIR) then
+			makefolder(SUPPORT_DIR)
+		end
+		writefile(SUPPORT_FILE, string.format("%d", at))
+	end)
+	return supportNext() == at
+end
+
+-- true = it may open now (the next time is already saved)
+local function supportDue()
+	if not supportLinkOk(SUPPORT_URL) or G.__ZENX_SUPPORT_OPEN then return false end
+	if type(isfile) ~= "function" or type(readfile) ~= "function" or type(writefile) ~= "function" then return false end
+	local now = os.time()
+	local nxt = supportNext()
+	-- further ahead than the longest snooze = the PC clock was moved back: ignore it
+	if nxt and nxt > now and nxt - now <= SUPPORT_SNOOZE then return false end
+	return supportSave(now + SUPPORT_EVERY)
+end
+
+local function supportPopup()
+	local holder, gui, frame
+	local closed, touched = false, false
+	local function close()
+		if closed then return end
+		closed = true
+		G.__ZENX_SUPPORT_OPEN = nil
+		pcall(function() frame:Destroy() end)
+		if gui then pcall(function() gui:Destroy() end) end
+	end
+	G.__ZENX_SUPPORT_OPEN = true
+
+	local okBuild = pcall(function()
+		holder, gui = openHolder()
+		local TEXT, DIM, BTN, ACCENT = Color3.fromRGB(235, 235, 240), Color3.fromRGB(150, 150, 160),
+			Color3.fromRGB(38, 38, 46), Color3.fromRGB(88, 101, 242)
+		local COFFEE, COFFEE_TEXT = Color3.fromRGB(255, 221, 0), Color3.fromRGB(20, 20, 24)
+
+		frame = make("Frame", {
+			Name = "ZenXSupport", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(340, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundColor3 = Color3.fromRGB(22, 22, 28), BorderSizePixel = 0, Active = true, Draggable = true,
+		}, holder)
+		make("UICorner", { CornerRadius = UDim.new(0, 10) }, frame)
+		make("UIStroke", { Color = COFFEE, Thickness = 1, Transparency = 0.5 }, frame)
+		make("UIPadding", {
+			PaddingTop = UDim.new(0, 14), PaddingBottom = UDim.new(0, 12),
+			PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14),
+		}, frame)
+		make("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, frame)
+		-- phones in landscape: shrink the card so it fits the screen
+		pcall(function()
+			local h = workspace.CurrentCamera.ViewportSize.Y
+			if h < 400 then make("UIScale", { Scale = math.max(0.6, (h - 30) / 370) }, frame) end
+		end)
+
+		local title = make("TextLabel", {
+			LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 22), BackgroundTransparency = 1,
+			Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = TEXT, TextXAlignment = Enum.TextXAlignment.Left,
+			Text = "Hey, thanks for using ZenX!",
+		}, frame)
+		local closeBtn = make("TextButton", {
+			AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.fromOffset(22, 22),
+			BackgroundColor3 = BTN, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = DIM, Text = "X",
+			AutoButtonColor = true,
+		}, title)
+		make("UICorner", { CornerRadius = UDim.new(0, 6) }, closeBtn)
+		make("TextLabel", {
+			LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 13, TextColor3 = TEXT,
+			TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left,
+			Text = "ZenX is free and we don't run any ads. Keeping the scripts updated and safe to use, "
+				.. "and keeping our bots online, costs us money every month.\n\n"
+				.. "If ZenX saves you time, buying us a coffee really helps and keeps the updates coming. Thank you!",
+		}, frame)
+		-- the link itself, selectable for executors that can't copy; snaps back if edited
+		local linkBox = make("TextBox", {
+			LayoutOrder = 3, Size = UDim2.new(1, 0, 0, 28), BackgroundColor3 = BTN, BorderSizePixel = 0,
+			Font = Enum.Font.Code, TextSize = 13, TextColor3 = DIM, Text = SUPPORT_URL,
+			ClearTextOnFocus = false, TextEditable = false, TextXAlignment = Enum.TextXAlignment.Center,
+		}, frame)
+		linkBox:GetPropertyChangedSignal("Text"):Connect(function()
+			if linkBox.Text ~= SUPPORT_URL then linkBox.Text = SUPPORT_URL end
+		end)
+
+		local hasDiscord = discordLinkOk(SUPPORT_DISCORD)
+		local row = make("Frame", { LayoutOrder = 4, Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1 }, frame)
+		make("UIListLayout", {
+			FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder,
+		}, row)
+		local function button(order, text, bg, fg, scale, offset)
+			local b = make("TextButton", {
+				LayoutOrder = order, Size = UDim2.new(scale, offset, 1, 0), BackgroundColor3 = bg,
+				AutoButtonColor = true, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = fg, Text = text,
+			}, row)
+			make("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+			return b
+		end
+		local coffeeBtn = button(1, "☕ Copy donate link", COFFEE, COFFEE_TEXT, hasDiscord and 0.6 or 1, hasDiscord and -4 or 0)
+		local discordBtn = hasDiscord and button(2, "Copy Discord", ACCENT, TEXT, 0.4, -4) or nil
+
+		local footer = make("TextLabel", {
+			Name = "Footer", LayoutOrder = 5, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = DIM,
+			TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left,
+			Text = "Roblox can't open websites, so copy the link and paste it in your browser.",
+		}, frame)
+
+		local low = make("Frame", { LayoutOrder = 6, Size = UDim2.new(1, 0, 0, 20), BackgroundTransparency = 1 }, frame)
+		local later = make("TextButton", {
+			Size = UDim2.new(0.5, -4, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12,
+			TextColor3 = DIM, TextXAlignment = Enum.TextXAlignment.Left, Text = "Maybe later",
+		}, low)
+		local week = make("TextButton", {
+			AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.new(0.5, -4, 1, 0),
+			BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = DIM,
+			TextXAlignment = Enum.TextXAlignment.Right, Text = "Don't show for a week",
+		}, low)
+
+		local function copy(text, btn, okText)
+			touched = true
+			if CLIPBOARD and pcall(CLIPBOARD, text) then
+				btn.Text = "Copied!"
+				footer.Text = okText
+			else
+				footer.Text = "Your executor can't copy. Tap the link above, select it and copy it."
+			end
+		end
+		coffeeBtn.Activated:Connect(function()
+			copy(SUPPORT_URL, coffeeBtn, "Copied! Paste it in your browser. Thank you for the support!")
+		end)
+		if discordBtn then
+			discordBtn.Activated:Connect(function()
+				copy(SUPPORT_DISCORD, discordBtn, "Discord invite copied! Paste it in your browser or Discord.")
+			end)
+		end
+		closeBtn.Activated:Connect(close)
+		later.Activated:Connect(close)
+		week.Activated:Connect(function()
+			supportSave(os.time() + SUPPORT_SNOOZE)
+			close()
+		end)
+		frame.MouseEnter:Connect(function() touched = true end)
+		frame.InputBegan:Connect(function() touched = true end)
+		task.delay(SUPPORT_AUTOCLOSE, function() if not touched then close() end end)
+	end)
+	if not okBuild then close() end
+end
+
+local function supportMaybe()
+	pcall(function()
+		task.wait(SUPPORT_DELAY)
+		if supportDue() then supportPopup() end
+	end)
+end
+
 -- ─── main ────────────────────────────────────────────────────────────────────
 local gid = game.GameId
 gid = ALIAS[gid] or gid
@@ -846,6 +1234,14 @@ if not quiet then
 	print(("[ZenX loader %s] %s | GameId %d | PlaceId %d"):format(LOADER_VERSION, gameName, game.GameId, game.PlaceId))
 end
 
+-- V14: the last load froze or crashed: say where, and give the toast a moment to show before
+-- anything heavy starts (if it freezes again it stays on screen)
+local stoppedAt, stoppedGame = progressStart(gameName)
+if stoppedAt then
+	notify(("Last time %s stopped at: %s. If Roblox froze or crashed, send us that text."):format(stoppedGame, stoppedAt))
+	task.wait(2)
+end
+
 -- No For-All key = this file ran without the jnkie stub (e.g. a beta / test line). Hand
 -- over to the official line once: the stub sets the key and the live loader routes as
 -- usual, so a supported game loads its hub instead of a "use the official line" toast.
@@ -854,8 +1250,10 @@ if G[KEY_NAME] == nil and _G[KEY_NAME] == nil and not G.__ZENX_HANDOFF then
 	done()
 	G.__ZENX_HANDOFF = true
 	if type(G.SCRIPT_KEY) ~= "string" then G.SCRIPT_KEY = "KEYLESS" end   -- jnkie stubs kick without it
+	step("official line started")
 	local okH, errH = pcall(function() loadstring(game:HttpGet(OFFICIAL_URL))() end)
 	G.__ZENX_HANDOFF = nil
+	step(okH and "official line done" or "official line failed", true)   -- no-op once the real run took over the file
 	if not okH then notify("Could not start the ZenX loader: " .. tostring(errH)) end
 	return
 end
@@ -869,11 +1267,21 @@ if pick ~= nil then
 	if not entry then notify("ZenX_Pick '" .. tostring(pick) .. "' is not a script for " .. gameName .. ".") end
 end
 if not entry and #list == 1 then entry = list[1] end
-if not entry and #list > 1 then entry = picker(gameName, list) end
+-- V12: landed from the game picker's Teleport: the game was picked there, so
+-- its main hub loads straight away (no 15 s countdown), once
+local fast = G.__ZENX_TP_FAST == true
+G.__ZENX_TP_FAST = nil
+if not entry and #list > 1 and fast and ((not list[1].needs) or list[1].needs()) then entry = list[1] end
+if not entry and #list > 1 then
+	step("waiting at the script picker", true)
+	entry = picker(gameName, list)
+end
 
 if not entry then return done() end
 if entry.needs and not entry.needs() then
+	step("needs setup first", true)
 	done()
 	return notify(entry.hint or (entry[1] .. " needs setup first."))
 end
+task.spawn(supportMaybe)   -- V13: donation popup, opens on top of the hub a few s later (never blocks it)
 run(entry, gameName)
