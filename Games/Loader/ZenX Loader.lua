@@ -60,7 +60,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V14"
+local LOADER_VERSION = "V15"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
@@ -185,6 +185,9 @@ local GAMES = {
 	[9551044479] = { "Final Swarm", {
 		{ "Main hub", forall = "Games/Misc/Final Swarm.lua" },
 	} },
+	[5750914919] = { "Fisch", {
+		{ "Main hub", forall = "Games/Misc/Fisch.lua" },
+	} },
 	[10673920146] = { "Gorilla Warfare (Survive a Million Monkeys)", {
 		{ "Main hub", forall = "Games/Misc/Gorilla Warfare.lua" },
 	} },
@@ -308,6 +311,9 @@ local PLACES = {
 	[91296119701853] = 8243724761, [103967585774012] = 8243724761,
 	-- Final Swarm
 	[79787558257549] = 9551044479, [99521272836282] = 9551044479,
+	-- Fisch (first sea: main, new players, deep sea; second sea: main, deep sea)
+	[16732694052] = 5750914919, [131716211654599] = 5750914919, [106011698424775] = 5750914919,
+	[72907489978215] = 5750914919, [70451556031302] = 5750914919,
 	-- Gorilla Warfare (Survive a Million Monkeys)
 	[99409088950210] = 10673920146,
 	-- Grow a Garden 2
@@ -392,6 +398,7 @@ local START_PLACES = {
 	[903807016] = 2534724415,         -- ERLC
 	[8243724761] = 91296119701853,    -- Farm a Fish
 	[9551044479] = 99521272836282,    -- Final Swarm
+	[5750914919] = 16732694052,       -- Fisch
 	[10673920146] = 99409088950210,   -- Gorilla Warfare (Survive a Million Monkeys)
 	[10200395747] = 97598239454123,   -- Grow a Garden 2
 	[8108508529] = 112781992170158,   -- Hatch 99 Chickens
