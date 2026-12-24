@@ -60,7 +60,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V15"
+local LOADER_VERSION = "V16"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
@@ -146,6 +146,9 @@ local GAMES = {
 	[6682487255] = { "Anime Card Clash", {
 		{ "Main hub", forall = "Games/Misc/Anime Card Clash.lua" },
 	} },
+	[10774333764] = { "Anime Nexus RNG", {
+		{ "Main hub", forall = "Games/Misc/Anime Nexus RNG.lua" },
+	} },
 	[6409513651] = { "Anime Warriors III", {
 		{ "Main hub", forall = "Games/Misc/Anime Warriors 3.lua" },
 	} },
@@ -221,11 +224,17 @@ local GAMES = {
 			jnkie = "136f660b3ad4794bdc53aca0a395d188806b81dabd8b6a31594044a7f01c3b84",
 			ownKey = true, needs = sniperConfigured, hint = SNIPER_HINT },
 	} },
+	[2316994223] = { "Pet Simulator X", {
+		{ "Main hub", forall = "Games/Misc/Pet Simulator X.lua" },
+	} },
 	[10503838245] = { "Pop & Collect (Pop Bubbles)", {
 		{ "Main hub", forall = "Games/Misc/Pop Bubbles.lua" },
 	} },
 	[9511524806] = { "Reeled", {
 		{ "Main hub", forall = "Games/Misc/Reeled.lua" },
+	} },
+	[10773907070] = { "RoChess!", {
+		{ "Main hub", forall = "Games/Misc/RoChess.lua" },
 	} },
 	[7599404611] = { "Route 06", {
 		{ "Main hub", forall = "Games/Misc/Route 06.lua" },
@@ -254,6 +263,9 @@ local GAMES = {
 	[4957566524] = { "Ultra Unfair", {
 		{ "Main hub", forall = "Games/Misc/Ultra Unfair.lua" },
 	} },
+	[7174773198] = { "Vox Seas", {
+		{ "Main hub", forall = "Games/Misc/Vox Seas.lua" },
+	} },
 	[4987856151] = { "Wanted", {
 		{ "Main hub", forall = "Games/Misc/Wanted.lua" },
 	} },
@@ -265,6 +277,9 @@ local GAMES = {
 	} },
 	[985731078] = { "World // Zero", {
 		{ "Main hub", forall = "Games/Misc/World Zero.lua" },
+	} },
+	[3498637623] = { "Zach's Service Station", {
+		{ "Main hub", forall = "Games/Misc/Zachs Service Station.lua" },
 	} },
 }
 
@@ -367,6 +382,16 @@ local PLACES = {
 	[2727067538] = 985731078, [2978696440] = 985731078, [4310463616] = 985731078,
 	[14400549310] = 985731078,
 	[137151641329864] = 10768172922, -- RoWorld
+	-- Anime Nexus RNG
+	[85829558919037] = 10774333764, [79484052673102] = 10774333764, [115997801898774] = 10774333764, [137653907539722] = 10774333764,
+	-- Pet Simulator X
+	[6284583030] = 2316994223, [7722306047] = 2316994223, [10321372166] = 2316994223, [11430944331] = 2316994223, [11725212117] = 2316994223, [12610002282] = 2316994223,
+	-- RoChess!
+	[130878180532794] = 10773907070,
+	-- Vox Seas
+	[104067066727140] = 7174773198, [75378822052755] = 7174773198, [133155692415120] = 7174773198,
+	-- Zach's Service Station
+	[9359839118] = 3498637623, [97567008472573] = 3498637623, [9594767667] = 3498637623, [9680555963] = 3498637623, [9681393225] = 3498637623, [9688668750] = 3498637623, [9688772801] = 3498637623, [9688773770] = 3498637623, [10398759279] = 3498637623, [16377988146] = 3498637623,
 }
 
 -- Universal scripts: run in any game, listed on top of the game picker with a Run button.
@@ -385,6 +410,7 @@ local UNIVERSAL = {
 local START_PLACES = {
 	[383310974] = 920587237,          -- Adopt Me!
 	[6682487255] = 110829983956014,   -- Anime Card Clash
+	[10774333764] = 85829558919037, -- Anime Nexus RNG
 	[6409513651] = 18923620224,       -- Anime Warriors III
 	[4658598196] = 13379208636,       -- Attack on Titan Revolution
 	[2619619496] = 6872265039,        -- BedWars (lobby)
@@ -410,6 +436,7 @@ local START_PLACES = {
 	[3317771874] = 8737899170,        -- Pet Simulator 99
 	[10503838245] = 72390882197205,   -- Pop & Collect (Pop Bubbles)
 	[9511524806] = 137783946150684,   -- Reeled
+	[10773907070] = 130878180532794, -- RoChess!
 	[7599404611] = 92141204718989,    -- Route 06 (8942664819 is its dev build, left out)
 	[10768172922] = 137151641329864,  -- RoWorld
 	[1442319803] = 4505214429,        -- Soul Eater: Resonance
@@ -418,10 +445,13 @@ local START_PLACES = {
 	[6067859303] = 17715563868,       -- The Lost Land
 	[10768934591] = 127959636828836,  -- TrenchLine: Tower Defense (lobby)
 	[4957566524] = 14339696091,       -- Ultra Unfair
+	[7174773198] = 104067066727140, -- Vox Seas
 	[4987856151] = 14438406081,       -- Wanted
 	[9582636207] = 78491332555415,    -- Watch Number Go Up
 	[10509003146] = 131914532531025,  -- Wingblade Arena
 	[985731078] = 2727067538,         -- World // Zero
+	[3498637623] = 9359839118, -- Zach's Service Station
+	[2316994223] = 6284583030, -- Pet Simulator X
 }
 
 local function sourceUrl(e)
