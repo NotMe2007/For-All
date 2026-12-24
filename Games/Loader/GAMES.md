@@ -33,7 +33,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 |---|------|----------------|--------|
 | 1 | Adopt Me! | V5 | New, needs testing |
 | 2 | Anime Card Clash | 2026.12.16 | **Needs testing** |
-| 3 | Anime Nexus RNG | V7 | **New, needs testing** |
+| 3 | Anime Nexus RNG | V8 | **New, needs testing** |
 | 4 | Anime Warriors III | V0.4.7 | Stable |
 | 5 | Attack on Titan Revolution | V0.1.0 | New: auto farm + auto play, **needs testing** on other executors |
 | 6 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
@@ -110,7 +110,7 @@ Collects world pickups (elixirs, potions, boxes) with priority/exclude filters. 
 - Leave **Auto Update / Update URL** blank.
 - Auto Rejoin doesn't re-run the script. Put the loader in autoexec if you test it.
 
-## 3. Anime Nexus RNG (V7)
+## 3. Anime Nexus RNG (V8)
 Autopilot for the whole game. Tabs: HOME, UNITS, PLAY, minigames and more.
 - **AUTOPILOT:** one switch for the free and safe things: claims, codes, the game's own Auto Roll, evolve, best team, feeding, explorations, story farm, trials, levels, gear and relics.
 - **Goal team:** pick up to 6 units, the hub farms, levels, evolves and equips them one after the other, and does the questlines they need.
@@ -120,7 +120,8 @@ Autopilot for the whole game. Tabs: HOME, UNITS, PLAY, minigames and more.
 **Notes:**
 - Everything is OFF at boot. **PANIC = End**.
 - Things that spend gems or rerolls, and selling units, have their own switches and are not part of AUTOPILOT. It never buys with Robux.
-- If you play by hand it waits until you are done.
+- If you play by hand it waits until you are done. SETTINGS has **Never auto pause** to keep it farming (it still waits while you play with a friend).
+- If all your Routine playlists are in use, it makes one called "ZenX" and leaves yours alone.
 - Say which switches were on, the stage and the wave when you report.
 
 ## 4. Anime Warriors III (V0.4.7)
