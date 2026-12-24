@@ -60,7 +60,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 27 | Pet Simulator X | V3 | **New, needs testing** |
 | 28 | Pop & Collect (Pop Bubbles) | V7 | Public build (fix: auto attack really throws now) |
 | 29 | Reeled | V0.1.1 | **Needs testing** |
-| 30 | RoChess! | V2 | **New, needs testing** |
+| 30 | RoChess! | V3 | **New, needs testing** |
 | 31 | Route 06 | V6 | **Needs testing** |
 | 32 | RoWorld | V7 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
 | 33 | Soul Eater: Resonance | V8 | Stable (Q dash experimental) |
@@ -528,8 +528,8 @@ Covers:
 - Auto refill ammo only works at the Ammo Box.
 - The menu shows up first. Buttons say "still loading" until the game has finished loading.
 
-## 30. RoChess! (V2)
-Chess helper with Stockfish.
+## 30. RoChess! (V3)
+Chess helper with our own offline engine, no internet needed. Stockfish (online) is an option in the settings.
 - **Best move:** an arrow and the score on the board, also for their best move if you want.
 - **Auto play:** plays the move with real mouse clicks. Styles from casual (~1400) to full strength.
 - **Traps:** sound moves that a greedy answer loses to. Can switch to full strength when the other side plays like an engine.
