@@ -44,6 +44,7 @@
 	step it died on; the next run says so once and keeps that log in the file. Fixed
 	step texts only: never the key, a username or an error text. No file functions =
 	nothing happens.
+	V17: the donate button's cup sits on a dark round badge (it was yellow on yellow).
 
 	Entry sources:
 	  jnkie  = "<hash>"   -> api.jnkie.com/.../luascripts/public/<hash>/download
@@ -60,7 +61,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V16"
+local LOADER_VERSION = "V17"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
@@ -1181,7 +1182,18 @@ local function supportPopup()
 			make("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
 			return b
 		end
-		local coffeeBtn = button(1, "☕ Copy donate link", COFFEE, COFFEE_TEXT, hasDiscord and 0.6 or 1, hasDiscord and -4 or 0)
+		local coffeeBtn = button(1, "Copy donate link", COFFEE, COFFEE_TEXT, hasDiscord and 0.6 or 1, hasDiscord and -4 or 0)
+		-- V17: the cup sits on a dark round badge left of the text (on its own it was yellow on yellow)
+		make("UIPadding", { PaddingLeft = UDim.new(0, 30) }, coffeeBtn)
+		local cup = make("Frame", {
+			Name = "CupBadge", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, -24, 0.5, 0),
+			Size = UDim2.fromOffset(24, 24), BackgroundColor3 = Color3.fromRGB(22, 22, 28), BorderSizePixel = 0,
+		}, coffeeBtn)
+		make("UICorner", { CornerRadius = UDim.new(1, 0) }, cup)
+		make("TextLabel", {
+			Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 14,
+			TextColor3 = TEXT, Text = "☕",
+		}, cup)
 		local discordBtn = hasDiscord and button(2, "Copy Discord", ACCENT, TEXT, 0.4, -4) or nil
 
 		local footer = make("TextLabel", {
