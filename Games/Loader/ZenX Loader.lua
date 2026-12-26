@@ -61,7 +61,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V17"
+local LOADER_VERSION = "V18"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
@@ -133,6 +133,9 @@ local function sniperConfigured()
 	end)
 	return ok and yes == true
 end
+-- V18: HELLMET runs in its missions place only (never the menu, never Versus)
+local function inHellmetMission() return game.PlaceId == 13943784614 end
+local HELLMET_HINT = "HELLMET only works inside a mission. Start one, then run the loader again. It never loads in Versus."
 local SNIPER_HINT = "Set your getgenv().BoothSniper settings first (it spends diamonds), then run the loader again."
 
 -- GameId (universe) -> { name, { entries } [, quiet = true] }
@@ -200,6 +203,9 @@ local GAMES = {
 	} },
 	[8108508529] = { "Hatch 99 Chickens", {
 		{ "Main hub", forall = "Games/Misc/Hatch 1 Million Chicken.lua" },
+	} },
+	[4791585001] = { "HELLMET", {
+		{ "Main hub", forall = "Games/Misc/HELLMET.lua", needs = inHellmetMission, hint = HELLMET_HINT },
 	} },
 	[9195537400] = { "Hunt Giant Fish", {
 		{ "Main hub", forall = "Games/Misc/Hunt Giant Fish.lua" },
@@ -336,6 +342,8 @@ local PLACES = {
 	[77085202503540] = 10200395747, [97598239454123] = 10200395747,
 	-- Hatch 99 Chickens (was Hatch 1 Million Chickens)
 	[112781992170158] = 8108508529,
+	-- HELLMET (menu, missions, Versus)
+	[13815196156] = 4791585001, [13943784614] = 4791585001, [15940080619] = 4791585001,
 	-- Hunt Giant Fish
 	[115511501544785] = 9195537400,
 	-- Illegal Soccer
@@ -429,6 +437,7 @@ local START_PLACES = {
 	[10673920146] = 99409088950210,   -- Gorilla Warfare (Survive a Million Monkeys)
 	[10200395747] = 97598239454123,   -- Grow a Garden 2
 	[8108508529] = 112781992170158,   -- Hatch 99 Chickens
+	[4791585001] = 13815196156,       -- HELLMET (menu)
 	[9195537400] = 115511501544785,   -- Hunt Giant Fish
 	[10155360168] = 126987974021910,  -- Illegal Soccer
 	[6760085372] = 128451689942376,   -- Jujutsu: Zero
