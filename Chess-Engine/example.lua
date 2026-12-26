@@ -1,0 +1,6 @@
+-- luau example.lua   (engine.lua has to be next to it)
+local E = require("./engine")
+assert(E.position(nil, { "e2e4", "e7e5", "g1f3", "b8c6" }))
+local r = E.search({ time = 1 })
+print("best move " .. r.uci, "score " .. r.score, "depth " .. r.depth, "positions " .. r.nodes)
+print("line: " .. table.concat(r.pv, " "))
