@@ -37,7 +37,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 4 | Anime Warriors III | V0.4.7 | Stable |
 | 5 | Attack on Titan Revolution | V0.1.0 | New: auto farm + auto play, **needs testing** on other executors |
 | 6 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
-| 7 | Bee Swarm Simulator | 0.0.27 | **Needs testing** (new: Progress tab, Configuration tab, mob kiting, Walk Speed) |
+| 7 | Bee Swarm Simulator | 0.0.28 | **Needs testing** (new: Beesmas 2026, hive combos, runes and field events, King Beetle dodging) |
 | 8 | Blade Ball | V1.1.0 | **Needs testing** (23 Dec V1.1.0: checked for the 21 Dec game update, nothing had to change, so the "script is outdated" question is gone; auto parry, auto ability and dodge are not tested in a match on this game version yet) |
 | 9 | Break Your Bones | V6 | Stable |
 | 10 | Catch And Tame | V6 | **Needs testing** |
@@ -173,12 +173,17 @@ An unofficial BedWars revival of 7GrandDad's Vape V4: the classic Vape GUI and m
 - AutoBank needs you within ~20 studs of your personal chest: the game refuses chest moves from further away.
 - New in the ZenX loader: report anything broken with the module name.
 
-## 7. Bee Swarm Simulator (0.0.27)
+## 7. Bee Swarm Simulator (0.0.28)
 Macro V3 on SeneX. It covers:
 - Field farming with auto convert
 - Quests, planters, bosses/Vicious Bee
 - Hive/royal jelly, blender, stickers, amulets
 - Server hop and your own Discord webhook
+- **New in 0.0.28:** Beesmas 2026 (Bee Bear quests and shop, presents, gift boxes, Snowbear) and **Which Quests** at the top of the Auto Quest tab: Beesmas, normal or both
+- **New in 0.0.28:** Hive Combos section in the Hive tab. Eggs and Royal Jelly leave the bees of an active combo alone
+- **New in 0.0.28:** Runes & Field Events (Sunflower, Rose, Bamboo), still testing
+- **New in 0.0.28:** King Beetle: dodges his jumps, and leaves to heal when you are low. **Please test a full kill and the loot**
+- **New in 0.0.28:** blooms are farmed within 8 studs and puffshrooms within 6, instead of on one spot
 - **New:** Progress tab (Auto Progress runs a fresh account's first hours: codes, bear quests, eggs, Jar/Clippers/Canister, badge fields)
 - **New:** Configuration tab (named configs, autoload, Unload Script). Old saved settings are imported once
 - **New:** mobs in your field are kited and killed before farming; Walk Speed switch in Settings (off by default)
