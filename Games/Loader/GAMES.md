@@ -61,7 +61,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 28 | Pet Simulator X | V3 | **New, needs testing** |
 | 29 | Pop & Collect (Pop Bubbles) | V7 | Public build (fix: auto attack really throws now) |
 | 30 | Reeled | V0.1.1 | **Needs testing** |
-| 31 | RoChess! | V4 | **New, needs testing** |
+| 31 | RoChess! | V5 | **New, needs testing** |
 | 32 | Route 06 | V6 | **Needs testing** |
 | 33 | RoWorld | V7 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
 | 34 | Soul Eater: Resonance | V8 | Stable (Q dash experimental) |
@@ -558,22 +558,22 @@ Covers:
 - Auto refill ammo only works at the Ammo Box.
 - The menu shows up first. Buttons say "still loading" until the game has finished loading.
 
-## 31. RoChess! (V4)
+## 31. RoChess! (V5)
 Chess helper with our own engine, it runs on your device and never runs out. Stockfish (online) is an option in the settings.
 - **Best move:** an arrow and the score on the board, also for their best move if you want.
 - **Auto play:** plays the move with real mouse clicks. Styles from casual (~1400) to full strength.
 - **Thinking time:** set the least and the most, it spreads the time over your clock by itself.
-- **REVIEW tab:** goes through a finished game like the game's own breakdown, with no daily limit. Accuracy, key moments and the better move as an arrow.
+- **REVIEW tab:** goes through a finished game like the game's own breakdown, with no daily limit. Accuracy, key moments and the better move as an arrow. Every move in the game's move list gets a dot: purple = best, blue = excellent, green = good, yellow = inaccuracy, red = mistake. Click a move to also see the other good moves.
 - **Special modes:** all 14 (Duck, Crazyhouse, Fog of War, Atomic, ...).
 - **Traps:** sound moves that a greedy answer loses to. Can switch to full strength when the other side plays like an engine.
 
-**New in V4:** a much stronger engine, now open source ([Chess-Engine](https://github.com/NotMe2007/For-All/tree/main/Chess-Engine)), special modes, the REVIEW tab, thinking time range, and it no longer moves back and forth in even games.
+**New in V5:** coloured dots for every move after a review, other good moves when you click a move, and it now comes back after a server hop with your newest settings, also when only the automatic review is on.
 
 **Notes:**
 - Everything is OFF at boot. **PANIC = End**.
 - The game's admins can check rated games with an engine: perfect moves every game get flagged. Use a human style and an alt.
 - The engine downloads once at the start (about 100 KB), after that it needs no internet.
-- **Please test:** the special modes in real matches (only Cavalry was tried so far) and the REVIEW tab.
+- **Please test:** the special modes in real matches (only Cavalry was tried so far), the dots on a phone and coming back after a server hop.
 
 ## 32. Route 06 (V6)
 Zombie co-op:
