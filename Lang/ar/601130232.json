@@ -631,7 +631,24 @@
   "too far from your hive": "بعيد جدًا عن خليتك",
   "unknown": "غير معروف",
   "you are out of Slot-Swappers": "نفدت Slot-Swappers",
-  "you have no hive here": "ليس لديك خلية هنا"
+  "you have no hive here": "ليس لديك خلية هنا",
+  "Could not load the road map, flying instead for now": "تعذر تحميل خريطة الطرق، سنطير بدلًا من ذلك حاليًا",
+  "Working on %s again": "نعمل على %s مجددًا",
+  "Leaving %s for now, it would take %s of farming": "نترك %s حاليًا، فالجمع لها سيستغرق %s",
+  "way too long": "وقتًا أطول من اللازم بكثير",
+  "about %s days": "حوالي %s يوم",
+  "about %s hours": "حوالي %s ساعة",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "تعذرت قراءة \"Honey المحتفظ به\"، لذا لن يتم شراء Tickets. اكتبه مثل 2.5T أو 800B.",
+  "Keep Honey": "Honey المحتفظ به",
+  "Smart Triangles (Vector Bee)[*]": "Triangles الذكي (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Scorching Star الذكي[*]",
+  "Skip Quests That Take Too Long": "تخطي المهام التي تستغرق وقتًا طويلًا",
+  "Too Long Means More Than (hours)": "الوقت الطويل يعني أكثر من (ساعات)",
+  "Buy Tickets With Honey": "شراء Tickets بـ Honey",
+  "Took the new %s: %s better for this hive": "أخذنا %s الجديدة: أفضل لهذه الخلية بنسبة %s",
+  "Kept the old %s: the new one was not better": "احتفظنا بـ %s القديمة: الجديدة لم تكن أفضل",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "الاحتفاظ بالتميمة الأفضل (Ant Challenge، الزعماء)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "بدأت الجولة - تفادي النمل والنار وجزازات العشب لمدة 5 د"
  },
  "v": 1
 }

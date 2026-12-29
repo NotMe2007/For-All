@@ -631,7 +631,24 @@
   "too far from your hive": "trop loin de ta ruche",
   "unknown": "inconnu",
   "you are out of Slot-Swappers": "tu n'as plus de Slot-Swappers",
-  "you have no hive here": "tu n'as pas de ruche ici"
+  "you have no hive here": "tu n'as pas de ruche ici",
+  "Could not load the road map, flying instead for now": "Impossible de charger la carte des chemins - on vole pour l'instant",
+  "Working on %s again": "On reprend %s",
+  "Leaving %s for now, it would take %s of farming": "On laisse %s pour l'instant, le farm prendrait %s",
+  "way too long": "beaucoup trop longtemps",
+  "about %s days": "environ %s jours",
+  "about %s hours": "environ %s heures",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "Impossible de lire \"Honey à garder\", donc aucun Ticket n'est acheté. Écris-le comme 2.5T ou 800B.",
+  "Keep Honey": "Honey à garder",
+  "Smart Triangles (Vector Bee)[*]": "Triangles intelligents (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Scorching Star intelligente[*]",
+  "Skip Quests That Take Too Long": "Passer les quêtes trop longues",
+  "Too Long Means More Than (hours)": "Trop long, c'est plus de (heures)",
+  "Buy Tickets With Honey": "Acheter des Tickets avec du Honey",
+  "Took the new %s: %s better for this hive": "%s : nouvelle amulette prise, %s de mieux pour cette ruche",
+  "Kept the old %s: the new one was not better": "%s : on garde l'ancienne, la nouvelle n'était pas meilleure",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "Garder la meilleure amulette (Ant Challenge, boss)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "Manche lancée - esquive des fourmis, du feu et des tondeuses pendant 5 min"
  },
  "v": 1
 }

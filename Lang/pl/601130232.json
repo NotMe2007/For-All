@@ -631,7 +631,24 @@
   "too far from your hive": "za daleko od twojego ula",
   "unknown": "nieznane",
   "you are out of Slot-Swappers": "skończyły ci się Slot-Swappers",
-  "you have no hive here": "nie masz tu ula"
+  "you have no hive here": "nie masz tu ula",
+  "Could not load the road map, flying instead for now": "Nie udało się wczytać mapy dróg, na razie latamy",
+  "Working on %s again": "Znowu robię %s",
+  "Leaving %s for now, it would take %s of farming": "Na razie zostawiam %s, farmienie zajęłoby %s",
+  "way too long": "o wiele za długo",
+  "about %s days": "około %s dni",
+  "about %s hours": "około %s godzin",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "Nie można odczytać \"Zachowaj Honey\", więc Tickets nie są kupowane. Wpisz np. 2.5T lub 800B.",
+  "Keep Honey": "Zachowaj Honey",
+  "Smart Triangles (Vector Bee)[*]": "Sprytne Triangles (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Sprytny Scorching Star[*]",
+  "Skip Quests That Take Too Long": "Pomijaj zbyt długie questy",
+  "Too Long Means More Than (hours)": "Za długo to więcej niż (godziny)",
+  "Buy Tickets With Honey": "Kupuj Tickets za Honey",
+  "Took the new %s: %s better for this hive": "Wzięto nowy %s: o %s lepszy dla tego ula",
+  "Kept the old %s: the new one was not better": "Zostawiono stary %s: nowy nie był lepszy",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "Zostaw lepszy amulet (Ant Challenge, bossy)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "Runda rozpoczęta - unikanie mrówek, ognia i kosiarek przez 5 min"
  },
  "v": 1
 }

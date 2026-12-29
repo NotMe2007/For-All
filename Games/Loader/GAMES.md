@@ -37,7 +37,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 4 | Anime Warriors III | V0.4.7 | Stable |
 | 5 | Attack on Titan Revolution | V0.1.0 | New: auto farm + auto play, **needs testing** on other executors |
 | 6 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
-| 7 | Bee Swarm Simulator | 0.0.28 | **Needs testing** (new: Beesmas 2026, hive combos, runes and field events, King Beetle dodging) |
+| 7 | Bee Swarm Simulator | V0.3.1 | **Needs testing** (new: Pathfinding movement, smart Ant Challenge, flames and Scorching Star, better amulet chooser) |
 | 8 | Blade Ball | V1.1.0 | **Needs testing** (23 Dec V1.1.0: checked for the 21 Dec game update, nothing had to change, so the "script is outdated" question is gone; auto parry, auto ability and dodge are not tested in a match on this game version yet) |
 | 9 | Break Your Bones | V6 | Stable |
 | 10 | Catch And Tame | V6 | **Needs testing** |
@@ -173,21 +173,27 @@ An unofficial BedWars revival of 7GrandDad's Vape V4: the classic Vape GUI and m
 - AutoBank needs you within ~20 studs of your personal chest: the game refuses chest moves from further away.
 - New in the ZenX loader: report anything broken with the module name.
 
-## 7. Bee Swarm Simulator (0.0.28)
+## 7. Bee Swarm Simulator (V0.3.1)
 Macro V3 on SeneX. It covers:
 - Field farming with auto convert
 - Quests, planters, bosses/Vicious Bee
 - Hive/royal jelly, blender, stickers, amulets
 - Server hop and your own Discord webhook
-- **New in 0.0.28:** Beesmas 2026 (Bee Bear quests and shop, presents, gift boxes, Snowbear) and **Which Quests** at the top of the Auto Quest tab: Beesmas, normal or both
-- **New in 0.0.28:** Hive Combos section in the Hive tab. Eggs and Royal Jelly leave the bees of an active combo alone
-- **New in 0.0.28:** Runes & Field Events (Sunflower, Rose, Bamboo), still testing
-- **New in 0.0.28:** King Beetle: dodges his jumps, and leaves to heal when you are low. **Please test a full kill and the loot**
-- **New in 0.0.28:** blooms are farmed within 8 studs and puffshrooms within 6, instead of on one spot
+- **New in V0.3.1:** Pathfinding (Settings > Safety Settings > Movement Method, off at the start): walks and jumps like a player, uses your glider and the cannons, goes around strong monsters. **Please test it with a low bee count and with other gliders**
+- **New in V0.3.1:** Auto Ant Challenge dodges ants, fire and lawnmowers for the whole 5 minutes
+- **New in V0.3.1:** Farm Flames keeps moving inside the flame boost, and farms linked Honey Marks next to a flame
+- **New in V0.3.1:** Smart Scorching Star and Smart Triangles (off at the start) in the farm settings
+- **New in V0.3.1:** Keep The Better Amulet compares a new amulet with your old one for your own hive
+- **New in V0.3.1:** skips quests that take too long, and can buy blender Tickets with honey above an amount you keep
+- **New in V0.2.8:** Beesmas 2026 (Bee Bear quests and shop, presents, gift boxes, Snowbear) and **Which Quests** at the top of the Auto Quest tab: Beesmas, normal or both
+- **New in V0.2.8:** Hive Combos section in the Hive tab. Eggs and Royal Jelly leave the bees of an active combo alone
+- **New in V0.2.8:** Runes & Field Events (Sunflower, Rose, Bamboo), still testing
+- **New in V0.2.8:** King Beetle: dodges his jumps, and leaves to heal when you are low. **Please test a full kill and the loot**
+- **New in V0.2.8:** blooms are farmed within 8 studs and puffshrooms within 6, instead of on one spot
 - **New:** Progress tab (Auto Progress runs a fresh account's first hours: codes, bear quests, eggs, Jar/Clippers/Canister, badge fields)
 - **New:** Configuration tab (named configs, autoload, Unload Script). Old saved settings are imported once
 - **New:** mobs in your field are kited and killed before farming; Walk Speed switch in Settings (off by default)
-- Home > Changelog lists every change since 0.0.19
+- Home > Changelog lists every change since V0.1.9
 
 **Notes:**
 - Config: `workspace/macrov3/`. Delete the folder to reset.

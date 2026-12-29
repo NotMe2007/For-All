@@ -631,7 +631,24 @@
   "too far from your hive": "слишком далеко от твоего улья",
   "unknown": "неизвестно",
   "you are out of Slot-Swappers": "у тебя закончились Slot-Swappers",
-  "you have no hive here": "у тебя здесь нет улья"
+  "you have no hive here": "у тебя здесь нет улья",
+  "Could not load the road map, flying instead for now": "Не удалось загрузить карту путей, пока летим",
+  "Working on %s again": "Снова делаем %s",
+  "Leaving %s for now, it would take %s of farming": "Пока оставляем %s: фармить пришлось бы %s",
+  "way too long": "слишком долго",
+  "about %s days": "около %s дн.",
+  "about %s hours": "около %s ч",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "Не получается прочитать \"Оставлять Honey\", поэтому Tickets не покупаются. Пиши так: 2.5T или 800B.",
+  "Keep Honey": "Оставлять Honey",
+  "Smart Triangles (Vector Bee)[*]": "Умные треугольники (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Умный Scorching Star[*]",
+  "Skip Quests That Take Too Long": "Пропускать слишком долгие квесты",
+  "Too Long Means More Than (hours)": "Слишком долго - это дольше (часы)",
+  "Buy Tickets With Honey": "Покупать Tickets за Honey",
+  "Took the new %s: %s better for this hive": "Взят новый %s: для этого улья лучше на %s",
+  "Kept the old %s: the new one was not better": "Оставлен старый %s: новый не лучше",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "Оставлять лучший амулет (Ant Challenge, боссы)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "Раунд начат - 5 мин уклоняемся от муравьёв, огня и газонокосилок"
  },
  "v": 1
 }

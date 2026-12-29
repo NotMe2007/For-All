@@ -631,7 +631,24 @@
   "too far from your hive": "terlalu jauh dari sarangmu",
   "unknown": "tidak diketahui",
   "you are out of Slot-Swappers": "Slot-Swapper-mu habis",
-  "you have no hive here": "kamu tidak punya sarang di sini"
+  "you have no hive here": "kamu tidak punya sarang di sini",
+  "Could not load the road map, flying instead for now": "Peta jalan gagal dimuat, sementara terbang dulu",
+  "Working on %s again": "Mengerjakan %s lagi",
+  "Leaving %s for now, it would take %s of farming": "%s ditinggal dulu, butuh farming %s",
+  "way too long": "terlalu lama",
+  "about %s days": "sekitar %s hari",
+  "about %s hours": "sekitar %s jam",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "\"Simpan Honey\" tidak bisa dibaca, jadi Tickets tidak dibeli. Tulis seperti 2.5T atau 800B.",
+  "Keep Honey": "Simpan Honey",
+  "Smart Triangles (Vector Bee)[*]": "Triangle pintar (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Scorching Star pintar[*]",
+  "Skip Quests That Take Too Long": "Lewati quest yang terlalu lama",
+  "Too Long Means More Than (hours)": "Terlalu lama berarti lebih dari (jam)",
+  "Buy Tickets With Honey": "Beli Tickets pakai Honey",
+  "Took the new %s: %s better for this hive": "%s baru diambil: %s lebih bagus untuk sarang ini",
+  "Kept the old %s: the new one was not better": "%s lama disimpan: yang baru tidak lebih bagus",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "Simpan amulet yang lebih bagus (Ant Challenge, bos)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "Ronde dimulai - menghindari semut, api, dan mesin pemotong rumput selama 5 mnt"
  },
  "v": 1
 }

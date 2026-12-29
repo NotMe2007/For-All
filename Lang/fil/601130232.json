@@ -631,7 +631,24 @@
   "too far from your hive": "masyadong malayo sa hive mo",
   "unknown": "hindi alam",
   "you are out of Slot-Swappers": "ubos na ang Slot-Swappers mo",
-  "you have no hive here": "wala kang hive dito"
+  "you have no hive here": "wala kang hive dito",
+  "Could not load the road map, flying instead for now": "Hindi nag-load ang mapa ng daan, lilipad muna sa ngayon",
+  "Working on %s again": "Ginagawa ulit ang %s",
+  "Leaving %s for now, it would take %s of farming": "Iiwan muna ang %s, aabutin ito ng %s na pag-farm",
+  "way too long": "sobrang tagal",
+  "about %s days": "mga %s araw",
+  "about %s hours": "mga %s oras",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "Hindi mabasa ang \"Itirang Honey\", kaya walang bibilhing Tickets. Isulat ito gaya ng 2.5T o 800B.",
+  "Keep Honey": "Itirang Honey",
+  "Smart Triangles (Vector Bee)[*]": "Matalinong Triangles (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Matalinong Scorching Star[*]",
+  "Skip Quests That Take Too Long": "Laktawan ang quests na sobrang tagal",
+  "Too Long Means More Than (hours)": "Sobrang tagal kapag lampas sa (oras)",
+  "Buy Tickets With Honey": "Bumili ng Tickets gamit ang Honey",
+  "Took the new %s: %s better for this hive": "Kinuha ang bagong %s: mas maganda nang %s para sa hive na ito",
+  "Kept the old %s: the new one was not better": "Itinago ang lumang %s: hindi mas maganda ang bago",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "Itago ang mas magandang amulet (Ant Challenge, bosses)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "Nagsimula ang round - umiiwas sa langgam, apoy at lawnmower nang 5 min"
  },
  "v": 1
 }

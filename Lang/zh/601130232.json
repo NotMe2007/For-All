@@ -631,7 +631,24 @@
   "too far from your hive": "离你的蜂巢太远",
   "unknown": "未知",
   "you are out of Slot-Swappers": "Slot-Swappers 用完了",
-  "you have no hive here": "你在这里没有蜂巢"
+  "you have no hive here": "你在这里没有蜂巢",
+  "Could not load the road map, flying instead for now": "无法加载路线图，暂时改为飞行",
+  "Working on %s again": "继续做 %s",
+  "Leaving %s for now, it would take %s of farming": "暂时放下 %s，采集要花%s",
+  "way too long": "超长时间",
+  "about %s days": "大约 %s 天",
+  "about %s hours": "大约 %s 小时",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "无法读取“保留 Honey”，所以不会购买 Tickets。请按 2.5T 或 800B 这样填写。",
+  "Keep Honey": "保留 Honey",
+  "Smart Triangles (Vector Bee)[*]": "智能 Triangles (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "智能 Scorching Star[*]",
+  "Skip Quests That Take Too Long": "跳过耗时太长的任务",
+  "Too Long Means More Than (hours)": "超过多久算太长（小时）",
+  "Buy Tickets With Honey": "用 Honey 购买 Tickets",
+  "Took the new %s: %s better for this hive": "换上了新的 %s：对这个蜂巢提升 %s",
+  "Kept the old %s: the new one was not better": "保留了旧的 %s：新的并没有更好",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "保留更好的护符（Ant Challenge、Boss）",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "回合开始 - 躲避蚂蚁、火焰和割草机 5 分钟"
  },
  "v": 1
 }

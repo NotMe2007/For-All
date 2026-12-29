@@ -631,7 +631,24 @@
   "too far from your hive": "kovanından çok uzakta",
   "unknown": "bilinmiyor",
   "you are out of Slot-Swappers": "Slot-Swapper kalmadı",
-  "you have no hive here": "burada kovanın yok"
+  "you have no hive here": "burada kovanın yok",
+  "Could not load the road map, flying instead for now": "Yol haritası yüklenemedi, şimdilik uçuluyor",
+  "Working on %s again": "%s üzerinde yeniden çalışılıyor",
+  "Leaving %s for now, it would take %s of farming": "%s şimdilik bırakılıyor, farmı %s sürer",
+  "way too long": "çok uzun",
+  "about %s days": "yaklaşık %s gün",
+  "about %s hours": "yaklaşık %s saat",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "\"Saklanacak Honey\" okunamıyor, bu yüzden Tickets alınmıyor. 2.5T veya 800B gibi yaz.",
+  "Keep Honey": "Saklanacak Honey",
+  "Smart Triangles (Vector Bee)[*]": "Akıllı Triangles (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Akıllı Scorching Star[*]",
+  "Skip Quests That Take Too Long": "Çok uzun süren görevleri atla",
+  "Too Long Means More Than (hours)": "\"Çok uzun\" sınırı (saat)",
+  "Buy Tickets With Honey": "Honey ile Tickets al",
+  "Took the new %s: %s better for this hive": "Yeni %s alındı: bu kovan için %s daha iyi",
+  "Kept the old %s: the new one was not better": "Eski %s tutuldu: yenisi daha iyi değildi",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "Daha iyi tılsımı tut (Ant Challenge, bosslar)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "Tur başladı - 5 dk boyunca karınca, ateş ve çim biçme makinelerinden kaçılıyor"
  },
  "v": 1
 }

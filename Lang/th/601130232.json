@@ -631,7 +631,24 @@
   "too far from your hive": "ไกลจากรังของคุณเกินไป",
   "unknown": "ไม่ทราบ",
   "you are out of Slot-Swappers": "Slot-Swappers หมดแล้ว",
-  "you have no hive here": "คุณไม่มีรังที่นี่"
+  "you have no hive here": "คุณไม่มีรังที่นี่",
+  "Could not load the road map, flying instead for now": "โหลดแผนที่เส้นทางเดินไม่ได้ ตอนนี้จะบินแทนไปก่อน",
+  "Working on %s again": "กลับมาทำ %s อีกครั้ง",
+  "Leaving %s for now, it would take %s of farming": "พัก %s ไว้ก่อน เพราะต้องฟาร์มนาน%s",
+  "way too long": "เกินไปมาก",
+  "about %s days": "ประมาณ %s วัน",
+  "about %s hours": "ประมาณ %s ชั่วโมง",
+  "Can't read \"Keep Honey\", so no Tickets are bought. Write it like 2.5T or 800B.": "อ่านค่า \"Honey ที่ต้องเก็บไว้\" ไม่ได้ จึงไม่ซื้อ Tickets ให้เขียนแบบ 2.5T หรือ 800B",
+  "Keep Honey": "Honey ที่ต้องเก็บไว้",
+  "Smart Triangles (Vector Bee)[*]": "Triangles อัจฉริยะ (Vector Bee)[*]",
+  "Smart Scorching Star[*]": "Scorching Star อัจฉริยะ[*]",
+  "Skip Quests That Take Too Long": "ข้ามเควสที่ใช้เวลานานเกินไป",
+  "Too Long Means More Than (hours)": "นานเกินไปคือมากกว่า (ชั่วโมง)",
+  "Buy Tickets With Honey": "ซื้อ Tickets ด้วย Honey",
+  "Took the new %s: %s better for this hive": "เปลี่ยนมาใช้ %s อันใหม่แล้ว: ดีกว่าเดิมสำหรับรังนี้ %s",
+  "Kept the old %s: the new one was not better": "เก็บ %s อันเก่าไว้: อันใหม่ไม่ได้ดีกว่า",
+  "Keep The Better Amulet (Ant Challenge, bosses)": "เก็บเครื่องรางที่ดีกว่าไว้ (Ant Challenge, บอส)",
+  "Round started - dodging ants, fire and lawnmowers for 5 min": "เริ่มรอบแล้ว - หลบมด ไฟ และเครื่องตัดหญ้าเป็นเวลา 5 นาที"
  },
  "v": 1
 }
