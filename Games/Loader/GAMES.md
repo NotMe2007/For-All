@@ -47,7 +47,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 14 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
 | 15 | Farm a Fish | V2.5.1.6 | Stable (public build) |
 | 16 | Final Swarm | V7 | Stable |
-| 17 | Fisch | V9 | **Needs testing** (25 Dec: auto appraise, buy totems, auto harpoon, Above the Clouds, better XP numbers) |
+| 17 | Fisch | V0.1.0 | **Needs testing** (30 Dec: whale, orca, megalodon and shark events, fallen stars, crab cages and bait, fix for standing still after selling) |
 | 18 | Gorilla Warfare (Survive a Million Monkeys) | V9 | **Needs testing** (11-27 game update) |
 | 19 | Grow a Garden 2 | V0.1.7 | **Needs testing** |
 | 20 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V4 | **Needs testing** (new hub 12-07) |
@@ -333,14 +333,18 @@ Wave survival helper:
 - Settings aren't saved. Set them again each execute.
 - Report damage taken with Auto Dodge + Keep away **on**.
 
-## 17. Fisch (V9)
+## 17. Fisch (V0.1.0)
 Travel and fishing hub for the first sea.
 - **Travel:** teleport to 32 islands and to caves and other special places, or go by boat like a normal player: it walks to the shipwright, gets your own boat and drives around islands, whirlpools and other boats. "Get my boat here", "Back to where I was" and "Stop moving" buttons.
 - **Fishing:** auto cast, auto shake and auto reel (it steers the game's own bar, no made-up results). Auto best fishing spot looks for the most XP or C$ for your rod.
-- **Harpoon fishing (new):** auto harpoon shoots the best swimming fish in reach, also under water, and does the pull part for you. It can also go to fish that are too far away. Or let it only press the pull buttons.
-- **Shop tab (new):** buy totems with C$, and auto appraise: hold a fish and it goes on until the fish has the mutation, Shiny, Sparkling or weight you picked, or the number of tries is used up.
-- **Best spot (better):** it knows that Everturn Forest pays 3x XP at night, and it counts season and weather. The markers show the XP and C$ to expect.
-- **Above the Clouds (new)** is in the island list. The game lets you fish there only after its glider challenge at Castaway Cliffs.
+- **Sea events (new):** auto farm whales, orcas, megalodons, sharks and the other sea hunts. It drives your own boat to the event, moves along with it while it swims, fishes there and goes back to your spot after. The Fishing tab shows what is going on now and how far away it is.
+- **Fallen stars (new):** when there is a Starfall at night it goes round the islands and picks the stars up.
+- **Crab cages and bait (new, Shop tab):** buy cages and bait crates with C$, open the crates, place cages in the water around you, empty them when they are full, buy new ones, and keep the bait you want on your rod and cages.
+- **Fixed:** after selling it could end up in the water and stand still. Now it stands up on its spot again, and gets out of the water by itself.
+- **Harpoon fishing:** auto harpoon shoots the best swimming fish in reach, also under water, and does the pull part for you. It can also go to fish that are too far away. Or let it only press the pull buttons.
+- **Shop tab:** buy totems with C$, and auto appraise: hold a fish and it goes on until the fish has the mutation, Shiny, Sparkling or weight you picked, or the number of tries is used up.
+- **Best spot:** it knows that Everturn Forest pays 3x XP at night, and it counts season and weather. The markers show the XP and C$ to expect.
+- **Above the Clouds** is in the island list. The game lets you fish there only after its glider challenge at Castaway Cliffs.
 - **Selling and rods:** auto sell at the nearest merchant and back to your spot, auto equip your best rod, auto buy the next better rod with C$.
 - **Sea and air:** never run out of air, stand on the water where there is no land.
 - **Markers:** fishing zones, shops, shipwrights, the travelling merchant, altars and inns, things for sale, other people.
@@ -353,6 +357,9 @@ Travel and fishing hub for the first sea.
 - Roblox's own 20 minute idle rejoin can't be stopped.
 - Auto harpoon turns your camera and goes to first person to aim. It needs a harpoon gun: the button buys the first one (9,000 C$, in Roslit Bay). Auto cast and auto harpoon can't run together. Desolate Deep has no swimming fish.
 - Auto appraise pays C$ for every try and can lower the weight, so set the number of tries first. It keeps the C$ you set in the Rods tab.
+- Sea events need your own boat (a Rowboat is enough, 400 C$). Whales and orcas were tested in real events and it caught 2 Blue Whales. Most bites there are normal fish, and a better rod helps a lot.
+- **Please test:** a megalodon or shark event and a real Starfall. None came by while testing, so tell me what happened and what the line on the Fishing tab said.
+- A crab cage is used up when you empty it. The 45 C$ one about earns its price back, the expensive ones don't. Auto place needs real ground close to the water.
 - Not tested much: full servers, other people's boats driving across your route, buying a rod, the button that buys the harpoon gun, other harpoon guns, appraising until a mutation, Shiny or weight comes up.
 - Report your rod, the island or place, and what the line on the Travel or Fishing tab said.
 
