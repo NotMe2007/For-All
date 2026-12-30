@@ -550,8 +550,34 @@ function ZenXConfig.Setup(opts)
 	-- new PC, another executor) and they load like a config. "ZenXConfig1:<game>:<json>",
 	-- so a line from another game's hub is refused instead of half-applied.
 	local SHARE_TAG = "ZenXConfig1"
+	-- Copied settings get posted and handed to friends: a webhook link (whoever has it can post
+	-- in the channel) or a private server link (whoever has it can join) stays out, as "".
+	local function isPrivate(value)
+		if type(value) ~= "string" then return false end
+		local text = value:lower()
+		return (text:find("webhook", 1, true) and text:find("://", 1, true)
+			or text:find("linkcode=", 1, true) or text:find("roblox%.com/share")) ~= nil
+	end
+	local function withoutPrivate(value, depth)
+		if isPrivate(value) then return "" end
+		if type(value) ~= "table" or depth > 30 then return value end
+		local copy = {}
+		for key, entry in pairs(value) do copy[key] = withoutPrivate(entry, depth + 1) end
+		return copy
+	end
+	-- Pasting must not wipe the links that are set here: where the text has "", mine stays.
+	local function keepMine(pasted, mine, depth)
+		if type(pasted) ~= "table" or type(mine) ~= "table" or depth > 30 then return end
+		for key, entry in pairs(mine) do
+			if isPrivate(entry) then
+				if pasted[key] == "" then pasted[key] = entry end
+			else
+				keepMine(pasted[key], entry, depth + 1)
+			end
+		end
+	end
 	local function exportText()
-		local ok, encoded = pcall(function() return HttpService:JSONEncode(GetData()) end)
+		local ok, encoded = pcall(function() return HttpService:JSONEncode(withoutPrivate(GetData(), 0)) end)
 		if not ok or type(encoded) ~= "string" then return nil end
 		return SHARE_TAG .. ":" .. GameName .. ":" .. encoded
 	end
@@ -576,6 +602,7 @@ function ZenXConfig.Setup(opts)
 			notify("Config", "The pasted settings are cut off or broken. Copy them again.")
 			return false
 		end
+		pcall(function() keepMine(data, GetData(), 0) end)
 		return applyLoaded(data, "the pasted settings")
 	end
 	local function copyText(text)
@@ -589,7 +616,7 @@ function ZenXConfig.Setup(opts)
 		local text = exportText()
 		if not text then notify("Config", "Couldn't read the settings to copy."); return end
 		if copyText(text) then
-			notify("Config", "Settings copied. On the other device paste them into 'Paste Settings' below.")
+			notify("Config", "Settings copied, without webhook links. On the other device paste them into 'Paste Settings' below.")
 		else
 			notify("Config", "This executor can't copy to the clipboard.")
 		end
