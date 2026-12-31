@@ -47,7 +47,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 14 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
 | 15 | Farm a Fish | V2.5.1.6 | Stable (public build) |
 | 16 | Final Swarm | V7 | Stable |
-| 17 | Fisch | V0.1.2 | **Needs testing** (31 Dec: whale, orca, megalodon and shark events, fallen stars, crab cages and bait: up to 500 cages at one place, empties old ones after a rejoin) |
+| 17 | Fisch | V0.1.3 | **Needs testing** (31 Dec: auto quest to the Living Garden. Also whale, orca, megalodon and shark events, fallen stars, crab cages and bait) |
 | 18 | Gorilla Warfare (Survive a Million Monkeys) | V9 | **Needs testing** (11-27 game update) |
 | 19 | Grow a Garden 2 | V0.1.7 | **Needs testing** |
 | 20 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V4 | **Needs testing** (new hub 12-07) |
@@ -333,10 +333,11 @@ Wave survival helper:
 - Settings aren't saved. Set them again each execute.
 - Report damage taken with Auto Dodge + Keep away **on**.
 
-## 17. Fisch (V0.1.2)
+## 17. Fisch (V0.1.3)
 Travel and fishing hub for the first sea.
 - **Travel:** teleport to 32 islands and to caves and other special places, or go by boat like a normal player: it walks to the shipwright, gets your own boat and drives around islands, whirlpools and other boats. "Get my boat here", "Back to where I was" and "Stop moving" buttons.
 - **Fishing:** auto cast, auto shake and auto reel (it steers the game's own bar, no made-up results). Auto best fishing spot looks for the most XP or C$ for your rod.
+- **Auto quest to the Living Garden (new in V0.1.3, Fishing tab):** it does the whole quest. It catches 8 kinds of Lost Jungle fish, buys the Gas Mask and puts it on, talks to Olivia, fishes at every Toxic Boil that comes up, brings her the fish for the Toxic-Proof Raft and takes you to the Living Garden. The box says which step it is on. You need 75,000 C$ for the mask, and 2,000 C$ for a rod if yours are too weak.
 - **Sea events (new):** auto farm whales, orcas, megalodons, sharks and the other sea hunts. It drives your own boat to the event, moves along with it while it swims, fishes there and goes back to your spot after. The Fishing tab shows what is going on now and how far away it is.
 - **Fallen stars (new):** when there is a Starfall at night it goes round the islands and picks the stars up.
 - **Crab cages and bait (new, Shop tab):** buy cages and bait crates with C$, open the crates, place cages in the water around you, empty them when they are full, buy new ones, and keep the bait you want on your rod and cages. **V0.1.1:** buy up to 1000 at once (was 50) and up to 500 cages in the water (was 60), type the amount in the box. **V0.1.2:** auto place stays where you are when it gets crowded and always says why it waits, and auto empty also finds cages from before you left the game.
@@ -359,6 +360,7 @@ Travel and fishing hub for the first sea.
 - Auto appraise pays C$ for every try and can lower the weight, so set the number of tries first. It keeps the C$ you set in the Rods tab.
 - Sea events need your own boat (a Rowboat is enough, 400 C$). Whales and orcas were tested in real events and it caught 2 Blue Whales. Most bites there are normal fish, and a better rod helps a lot.
 - **Please test:** a megalodon or shark event and a real Starfall. None came by while testing, so tell me what happened and what the line on the Fishing tab said.
+- The Living Garden quest takes time: the Venom Maw and the Mycotide Serpent only bite at a Toxic Boil, about 1 bite in 25, more often at night. A Reinforced Rod (20,000 C$) holds them much better than the Decayed Rod. Only want to be there? The Travel tab teleports you to the Living Garden without the quest. The end of the quest (handing in the fish, the raft) isn't tested yet. **Please test** it on your own account and tell me the step in the box if it gets stuck.
 - A crab cage is used up when you empty it. The 45 C$ one about earns its price back, the expensive ones don't. Auto place needs real ground close to the water. It only goes to a pier when there is no water in reach where you stand. It can't place from a boat or while swimming, and while you fish it waits for the catch.
 - Not tested much: full servers, other people's boats driving across your route, buying a rod, the button that buys the harpoon gun, other harpoon guns, appraising until a mutation, Shiny or weight comes up.
 - Report your rod, the island or place, and what the line on the Travel or Fishing tab said.
