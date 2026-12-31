@@ -61,7 +61,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V18"
+local LOADER_VERSION = "V19"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
@@ -216,6 +216,9 @@ local GAMES = {
 	[6760085372] = { "Jujutsu: Zero", {
 		{ "Main hub", forall = "Games/Misc/Jujutsu Zero.lua" },
 	} },
+	[10779087032] = { "Loot Pixel Dungeons!", {
+		{ "Main hub", forall = "Games/Misc/Loot Pixel Dungeons.lua" },
+	} },
 	[9929870476] = { "My Cafe", {
 		{ "Main hub", forall = "Games/Misc/My Cafe.lua" },
 	} },
@@ -352,6 +355,8 @@ local PLACES = {
 	[70619325627859] = 6760085372, [79798556893707] = 6760085372, [95895371078599] = 6760085372,
 	[106439364164364] = 6760085372, [122227472089439] = 6760085372, [128451689942376] = 6760085372,
 	[136466184104099] = 6760085372,
+	-- Loot Pixel Dungeons!
+	[122896380254082] = 10779087032,
 	-- My Cafe
 	[133345376331809] = 9929870476,
 	-- Pay Your Debts!
@@ -441,6 +446,7 @@ local START_PLACES = {
 	[9195537400] = 115511501544785,   -- Hunt Giant Fish
 	[10155360168] = 126987974021910,  -- Illegal Soccer
 	[6760085372] = 128451689942376,   -- Jujutsu: Zero
+	[10779087032] = 122896380254082,  -- Loot Pixel Dungeons!
 	[9929870476] = 133345376331809,   -- My Cafe
 	-- Pay Your Debts! (10647180866): the games API shows it as unavailable (12-12), left out
 	[3317771874] = 8737899170,        -- Pet Simulator 99
