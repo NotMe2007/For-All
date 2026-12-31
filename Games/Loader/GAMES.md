@@ -47,7 +47,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 14 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
 | 15 | Farm a Fish | V2.5.1.6 | Stable (public build) |
 | 16 | Final Swarm | V7 | Stable |
-| 17 | Fisch | V0.1.4 | **Needs testing** (31 Dec: auto quest to the Living Garden. Also whale, orca, megalodon and shark events, fallen stars, crab cages and bait) |
+| 17 | Fisch | V0.1.5 | **Needs testing** (31 Dec: auto whirlpool, find my crab cages, saved cage spots, auto quest to the Living Garden. Also whale, orca, megalodon and shark events, fallen stars, crab cages and bait) |
 | 18 | Gorilla Warfare (Survive a Million Monkeys) | V9 | **Needs testing** (11-27 game update) |
 | 19 | Grow a Garden 2 | V0.1.7 | **Needs testing** |
 | 20 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V4 | **Needs testing** (new hub 12-07) |
@@ -333,14 +333,17 @@ Wave survival helper:
 - Settings aren't saved. Set them again each execute.
 - Report damage taken with Auto Dodge + Keep away **on**.
 
-## 17. Fisch (V0.1.4)
+## 17. Fisch (V0.1.5)
 Travel and fishing hub for the first sea.
 - **Travel:** teleport to 32 islands and to caves and other special places, or go by boat like a normal player: it walks to the shipwright, gets your own boat and drives around islands, whirlpools and other boats. "Get my boat here", "Back to where I was" and "Stop moving" buttons.
 - **Fishing:** auto cast, auto shake and auto reel (it steers the game's own bar, no made-up results). Auto best fishing spot looks for the most XP or C$ for your rod.
 - **Auto quest to the Living Garden (new in V0.1.3, Fishing tab):** it does the whole quest. It catches 8 kinds of Lost Jungle fish, buys the Gas Mask and puts it on, talks to Olivia, fishes at the Toxic Boils that come up (not the ones by Olivia, that water kills right through the mask), brings her the fish for the Toxic-Proof Raft and takes you to the Living Garden. The box says which step it is on. You need 75,000 C$ for the mask, and 2,000 C$ for a rod if yours are too weak.
 - **Sea events (new):** auto farm whales, orcas, megalodons, sharks and the other sea hunts. It drives your own boat to the event, moves along with it while it swims, fishes there and goes back to your spot after. The Fishing tab shows what is going on now and how far away it is.
+- **Auto whirlpool (new in V0.1.5, Fishing tab):** finds the strange whirlpool anywhere on the map and drives there with your boat. Pick what it does there: fish until you have every kind, fish until it closes, or only go there (swim in and you land in Vertigo). The box shows which of its 14 kinds you still miss. You need a boat, the 400 C$ Rowboat is enough.
 - **Fallen stars (new):** when there is a Starfall at night it goes round the islands and picks the stars up.
 - **Crab cages and bait (new, Shop tab):** buy cages and bait crates with C$, open the crates, place cages in the water around you, empty them when they are full, buy new ones, and keep the bait you want on your rod and cages. **V0.1.1:** buy up to 1000 at once (was 50) and up to 500 cages in the water (was 60), type the amount in the box. **V0.1.2:** auto place stays where you are when it gets crowded and always says why it waits, and auto empty also finds cages from before you left the game.
+- **Find my crab cages (new in V0.1.5, Shop tab):** a list and markers of all your own cages, and a button that takes you to the next ones. No boat needed. The game doesn't send other people's cages, so those can't be shown.
+- **My own cage spots (new in V0.1.5, Shop tab):** put your cages down where you want them, press Save, and the hub keeps that spot filled. It remembers the exact places, also next time you play.
 - **Fixed:** after selling it could end up in the water and stand still. Now it stands up on its spot again, and gets out of the water by itself.
 - **Harpoon fishing:** auto harpoon shoots the best swimming fish in reach, also under water, and does the pull part for you. It can also go to fish that are too far away. Or let it only press the pull buttons.
 - **Shop tab:** buy totems with C$, and auto appraise: hold a fish and it goes on until the fish has the mutation, Shiny, Sparkling or weight you picked, or the number of tries is used up.
