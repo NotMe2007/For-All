@@ -19,6 +19,9 @@
 	Accounts are keyed on the Roblox UserId read at runtime - never a hardcoded name.
 	If the UserId can't be read, everything falls back to global (the old behaviour).
 
+	After a server hop or a rejoin it loads the hub again with the switches as they were
+	(see "Reload after a server hop" below). reload.txt is that note, not a config.
+
 	It builds a whole "Configuration" tab (config list + name input, Create/Load/
 	Delete/Refresh, Global toggle, Autoload set/clear + status, and optional Unload +
 	Discord buttons), and auto-loads the saved autoload config on launch.
@@ -141,6 +144,186 @@ local function accountId()
 	id = ok and tonumber(id) or nil
 	if id and id > 0 then return tostring(math.floor(id)) end
 	return nil
+end
+
+-- ── Reload after a server hop ───────────────────────────────────────────────────────
+-- A hop or a rejoin starts Roblox's scripts from zero, so the hub is gone in the new
+-- server. This brings it back: the official line is queued for the next teleport, and
+-- reload.txt (this account) says whether it should run and how the switches stood.
+--   on by default, "Reload After A Server Hop" in the Configuration tab turns it off
+--   same game only, and only while the hub is running (unload = it stays away)
+--   opts.Reload = false : the hub does this itself
+--   opts.NoResume = { FlagName = true } : a switch that must be off again after a hop
+local OFFICIAL_LINE = 'loadstring(game:HttpGet("https://jnkie.com/loaders/zenx-studios"))()'
+local RELOAD_FRESH = 180      -- s: an older reload.txt is from a session that ended
+local RELOAD_EVERY = 20       -- s between two saves
+local QUICK_STAY = 45         -- s: a shorter stay in a server counts as a quick hop
+local QUICK_MAX = 8           -- this many quick hops in a row = the switches stay off once
+-- These hubs had their own reload before this one; two at once would load the hub twice.
+-- true = theirs always runs, this one stays out. "late" = theirs only runs in some cases
+-- (a raid, the farm switch, a staff hop), so this one waits and loads only if nothing did.
+local OWN_RELOAD = {
+	[4658598196] = true,  -- Attack on Titan Revolution
+	[5844593548] = true,  -- Anime Reborn
+	[10774333764] = true, -- Anime Nexus RNG
+	[7848646653] = true,  -- Break Your Bones
+	[10774783691] = true, -- Beyond the Hive
+	[903807016] = "late",   -- ERLC
+	[8108508529] = true,  -- Hatch 99 Chickens
+	[10673920146] = true, -- Gorilla Warfare
+	[9195537400] = "late",  -- Hunt Giant Fish
+	[6760085372] = "late",  -- Jujutsu: Zero
+	[10779087032] = "late", -- Loot Pixel Dungeons
+	[2316994223] = true,  -- Pet Simulator X
+	[10773907070] = "late", -- RoChess
+	[10768172922] = true, -- RoWorld
+	[7599404611] = "late", [8942664819] = "late", -- Route 06
+	[10768934591] = true, -- TrenchLine
+	[10775377114] = true, -- Tumble Dash
+	[7174773198] = true,  -- Vox Seas
+	[985731078] = true,   -- World // Zero
+	[4987856151] = true,  -- Wanted
+	[3317771874] = true,  -- Pet Simulator 99 (the Classic event hub)
+}
+local LATE_WAIT = 20          -- s the "late" ones get for their own reload
+-- switches their hub never saves (one-time things, or the game's own settings)
+local NO_RESUME = {
+	[10779029179] = { BAC_Code = true, BAC_Steady = true },  -- Be a Cheater
+	[10771732431] = { FC_Code = true, FC_Tp = true, FC_Climb = true, FC_Surprise = true },  -- Fight Chickens
+}
+
+-- ── Anti-AFK: the game's own idle timer ─────────────────────────────────────────────
+-- Roblox's idle kick is one thing (each hub's own Anti-AFK), but these games also count by
+-- themselves and move an idle player to a new server after 15 to 20 minutes. Each has one
+-- InputBegan listener that only notes the time; running that one every few minutes keeps
+-- the player in the server. Script name = where that listener lives (read in the game's code).
+--   opts.StayInServer = false : the hub does this itself
+local IDLE_TIMER = {
+	[1831550657] = "AntiAFKClientHelper",            -- Creatures of Sonaria, 1080 s
+	[1202096104] = "PlayerIdleDetectionController",  -- Driving Empire
+	[8108508529] = "AutoRejoin",                     -- Hatch 99 Chickens, 1190 s
+	[6760085372] = "PlayerDataController",           -- Jujutsu: Zero, 1080 s
+	[2316994223] = "Idle Tracking",                  -- Pet Simulator X, 1185 s
+	[10503838245] = "IdleRefreshController",         -- Pop & Collect, 1080 s
+	[10771732431] = "AutoRejoinClient",              -- Fight Chickens, 1140 s
+	[10779087032] = "QoLClient",                     -- Loot Pixel Dungeons, 1110 s
+}
+local IDLE_EVERY = 240        -- s between two resets
+
+-- -> true when the listener was found and ran
+local function resetIdleTimer(scriptName)
+	local ok, hit = pcall(function()
+		local input = { UserInputType = Enum.UserInputType.MouseButton3, UserInputState = Enum.UserInputState.Begin,
+			KeyCode = Enum.KeyCode.Unknown }
+		local found = false
+		for _, c in ipairs(getconnections(game:GetService("UserInputService").InputBegan)) do
+			local fn = c.Function
+			if type(fn) == "function" then
+				local from = tostring(debug.info(fn, "s")):match("([^%.]+)$")
+				if from == scriptName and pcall(fn, input, false) then found = true end
+			end
+		end
+		return found
+	end)
+	return ok and hit == true
+end
+
+-- Roblox's own idle kick (20 minutes without input). It hangs on one listener of its own on
+-- LocalPlayer.Idled, the only one without a readable function; switched off = no kick. The
+-- game's own listeners and the hub's are left alone.
+-- -> true only when it is there and really off (some executors don't show it, or can't)
+local function holdRobloxIdle(held)
+	local off = false
+	local ok, list = pcall(function()
+		return getconnections(game:GetService("Players").LocalPlayer.Idled)
+	end)
+	for _, c in ipairs(ok and type(list) == "table" and list or {}) do
+		local good, isOff = pcall(function()
+			if type(c.Function) == "function" or c.LuaConnection == true then return nil end
+			if c.Enabled == true or (c.Enabled == nil and next(held) == nil) then
+				c:Disable()
+				held[c] = true
+			end
+			return c.Enabled == false
+		end)
+		if not good then return false end
+		if isOff == false then return false end
+		off = off or isOff == true
+	end
+	return off
+end
+
+-- The way without getconnections: a right click through VirtualUser when Roblox says idle.
+-- Asking for VirtualUser creates it, and some anticheats kick for that. So it is only created
+-- when the listener can't be switched off, and never in the games below.
+local NO_VIRTUAL_USER = {
+	[9929870476] = true,   -- My Cafe
+	[10774333764] = true,  -- Anime Nexus RNG
+	[10773907070] = true,  -- RoChess
+	[3498637623] = true,   -- Zach's Service Station
+	[10771718882] = true,  -- Corporate Business Empire
+	[10673920146] = true,  -- Gorilla Warfare
+	[903807016] = true,    -- ERLC
+	[4791585001] = true,   -- HELLMET
+	[10779029179] = true,  -- Be a Cheater
+	[10779087032] = true,  -- Loot Pixel Dungeons
+	[4777817887] = true,    -- Blade Ball
+	[9753559254] = true,    -- Blade Ball
+	[6706783149] = true,    -- Blade Ball
+	[6894451805] = true,    -- Blade Ball
+	[10563114921] = true,   -- Steal An Egg
+}
+local function clickRobloxIdle(create)
+	pcall(function()
+		local vu = game:FindService("VirtualUser")
+		if not vu and create and not NO_VIRTUAL_USER[game.GameId] then vu = game:GetService("VirtualUser") end
+		if not vu then return end
+		vu:CaptureController()
+		vu:ClickButton2(Vector2.new())
+	end)
+end
+
+local function env()
+	local ok, g = pcall(function() return getgenv() end)
+	return ok and type(g) == "table" and g or _G
+end
+
+-- What runs in the next server. Returns nil when this copy was not started by the
+-- official loader (a test copy), unless getgenv().ZenX_ReloadSource says what to run.
+local function reloadSource()
+	local g = env()
+	local own = g.ZenX_ReloadSource
+	if type(own) == "string" and own ~= "" then
+		return "g.ZenX_ReloadSource = " .. string.format("%q", own) .. "\n" .. own
+	end
+	if g.__ZENX_PROGRESS == nil then return nil end   -- set by the public loader in this client
+	local k = g.SCRIPT_KEY
+	if type(k) ~= "string" or k == "" or #k > 200 then k = "KEYLESS" end
+	return "g.SCRIPT_KEY = g.SCRIPT_KEY or " .. string.format("%q", k) .. "\n" .. OFFICIAL_LINE
+end
+
+local function reloadScript(path, source, late)
+	return table.concat({
+		"-- ZenX: load the hub again after a server hop",
+		"local g = (getgenv and getgenv()) or _G",
+		"if g.__ZENX_BACK_RAN then return end",
+		"g.__ZENX_BACK_RAN = true",
+		late and "" or "g.__ZENX_BACK = true",   -- Setup puts the switches back (also when the player's autoexec loads the hub)
+		"if not game:IsLoaded() then game.Loaded:Wait() end",
+		"local t0 = os.clock()",
+		"while game.GameId == 0 and os.clock() - t0 < 10 do task.wait(0.1) end",
+		("if game.GameId ~= %d then return end"):format(game.GameId),
+		("local ok, d = pcall(function() return game:GetService(\"HttpService\"):JSONDecode(readfile(%q)) end)"):format(path),
+		("if not (ok and type(d) == \"table\" and d.on == true and math.abs(os.time() - (tonumber(d.t) or 0)) < %d) then return end"):format(RELOAD_FRESH),
+		"-- something else loads it already (the player's autoexec, the hub's own reload)",
+		"t0 = os.clock()",
+		("while os.clock() - t0 < %d do"):format(late and LATE_WAIT or 4),
+		"\tif g.__ZENX_PUBLIC_LOADER or g.__ZENX_PROGRESS or g.__ZENX_SETUP then return end",
+		"\ttask.wait(0.25)",
+		"end",
+		"g.__ZENX_BACK = true",
+		source,
+	}, "\n")
 end
 
 function ZenXConfig.Setup(opts)
@@ -429,6 +612,8 @@ function ZenXConfig.Setup(opts)
 		return "Autoload: " .. shown(name, scope) .. (from == "global" and "  (all accounts)" or "  (this account)")
 	end
 
+	local reloadStop, idleStop   -- below (the Unload button uses them)
+
 	-- ── Build the Configuration tab ─────────────────────────────────────────────
 	local Tab = Window:CreateTab(opts.TabName or "Configuration", opts.TabIcon or "user-cog")
 	local ConfigName = ""
@@ -634,6 +819,8 @@ function ZenXConfig.Setup(opts)
 		Tab:CreateSection("System")
 		if opts.OnUnload or Library then
 			Tab:CreateButton({ Name = "Unload Script", Callback = function()
+				pcall(reloadStop)   -- unloaded by hand = it stays away after a hop
+				pcall(idleStop)
 				if opts.OnUnload then pcall(opts.OnUnload) end
 				if Library and Library.Destroy then pcall(function() Library:Destroy() end) end
 			end })
@@ -646,8 +833,221 @@ function ZenXConfig.Setup(opts)
 		end
 	end
 
+	-- ── Reload after a server hop (see the top) ─────────────────────────────
+	local reloadPath = accountFolder and (accountFolder .. "/reload.txt") or nil
+	local reloadOffPath = accountFolder and (accountFolder .. "/reload_off.txt") or nil
+	local reloadOn = false        -- the switch
+	local reloadReady = false     -- the settings are in, so they may be saved
+	local reloadData              -- what came along from the last server
+	local reloadToken = {}        -- a newer load of the hub takes over
+	local reloadQueue = queue_on_teleport or queueonteleport
+		or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
+	local reloadLate = OWN_RELOAD[game.GameId] == "late"
+	local reloadBack = opts.Reload ~= false and fs and reloadPath ~= nil and OWN_RELOAD[game.GameId] ~= true
+	local reloadWhat = reloadBack and type(reloadQueue) == "function" and reloadSource() or nil
+	local reloadHere = reloadWhat ~= nil   -- nothing to run in the next server = no switch that promises it
+	local reloadGood              -- the last settings that could be read
+	local reloadQuick = 0         -- quick hops in a row before this server
+	local reloadSince = os.clock()
+	local noResume = {}
+	for _, list in ipairs({ NO_RESUME[game.GameId] or {}, type(opts.NoResume) == "table" and opts.NoResume or {} }) do
+		for name, v in pairs(list) do noResume[name] = v end
+	end
+	env().__ZENX_SETUP = true
+
+	local function flagsNow()
+		local out = {}
+		local flags = type(Library) == "table" and Library.Flags
+		if type(flags) ~= "table" then return out end
+		for name, item in pairs(flags) do
+			if type(name) == "string" and type(item) == "table" and type(item.CurrentValue) == "boolean" and not noResume[name] then
+				out[name] = item.CurrentValue
+			end
+		end
+		return out
+	end
+	local function reloadSave(on)
+		if not reloadHere or env().__ZENX_RELOAD ~= reloadToken then return end
+		pcall(function()
+			local out = { on = on and reloadOn, t = os.time(), game = game.GameId }
+			out.quick = os.clock() - reloadSince < QUICK_STAY and reloadQuick + 1 or 0
+			if out.on and reloadReady then
+				local okD, data = pcall(GetData)
+				local okF, flags = pcall(flagsNow)
+				local okE = okD and pcall(function() return HttpService:JSONEncode(data) end)
+				if okE then reloadGood = { data = data, flags = okF and flags or nil } end
+			end
+			-- hopped on before they were in, or GetData failed just now: the last good ones
+			local good = reloadGood or reloadData
+			if out.on and good then out.data, out.flags = good.data, good.flags end
+			local text = HttpService:JSONEncode(out)
+			ensureFolders("account")
+			writefile(reloadPath, text)
+		end)
+	end
+	function reloadStop()
+		if env().__ZENX_RELOAD ~= reloadToken then return end
+		reloadSave(false)
+		env().__ZENX_RELOAD = nil
+	end
+	local function reloadRestore()
+		local d = reloadData
+		if type(d.data) == "table" then applyLoaded(d.data, "your settings from the last server") end
+		-- switches a config leaves out on purpose: here they were on a moment ago
+		local flags = type(Library) == "table" and Library.Flags
+		if type(d.flags) == "table" and type(flags) == "table" then
+			for name, value in pairs(d.flags) do
+				local item = flags[name]
+				if type(value) == "boolean" and not noResume[name] and type(item) == "table"
+					and type(item.CurrentValue) == "boolean" and item.CurrentValue ~= value and type(item.Set) == "function" then
+					pcall(function() item:Set(value) end)
+				end
+			end
+		end
+	end
+
+	-- ── Anti-AFK: Roblox's idle kick + the game's own idle timer (see the top) ─────────────────────
+	local idleGuard = opts.StayInServer ~= false
+	local idleScript = idleGuard and type(getconnections) == "function" and IDLE_TIMER[game.GameId] or nil
+	local idleOffPath = accountFolder and (accountFolder .. "/stay_off.txt") or nil
+	local idleToken, idleHeld, idleClick = {}, {}, nil
+	function idleStop()
+		if env().__ZENX_IDLE == idleToken then env().__ZENX_IDLE = nil end
+		if idleClick then idleClick:Disconnect(); idleClick = nil end
+		for c in pairs(idleHeld) do pcall(function() c:Enable() end) end
+		idleHeld = {}
+	end
+	if reloadHere or idleGuard then Tab:CreateSection("Server Hops") end
+	if idleGuard then
+		local idleOn = not (fs and idleOffPath and exists(idleOffPath))
+		local last = os.clock() - IDLE_EVERY + 30   -- first one half a minute after the load
+		-- the hub was run again in this client: the older copy lets go first
+		if type(env().__ZENX_IDLE_STOP) == "function" then pcall(env().__ZENX_IDLE_STOP) end
+		env().__ZENX_IDLE, env().__ZENX_IDLE_STOP = idleToken, idleStop
+		Tab:CreateToggle({
+			Name = "Stay In This Server When AFK",
+			CurrentValue = idleOn,
+			Ext = true,
+			Callback = function(v)
+				v = v and true or false
+				if v == idleOn then return end
+				idleOn = v
+				if not v then
+					for c in pairs(idleHeld) do pcall(function() c:Enable() end) end
+					idleHeld = {}
+				end
+				if not (fs and idleOffPath) then return end
+				if v then
+					removeFile(idleOffPath)
+				else
+					ensureFolders("account")
+					pcall(writefile, idleOffPath, "off")
+				end
+			end,
+		})
+		local held = false         -- Roblox's own listener is off: no click needed
+		local function idleListen()
+			pcall(function()
+				idleClick = game:GetService("Players").LocalPlayer.Idled:Connect(function(seconds)
+					if not idleOn then return end
+					if not held then
+						clickRobloxIdle(true)
+					elseif (tonumber(seconds) or 0) >= 900 then
+						clickRobloxIdle(false)   -- second layer, 5 minutes before the kick
+					end
+				end)
+			end)
+		end
+		idleListen()
+		task.spawn(function()
+			while env().__ZENX_IDLE == idleToken do
+				if idleOn then
+					if type(getconnections) == "function" then held = holdRobloxIdle(idleHeld) end
+					if not idleClick then idleListen() end
+					if idleScript and os.clock() - last >= IDLE_EVERY and resetIdleTimer(idleScript) then last = os.clock() end
+				end
+				task.wait(5)
+			end
+		end)
+	end
+
+	-- the menu closed (unload, panic key) = both stop, and the hub stays away after the next hop
+	if (reloadHere or idleGuard) and type(Library) == "table" and type(Library.Destroy) == "function" then
+		local destroy = Library.Destroy
+		pcall(function()
+			Library.Destroy = function(...)
+				pcall(reloadStop)
+				pcall(idleStop)
+				return destroy(...)
+			end
+		end)
+	end
+
+	local reloadHeld = false      -- too many quick hops: a clean start this once
+	local function takeNote()
+		if not reloadBack or env().__ZENX_BACK ~= true or env().__ZENX_BACK_USED == true then return end
+		env().__ZENX_BACK_USED = true   -- once: running the hub again by hand starts normally
+		local ok, d = pcall(function() return HttpService:JSONDecode(readfile(reloadPath)) end)
+		if not (ok and type(d) == "table" and d.on == true and d.game == game.GameId
+			and math.abs(os.time() - (tonumber(d.t) or 0)) < RELOAD_FRESH + 120) then return end
+		reloadQuick = tonumber(d.quick) or 0
+		if reloadQuick >= QUICK_MAX then
+			reloadHeld, reloadQuick = true, 0
+			notify("Server Hops", "You hopped " .. QUICK_MAX .. " times in a row within seconds, so your switches are off this time. Turn on what you need.")
+		elseif type(d.data) == "table" then
+			reloadData = d
+		end
+	end
+	takeNote()
+	if reloadBack then
+		task.spawn(function()
+			task.wait(1)
+			takeNote()   -- again: an autoexec can be here before the queued script
+			if reloadData then pcall(reloadRestore) end
+		end)
+	end
+	if reloadHere then
+		reloadOn = not exists(reloadOffPath)
+		env().__ZENX_RELOAD = reloadToken
+		Tab:CreateToggle({
+			Name = "Reload After A Server Hop",
+			CurrentValue = reloadOn,
+			Ext = true,
+			Callback = function(v)
+				v = v and true or false
+				if v == reloadOn then return end
+				reloadOn = v
+				if v then
+					removeFile(reloadOffPath)
+				else
+					ensureFolders("account")
+					pcall(writefile, reloadOffPath, "off")
+				end
+				reloadSave(true)
+			end,
+		})
+		if not env().__ZENX_RELOAD_QUEUED then
+			if pcall(reloadQueue, reloadScript(reloadPath, reloadWhat, reloadLate)) then
+				env().__ZENX_RELOAD_QUEUED = true   -- once per server, some executors run every queued copy
+			end
+		end
+		pcall(function()
+			game:GetService("Players").LocalPlayer.OnTeleport:Connect(function(state)
+				if state ~= Enum.TeleportState.Failed then reloadSave(true) end
+			end)
+		end)
+		task.spawn(function()
+			task.wait(5)   -- what came along, or a saved config, is in by now
+			reloadReady = true
+			while env().__ZENX_RELOAD == reloadToken do
+				reloadSave(true)
+				task.wait(RELOAD_EVERY)
+			end
+		end)
+	end
+
 	-- ── Autoload on launch ──────────────────────────────────────────────────────
-	if opts.AutoLoad ~= false and fs then
+	if opts.AutoLoad ~= false and fs and not reloadData and not reloadHeld then   -- after a hop the running settings count
 		local autoName, autoScope = currentAutoload()
 		if autoName then
 			task.spawn(function()
