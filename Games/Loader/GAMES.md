@@ -37,7 +37,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 4 | Anime Warriors III | V0.4.7 | Stable |
 | 5 | Attack on Titan Revolution | V0.1.0 | New: auto farm + auto play, **needs testing** on other executors |
 | 6 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
-| 7 | Bee Swarm Simulator | V0.3.1 | **Needs testing** (new: Pathfinding movement, smart Ant Challenge, flames and Scorching Star, better amulet chooser) |
+| 7 | Bee Swarm Simulator | 0.0.28 | **Needs testing** (new: Beesmas 2026, hive combos, runes and field events, King Beetle dodging) |
 | 8 | Blade Ball | V1.1.0 | **Needs testing** (23 Dec V1.1.0: checked for the 21 Dec game update, nothing had to change, so the "script is outdated" question is gone; auto parry, auto ability and dodge are not tested in a match on this game version yet) |
 | 9 | Break Your Bones | V6 | Stable |
 | 10 | Catch And Tame | V6 | **Needs testing** |
@@ -45,9 +45,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 12 | Creatures of Sonaria | V0.7.9 | **Needs testing** |
 | 13 | Driving Empire | V8 | **Needs testing** |
 | 14 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
-| 15 | Farm a Fish | V2.5.1.6 | Stable (public build) |
+| 15 | Farm a Fish | V2.5.1.7 | Stable (public build) |
 | 16 | Final Swarm | V7 | Stable |
-| 17 | Fisch | V0.1.5 | **Needs testing** (31 Dec: auto whirlpool, find my crab cages, saved cage spots, auto quest to the Living Garden. Also whale, orca, megalodon and shark events, fallen stars, crab cages and bait) |
+| 17 | Fisch | V0.1.6 | **Needs testing** (1 Jan: no more kick after 20 minutes AFK, loads itself again after a server hop. 31 Dec: auto whirlpool, find my crab cages, saved cage spots, auto quest to the Living Garden. Also whale, orca, megalodon and shark events, fallen stars, crab cages and bait) |
 | 18 | Gorilla Warfare (Survive a Million Monkeys) | V9 | **Needs testing** (11-27 game update) |
 | 19 | Grow a Garden 2 | V0.1.7 | **Needs testing** |
 | 20 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V4 | **Needs testing** (new hub 12-07) |
@@ -174,27 +174,21 @@ An unofficial BedWars revival of 7GrandDad's Vape V4: the classic Vape GUI and m
 - AutoBank needs you within ~20 studs of your personal chest: the game refuses chest moves from further away.
 - New in the ZenX loader: report anything broken with the module name.
 
-## 7. Bee Swarm Simulator (V0.3.1)
+## 7. Bee Swarm Simulator (0.0.28)
 Macro V3 on SeneX. It covers:
 - Field farming with auto convert
 - Quests, planters, bosses/Vicious Bee
 - Hive/royal jelly, blender, stickers, amulets
 - Server hop and your own Discord webhook
-- **New in V0.3.1:** Pathfinding (Settings > Safety Settings > Movement Method, off at the start): walks and jumps like a player, uses your glider and the cannons, goes around strong monsters. **Please test it with a low bee count and with other gliders**
-- **New in V0.3.1:** Auto Ant Challenge dodges ants, fire and lawnmowers for the whole 5 minutes
-- **New in V0.3.1:** Farm Flames keeps moving inside the flame boost, and farms linked Honey Marks next to a flame
-- **New in V0.3.1:** Smart Scorching Star and Smart Triangles (off at the start) in the farm settings
-- **New in V0.3.1:** Keep The Better Amulet compares a new amulet with your old one for your own hive
-- **New in V0.3.1:** skips quests that take too long, and can buy blender Tickets with honey above an amount you keep
-- **New in V0.2.8:** Beesmas 2026 (Bee Bear quests and shop, presents, gift boxes, Snowbear) and **Which Quests** at the top of the Auto Quest tab: Beesmas, normal or both
-- **New in V0.2.8:** Hive Combos section in the Hive tab. Eggs and Royal Jelly leave the bees of an active combo alone
-- **New in V0.2.8:** Runes & Field Events (Sunflower, Rose, Bamboo), still testing
-- **New in V0.2.8:** King Beetle: dodges his jumps, and leaves to heal when you are low. **Please test a full kill and the loot**
-- **New in V0.2.8:** blooms are farmed within 8 studs and puffshrooms within 6, instead of on one spot
+- **New in 0.0.28:** Beesmas 2026 (Bee Bear quests and shop, presents, gift boxes, Snowbear) and **Which Quests** at the top of the Auto Quest tab: Beesmas, normal or both
+- **New in 0.0.28:** Hive Combos section in the Hive tab. Eggs and Royal Jelly leave the bees of an active combo alone
+- **New in 0.0.28:** Runes & Field Events (Sunflower, Rose, Bamboo), still testing
+- **New in 0.0.28:** King Beetle: dodges his jumps, and leaves to heal when you are low. **Please test a full kill and the loot**
+- **New in 0.0.28:** blooms are farmed within 8 studs and puffshrooms within 6, instead of on one spot
 - **New:** Progress tab (Auto Progress runs a fresh account's first hours: codes, bear quests, eggs, Jar/Clippers/Canister, badge fields)
 - **New:** Configuration tab (named configs, autoload, Unload Script). Old saved settings are imported once
 - **New:** mobs in your field are kited and killed before farming; Walk Speed switch in Settings (off by default)
-- Home > Changelog lists every change since V0.1.9
+- Home > Changelog lists every change since 0.0.19
 
 **Notes:**
 - Config: `workspace/macrov3/`. Delete the folder to reset.
@@ -294,7 +288,7 @@ New build, nothing has been played in-game yet. Tabs:
 - Config: `workspace/ZenX_Studio/ERLC`. Delete it to reset.
 - Executor needs `getconnections`, `debug.getupvalue(s)` and `Drawing` (ESP + FOV circle).
 
-## 15. Farm a Fish (V2.5.1.6, public build)
+## 15. Farm a Fish (V2.5.1.7, public build)
 Autopilot that:
 - Farms, buys, crafts
 - Feeds and mutates pets
@@ -334,7 +328,7 @@ Wave survival helper:
 - Settings aren't saved. Set them again each execute.
 - Report damage taken with Auto Dodge + Keep away **on**.
 
-## 17. Fisch (V0.1.5)
+## 17. Fisch (V0.1.6)
 Travel and fishing hub for the first sea.
 - **Travel:** teleport to 32 islands and to caves and other special places, or go by boat like a normal player: it walks to the shipwright, gets your own boat and drives around islands, whirlpools and other boats. "Get my boat here", "Back to where I was" and "Stop moving" buttons.
 - **Fishing:** auto cast, auto shake and auto reel (it steers the game's own bar, no made-up results). Auto best fishing spot looks for the most XP or C$ for your rod.
@@ -359,7 +353,7 @@ Travel and fishing hub for the first sea.
 - Fishing, selling and buying are OFF at boot. **PANIC = End**, menu = RightShift.
 - It never uses Robux or gamepass features. The 400 C$ Rowboat is only bought when you press that button or turn that switch on.
 - If the game starts recording how you play the reel minigame, the hub warns you and pauses auto fishing.
-- Roblox's own 20 minute idle rejoin can't be stopped.
+- You don't get kicked after 20 minutes of standing still any more, and the hub loads itself again after a server hop.
 - Auto harpoon turns your camera and goes to first person to aim. It needs a harpoon gun: the button buys the first one (9,000 C$, in Roslit Bay). Auto cast and auto harpoon can't run together. Desolate Deep has no swimming fish.
 - Auto appraise pays C$ for every try and can lower the weight, so set the number of tries first. It keeps the C$ you set in the Rods tab.
 - Sea events need your own boat (a Rowboat is enough, 400 C$). Whales and orcas were tested in real events and it caught 2 Blue Whales. Most bites there are normal fish, and a better rod helps a lot.
