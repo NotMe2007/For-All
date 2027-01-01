@@ -240,7 +240,7 @@
   "Put down: %s": "Postawione: %s",
   "Quest: Living Garden": "Zadanie: Living Garden",
   "RightShift = UI   End = PANIC (everything off)": "RightShift = UI   End = PANIKA (wszystko wył.)",
-  "Roblox's own 20 min idle rejoin can't be stopped by a script": "Skrypt nie zatrzyma ponownego wejścia, które sam Roblox robi po 20 min bezczynności",
+  "Roblox's 20 min idle kick is stopped for you, see the Configuration tab": "Kick Robloxa po 20 min bezczynności jest zatrzymany, zobacz kartę \"Konfiguracja\"",
   "Rods": "Wędki",
   "Rods and gear for sale (yellow)": "Wędki i sprzęt na sprzedaż (żółte)",
   "Save my cage spot here": "Zapisz tutaj moje miejsce na klatki",

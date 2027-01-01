@@ -240,7 +240,7 @@
   "Put down: %s": "วางแล้ว: %s",
   "Quest: Living Garden": "เควส: Living Garden",
   "RightShift = UI   End = PANIC (everything off)": "RightShift = UI   End = ฉุกเฉิน (ปิดทั้งหมด)",
-  "Roblox's own 20 min idle rejoin can't be stopped by a script": "Roblox จะ rejoin เองเมื่อไม่ขยับ 20 นาที สคริปต์หยุดเรื่องนี้ไม่ได้",
+  "Roblox's 20 min idle kick is stopped for you, see the Configuration tab": "หยุดการเตะของ Roblox เมื่อไม่ขยับ 20 นาทีให้แล้ว ดูที่แท็บ \"การตั้งค่าที่บันทึก\"",
   "Rods": "คันเบ็ด",
   "Rods and gear for sale (yellow)": "คันเบ็ดและอุปกรณ์ที่ขาย (สีเหลือง)",
   "Save my cage spot here": "บันทึกจุดวางกรงของฉันที่นี่",

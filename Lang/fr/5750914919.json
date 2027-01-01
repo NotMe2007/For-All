@@ -240,7 +240,7 @@
   "Put down: %s": "Posées : %s",
   "Quest: Living Garden": "Quête : Living Garden",
   "RightShift = UI   End = PANIC (everything off)": "RightShift = UI   End = PANIQUE (tout désactivé)",
-  "Roblox's own 20 min idle rejoin can't be stopped by a script": "La reconnexion de Roblox après 20 min d'inactivité ne peut pas être bloquée par un script",
+  "Roblox's 20 min idle kick is stopped for you, see the Configuration tab": "Le kick de Roblox après 20 min d'inactivité est bloqué pour toi, voir l'onglet \"Configuration\"",
   "Rods": "Cannes",
   "Rods and gear for sale (yellow)": "Cannes et équipement à vendre (jaune)",
   "Save my cage spot here": "Enregistrer mon emplacement de cages ici",
