@@ -39,7 +39,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 6 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
 | 7 | Bee Swarm Simulator | V0.7.2 | **Needs testing** (2 Jan, big update: Walk Only, shopping and blending by itself, Automatic Planters, Mondo Chick, Coconut Crab, Sprout Party, Low Graphics) |
 | 8 | Blade Ball | V1.1.0 | **Needs testing** (23 Dec V1.1.0: checked for the 21 Dec game update, nothing had to change, so the "script is outdated" question is gone; auto parry, auto ability and dodge are not tested in a match on this game version yet) |
-| 9 | Blox Fruits | V0.6.3 | **New, needs testing** (2 Jan: first test build. Auto farm with quests and bosses, teleports, ESP, Christmas 2026, server tools) |
+| 9 | Blox Fruits | V0.6.6 | **New, needs testing** (2 Jan: V0.6.6 adds the way to the Second Sea and fixes private servers. Auto farm with quests and bosses, teleports, ESP, Christmas 2026, server tools) |
 | 10 | Break Your Bones | V6 | Stable |
 | 11 | Catch And Tame | V6 | **Needs testing** |
 | 12 | Claw Fishing | V0.1.1 | **Needs testing** |
@@ -231,11 +231,13 @@ Auto parry with:
 - Works in every Blade Ball experience: the main game, March Battles (50 players), Blade Ball Event and Blade League. Before V1.0.4 the last three said "Wrong game". Auto parry stays idle in Soccer / Hovergoal rounds (goal targets are not supported yet), so in Blade League it may do nothing.
 - If you get kicked, the hub saves `BladeBall_kick_<time>.json` in your executor's workspace folder. Send it with the report.
 
-## 9. Blox Fruits (V0.6.3)
+## 9. Blox Fruits (V0.6.6)
 First test build. It was made and tested in the **First Sea** with the **Light** fruit on a PC, so everything else is where your reports help most.
 - **Auto Farm:** takes the best quest for your level, flies to the enemies, fights them and takes the next one, bosses included. Or farm chosen enemies, the nearest enemy, a spot you saved, or only the bosses you tick. Only one of those farms runs at a time, the ticked bosses can go along with any of them.
 - **Bosses:** the first time it goes and looks if a boss is up, then it remembers when he comes back.
 - **Combat:** fights with your fruit, sword or fighting style, uses your moves (Z, X, C, V, each with its own switch), keeps some energy, steps back when your health is low, turns Aura on and moves out of the marked areas of boss attacks. Moves wait while another player is close by. It only fights enemies, never players.
+- **Next Sea (new):** from level 700 it does the quest for the Second Sea: gets the key from the detective, opens the door, beats Ice Admiral, clicks the talks away. It is OFF until you switch it on. In a private server it never travels by itself, you press the button.
+- **Fixed in V0.6.6:** "Stay in a private server" did nothing before, because the script could not see that it was in one. Update before you use it in a private server.
 - **Christmas tab:** Santa's presents every hour, gift boxes, thieves and the houses behind the chimneys.
 - **Teleports:** islands, sea and sky places, shops and quest givers. It flies there at a speed you pick (200 at most), it never jumps.
 - **ESP:** players with health and items, fruits on the ground, bosses, chests and rare islands.
