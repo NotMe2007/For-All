@@ -9,13 +9,13 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 
 - **No key or a wrong key:** nothing happens. That's intended, and it isn't a bug.
 - **Unsupported game:** you get a "This game is not supported" popup and a line in the F9 console.
-- **Hops:** hubs that reload themselves after a teleport (Anime Nexus RNG, Break Your Bones, Gorilla Warfare, Hunt Giant Fish, Jujutsu: Zero raids, PS99, RoChess!, Route 06, Vox Seas, Wanted, Watch Number Go Up, World // Zero) check for your tester key when they load. If it's there, the reload after a hop comes back as the **tester** build. Attack on Titan Revolution, BedWars (Vape V4), Pet Simulator X and TrenchLine reload themselves too, through the public ZenX loader. Every other game needs a manual re-execute after a hop or rejoin.
+- **Hops:** hubs that reload themselves after a teleport (Anime Nexus RNG, Blox Fruits, Break Your Bones, Gorilla Warfare, Hunt Giant Fish, Jujutsu: Zero raids, PS99, RoChess!, Route 06, Vox Seas, Wanted, Watch Number Go Up, World // Zero) check for your tester key when they load. If it's there, the reload after a hop comes back as the **tester** build. Attack on Titan Revolution, BedWars (Vape V4), Pet Simulator X and TrenchLine reload themselves too, through the public ZenX loader. Every other game needs a manual re-execute after a hop or rejoin.
 - **Window after a hop (SeneX V3.7):** the menu comes back the way you left it: closed, minimised, and where it was on screen.
 - **Silent mode (SeneX V3.7):** Settings (gear) > Loading > **Silent mode (next load)**. From the next load on there is no splash, no window and no notifications; the script runs in the background. Press **End** to show the window; after that, hops keep it the way you have it until your next execute. In hubs where End is the panic key, that first press only shows the window and does not panic. Needs a keyboard.
 - **Error reports (SeneX V3.9):** when a hub feature breaks, the hub sends the error to ZenX so we can fix it: the message, which feature, and the script / SeneX / executor version. Usernames, display names, user ids, the server id, keys, webhooks, cookies, emails and IPs are removed on your PC before anything is sent. If you linked Discord in SeneX (Settings > Discord), your Discord id is attached so a support ticket can find your reports. Each error is sent once per PC. Turn it off in Settings (gear) > **Error reports**.
 - **Language (SeneX V4.4):** Settings (gear) > **Language**: English, Français, Bahasa Indonesia, Русский, Español, Português (Brasil), Deutsch, Polski, Türkçe, العربية, 简体中文, ไทย, Filipino. It is saved for every hub, and your Roblox language is picked the first time. Settings and the Configuration tab are translated in every hub, Wanted, World // Zero, Farm a Fish, Pop & Collect, Adopt Me, Anime Card Clash, Anime Warriors III, Attack on Titan Revolution, Bee Swarm Simulator, Break Your Bones, Catch And Tame, Claw Fishing, Creatures of Sonaria, Final Swarm, Gorilla Warfare, Grow a Garden 2, Hatch 99 Chickens, Hunt Giant Fish, Jujutsu Zero, My Cafe, Pay Your Debts, Pet Simulator 99, Reeled, Route 06, Soul Eater: Resonance, Soul Hero, Steal An Egg, TrenchLine: Tower Defense, Ultra Unfair and Watch Number Go Up fully (more hubs coming). See English text? Settings > Language > **Save untranslated text**, then send us `SeneX/lang/missing_<code>.txt` from your executor's `workspace` folder.
 - **"Script is outdated" popup:** when the game updated after the script was last updated, the hub asks before it loads (**Load anyway** / **Don't load**). Load anyway is remembered for that game until it updates again (`workspace/ZenX_Studio/VersionCheck`). If you load anyway, say so in your report: those are exactly the bugs we need.
-- **Your report:** the loader prints `[ZenX tester V15] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
+- **Your report:** the loader prints `[ZenX tester V16] <game> | GameId ... | PlaceId ...` in the console. Copy that line into every bug report. **ERLC is the exception:** nothing is printed there (see its section).
 - **Script version:** shown in the hub window title or on its Info/Settings tab.
 - **Stronger protection (16 Dec):** 29 hubs were re-packed with the new ZenX Obfuscator and got a new version number (Anime Card Clash, BedWars, Blade Ball, Creatures of Sonaria, ERLC, Grow a Garden 2, My Cafe, TrenchLine and Watch Number Go Up are unchanged). Nothing in the features changed. The files are bigger, so the first load can take a few seconds longer. If a hub stopped working after this, report it with the version from its window title.
 - **Clearer menu text (16 Dec):** 32 hubs got shorter, clearer menu text and a new version number. Nothing in how they work changed. Anime Card Clash, Blade Ball, Creatures of Sonaria, Grow a Garden 2, My Cafe and Watch Number Go Up also ship their latest updates, which still need testing.
@@ -39,44 +39,45 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 6 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
 | 7 | Bee Swarm Simulator | V0.7.2 | **Needs testing** (2 Jan, big update: Walk Only, shopping and blending by itself, Automatic Planters, Mondo Chick, Coconut Crab, Sprout Party, Low Graphics) |
 | 8 | Blade Ball | V1.1.0 | **Needs testing** (23 Dec V1.1.0: checked for the 21 Dec game update, nothing had to change, so the "script is outdated" question is gone; auto parry, auto ability and dodge are not tested in a match on this game version yet) |
-| 9 | Break Your Bones | V6 | Stable |
-| 10 | Catch And Tame | V6 | **Needs testing** |
-| 11 | Claw Fishing | V0.1.1 | **Needs testing** |
-| 12 | Creatures of Sonaria | V0.7.9 | **Needs testing** |
-| 13 | Driving Empire | V8 | **Needs testing** |
-| 14 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
-| 15 | Farm a Fish | V2.5.1.7 | Stable (public build) |
-| 16 | Final Swarm | V7 | Stable |
-| 17 | Fisch | V0.1.6 | **Needs testing** (1 Jan: no more kick after 20 minutes AFK, loads itself again after a server hop. 31 Dec: auto whirlpool, find my crab cages, saved cage spots, auto quest to the Living Garden. Also whale, orca, megalodon and shark events, fallen stars, crab cages and bait) |
-| 18 | Gorilla Warfare (Survive a Million Monkeys) | V9 | **Needs testing** (11-27 game update) |
-| 19 | Grow a Garden 2 | V0.1.7 | **Needs testing** |
-| 20 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V4 | **Needs testing** (new hub 12-07) |
-| 21 | HELLMET | V7 | **New, needs testing** (missions only) |
-| 22 | Hunt Giant Fish | V8 | **Needs testing** |
-| 23 | Illegal Soccer | V6 | **Needs testing** (new: sweeper keeper that reads the shooter's aim, wall-proof shots, jump shot / chip / flick, goal celebration, screens their keeper's throws) |
-| 24 | Jujutsu: Zero | V8 | Stable |
-| 25 | Loot Pixel Dungeons! | V0.1.4 | **New, needs testing** (auto farm, kill aura, dodge; only tested as Warrior on easy dungeons) |
-| 26 | My Cafe | V4 | **Needs testing** |
-| 27 | Pay Your Debts! | V5 | **Needs testing** |
-| 28 | Pet Simulator 99 | V2.0 | **Needs testing** (new: Christmas RNG part 2: hidden gifts, decorate your tree, Santa's Workshop + sleigh, put pets in zone stations; fixed for the 20 Dec game update) |
-| 29 | Pet Simulator X | V3 | **New, needs testing** |
-| 30 | Pop & Collect (Pop Bubbles) | V7 | Public build (fix: auto attack really throws now) |
-| 31 | Reeled | V0.1.1 | **Needs testing** |
-| 32 | RoChess! | V6 | **New, needs testing** |
-| 33 | Route 06 | V6 | **Needs testing** |
-| 34 | RoWorld | V7 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
-| 35 | Soul Eater: Resonance | V8 | Stable (Q dash experimental) |
-| 36 | Soul Hero | V8 | **Needs testing** |
-| 37 | Steal An Egg | V9 | Stable |
-| 38 | The Lost Land | V3 | Stable (no GUI) |
-| 39 | TrenchLine: Tower Defense | V3 | **Needs testing** (24 Dec V3: winter map, record + replay) |
-| 40 | Ultra Unfair | V5 | Stable |
-| 41 | Vox Seas | V2 | **New, needs testing** |
-| 42 | Wanted | V0.5.9 | Public build, **needs testing** (25 Dec V0.5.9: the presents are switched off, both "Pick up the presents round you" (HOLIDAY tab) and the Mode "Presents only (AFK)" - they got patched by the game. Elves, Santa and his airdrop are still there. The 25 Dec game update itself is not checked yet, so the "script is outdated" question can show; 23 Dec V0.5.6: checked for the 22 Dec game update, nothing broke, so the "script is outdated" question is gone; 22 Dec V0.5.5: checked for the 21 Dec game update (nothing broke, tested in game); Bunker 01: from over the bunker it now drops straight down in one go instead of a slow flight down that looked stuck high over the bunker (with Instant climbs / drops on; tested in game: in from spawn, loot, out, sell, back in) - a way down that does not work still takes the lift. 21 Dec V0.5.4: updated for the 21 Dec game update (Santa's airdrop: 15 loots, 4 min); Bunker 01 runs fly in and out - no more waiting at the lifts (EVENTS toggle, on; the lifts stay as a backup; tested in game: bag kept, sold at Chief); new farm Mode "Presents only (AFK)": picks up and opens presents, finds the elves, gives Santa his items and sells a full bag, no robbing - it keeps you under 3 stars (each item from a present counts as petty theft) and starts at the Criminal Hideout (tested in game); new phone app "ZenX TV": the TV's server stats anywhere (next vault / jet / bunker / tank, most wanted, top earners, arrests, server report; Settings toggle; tested in game). 20 Dec V0.5.3: fixed the hub closing while loading on some executors (Real). 20 Dec V0.5.2, all on your screen only: a stock-market style price board on the Bayview pawn shop computer - sell prices of gems + crypto, gold + silver, jewelry, shoes, tech, holiday and military loot at Ofy and Sir B (x2), per bag space, arrows when a game update changes a price, your bag's worth, Sir B's room and payout timer, the bank vault tier and gas price, a scrolling ticker (click the screen for the next page; tested in game); ATM screens show the cash inside before you rob them, then the game's own cooldown as before (tested in game); both can be turned off in Settings. 20 Dec V0.5.1: new CARS tab, all on your screen only - custom looks for your car from the game's customs shop (rims, spoiler, roof topper, decal, hood ornament, underglow, headlights, window tint, wrap), your own paint colours / finish / image wrap / plate text saved per car, get in / out animations, indicators on 1 / 3 (2 = hazards), rear-view + side mirrors, rebind the game's own keys (looks tested in game, the rest not yet); presents on the HOLIDAY tab - picks up the presents the game drops round you, opens them and takes what they spill (tested in game); ZenX app on the game phone (Settings > Control) opens / closes the hub (tested); a hidden ZenX easter egg somewhere on the map, only you see it - go find it. 19 Dec, Christmas update: new HOLIDAY tab - finds the lost elves by itself (all 16 spots known - the Tunnel one added 20 Dec, tested in game; the Cavern one on a Bunker 01 run; tested in game: 11 elves in 4 min), gives Santa the holiday items his missions ask for and accepts Lost Elves, loots Santa's airdrop (off by default, PvP risk; lies low until the stars drop first), Holiday loot group, code CHRISTMAS (tested). New WEBHOOK tab: paste your own Discord webhook once and pick what it posts - big robberies with what each got, sales, missions, elves, problems, a status report (tested). 19 Dec: falling through the map puts you back on the floor; the game skydive no longer fights the hub flight; empty safe spots lose value; Configuration can copy all settings to another device. 18 Dec: car trips by Sir B no longer get stuck in the customs / repair garage - it leaves the garage and gets out of the car by itself, tested in game; bank vault and laundromat work again (the 10 Dec game update broke both: the vault was skipped every round, the laundromat never found its washers) - tested in game; the laundromat also stops when the route passes close by. 17 Dec: French (Language in Settings); bank vault no longer skipped when it loads in slowly. 16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
-| 43 | Watch Number Go Up | V5 | **Needs testing** |
-| 44 | Wingblade Arena | V5 | Stable |
-| 45 | World // Zero | V6.7 | Public build (19 Dec: North Pole / Korrupted Klaus auto farm incl. the sky phase, event hub dailies, CHARACTER tab) |
-| 46 | Zach's Service Station | V1 | **New, needs testing** |
+| 9 | Blox Fruits | V0.6.3 | **New, needs testing** (2 Jan: first test build. Auto farm with quests and bosses, teleports, ESP, Christmas 2026, server tools) |
+| 10 | Break Your Bones | V6 | Stable |
+| 11 | Catch And Tame | V6 | **Needs testing** |
+| 12 | Claw Fishing | V0.1.1 | **Needs testing** |
+| 13 | Creatures of Sonaria | V0.7.9 | **Needs testing** |
+| 14 | Driving Empire | V8 | **Needs testing** |
+| 15 | Emergency Response: Liberty County (ERLC) | V1 | **New, needs testing** |
+| 16 | Farm a Fish | V2.5.1.7 | Stable (public build) |
+| 17 | Final Swarm | V7 | Stable |
+| 18 | Fisch | V0.1.6 | **Needs testing** (1 Jan: no more kick after 20 minutes AFK, loads itself again after a server hop. 31 Dec: auto whirlpool, find my crab cages, saved cage spots, auto quest to the Living Garden. Also whale, orca, megalodon and shark events, fallen stars, crab cages and bait) |
+| 19 | Gorilla Warfare (Survive a Million Monkeys) | V9 | **Needs testing** (11-27 game update) |
+| 20 | Grow a Garden 2 | V0.1.7 | **Needs testing** |
+| 21 | Hatch 99 Chickens (was Hatch 1 Million Chickens) | V4 | **Needs testing** (new hub 12-07) |
+| 22 | HELLMET | V7 | **New, needs testing** (missions only) |
+| 23 | Hunt Giant Fish | V8 | **Needs testing** |
+| 24 | Illegal Soccer | V6 | **Needs testing** (new: sweeper keeper that reads the shooter's aim, wall-proof shots, jump shot / chip / flick, goal celebration, screens their keeper's throws) |
+| 25 | Jujutsu: Zero | V8 | Stable |
+| 26 | Loot Pixel Dungeons! | V0.1.4 | **New, needs testing** (auto farm, kill aura, dodge; only tested as Warrior on easy dungeons) |
+| 27 | My Cafe | V4 | **Needs testing** |
+| 28 | Pay Your Debts! | V5 | **Needs testing** |
+| 29 | Pet Simulator 99 | V2.0 | **Needs testing** (new: Christmas RNG part 2: hidden gifts, decorate your tree, Santa's Workshop + sleigh, put pets in zone stations; fixed for the 20 Dec game update) |
+| 30 | Pet Simulator X | V3 | **New, needs testing** |
+| 31 | Pop & Collect (Pop Bubbles) | V7 | Public build (fix: auto attack really throws now) |
+| 32 | Reeled | V0.1.1 | **Needs testing** |
+| 33 | RoChess! | V6 | **New, needs testing** |
+| 34 | Route 06 | V6 | **Needs testing** |
+| 35 | RoWorld | V7 | **Needs testing** (new: reloads itself after every hop, even back-to-back ones, and keeps your settings) |
+| 36 | Soul Eater: Resonance | V8 | Stable (Q dash experimental) |
+| 37 | Soul Hero | V8 | **Needs testing** |
+| 38 | Steal An Egg | V9 | Stable |
+| 39 | The Lost Land | V3 | Stable (no GUI) |
+| 40 | TrenchLine: Tower Defense | V3 | **Needs testing** (24 Dec V3: winter map, record + replay) |
+| 41 | Ultra Unfair | V5 | Stable |
+| 42 | Vox Seas | V2 | **New, needs testing** |
+| 43 | Wanted | V0.5.9 | Public build, **needs testing** (25 Dec V0.5.9: the presents are switched off, both "Pick up the presents round you" (HOLIDAY tab) and the Mode "Presents only (AFK)" - they got patched by the game. Elves, Santa and his airdrop are still there. The 25 Dec game update itself is not checked yet, so the "script is outdated" question can show; 23 Dec V0.5.6: checked for the 22 Dec game update, nothing broke, so the "script is outdated" question is gone; 22 Dec V0.5.5: checked for the 21 Dec game update (nothing broke, tested in game); Bunker 01: from over the bunker it now drops straight down in one go instead of a slow flight down that looked stuck high over the bunker (with Instant climbs / drops on; tested in game: in from spawn, loot, out, sell, back in) - a way down that does not work still takes the lift. 21 Dec V0.5.4: updated for the 21 Dec game update (Santa's airdrop: 15 loots, 4 min); Bunker 01 runs fly in and out - no more waiting at the lifts (EVENTS toggle, on; the lifts stay as a backup; tested in game: bag kept, sold at Chief); new farm Mode "Presents only (AFK)": picks up and opens presents, finds the elves, gives Santa his items and sells a full bag, no robbing - it keeps you under 3 stars (each item from a present counts as petty theft) and starts at the Criminal Hideout (tested in game); new phone app "ZenX TV": the TV's server stats anywhere (next vault / jet / bunker / tank, most wanted, top earners, arrests, server report; Settings toggle; tested in game). 20 Dec V0.5.3: fixed the hub closing while loading on some executors (Real). 20 Dec V0.5.2, all on your screen only: a stock-market style price board on the Bayview pawn shop computer - sell prices of gems + crypto, gold + silver, jewelry, shoes, tech, holiday and military loot at Ofy and Sir B (x2), per bag space, arrows when a game update changes a price, your bag's worth, Sir B's room and payout timer, the bank vault tier and gas price, a scrolling ticker (click the screen for the next page; tested in game); ATM screens show the cash inside before you rob them, then the game's own cooldown as before (tested in game); both can be turned off in Settings. 20 Dec V0.5.1: new CARS tab, all on your screen only - custom looks for your car from the game's customs shop (rims, spoiler, roof topper, decal, hood ornament, underglow, headlights, window tint, wrap), your own paint colours / finish / image wrap / plate text saved per car, get in / out animations, indicators on 1 / 3 (2 = hazards), rear-view + side mirrors, rebind the game's own keys (looks tested in game, the rest not yet); presents on the HOLIDAY tab - picks up the presents the game drops round you, opens them and takes what they spill (tested in game); ZenX app on the game phone (Settings > Control) opens / closes the hub (tested); a hidden ZenX easter egg somewhere on the map, only you see it - go find it. 19 Dec, Christmas update: new HOLIDAY tab - finds the lost elves by itself (all 16 spots known - the Tunnel one added 20 Dec, tested in game; the Cavern one on a Bunker 01 run; tested in game: 11 elves in 4 min), gives Santa the holiday items his missions ask for and accepts Lost Elves, loots Santa's airdrop (off by default, PvP risk; lies low until the stars drop first), Holiday loot group, code CHRISTMAS (tested). New WEBHOOK tab: paste your own Discord webhook once and pick what it posts - big robberies with what each got, sales, missions, elves, problems, a status report (tested). 19 Dec: falling through the map puts you back on the floor; the game skydive no longer fights the hub flight; empty safe spots lose value; Configuration can copy all settings to another device. 18 Dec: car trips by Sir B no longer get stuck in the customs / repair garage - it leaves the garage and gets out of the car by itself, tested in game; bank vault and laundromat work again (the 10 Dec game update broke both: the vault was skipped every round, the laundromat never found its washers) - tested in game; the laundromat also stops when the route passes close by. 17 Dec: French (Language in Settings); bank vault no longer skipped when it loads in slowly. 16 Dec: Bunker 01 turns the power on and opens the locked vaults - tested in game; rare items first (Bitcoin, Diamond, Amethyst ...) on any floor. 15 Dec: new KEYBINDS tab - a key for any toggle or button and for hide / show; Faceless Man gems tested in game - 2 gems in 2 servers, sold at Chief. 11 Dec: Bunker 01 mutant dodge + shooting, loot behind opened lab doors, auto rejoin) |
+| 44 | Watch Number Go Up | V5 | **Needs testing** |
+| 45 | Wingblade Arena | V5 | Stable |
+| 46 | World // Zero | V6.7 | Public build (19 Dec: North Pole / Korrupted Klaus auto farm incl. the sky phase, event hub dailies, CHARACTER tab) |
+| 47 | Zach's Service Station | V1 | **New, needs testing** |
 
 **Status key:**
 - **Needs testing:** new or changed builds that haven't been played in-game much yet. Your reports matter most here.
@@ -229,7 +230,26 @@ Auto parry with:
 - Works in every Blade Ball experience: the main game, March Battles (50 players), Blade Ball Event and Blade League. Before V1.0.4 the last three said "Wrong game". Auto parry stays idle in Soccer / Hovergoal rounds (goal targets are not supported yet), so in Blade League it may do nothing.
 - If you get kicked, the hub saves `BladeBall_kick_<time>.json` in your executor's workspace folder. Send it with the report.
 
-## 9. Break Your Bones (V6)
+## 9. Blox Fruits (V0.6.3)
+First test build. It was made and tested in the **First Sea** with the **Light** fruit on a PC, so everything else is where your reports help most.
+- **Auto Farm:** takes the best quest for your level, flies to the enemies, fights them and takes the next one, bosses included. Or farm chosen enemies, the nearest enemy, a spot you saved, or only the bosses you tick. Only one of those farms runs at a time, the ticked bosses can go along with any of them.
+- **Bosses:** the first time it goes and looks if a boss is up, then it remembers when he comes back.
+- **Combat:** fights with your fruit, sword or fighting style, uses your moves (Z, X, C, V, each with its own switch), keeps some energy, steps back when your health is low, turns Aura on and moves out of the marked areas of boss attacks. Moves wait while another player is close by. It only fights enemies, never players.
+- **Christmas tab:** Santa's presents every hour, gift boxes, thieves and the houses behind the chimneys.
+- **Teleports:** islands, sea and sky places, shops and quest givers. It flies there at a speed you pick (200 at most), it never jumps.
+- **ESP:** players with health and items, fruits on the ground, bosses, chests and rare islands.
+- **Server tab:** staff check, a server list, change server when it is full or slow, come back after a lost connection, webhook messages.
+- **Misc:** black screen, no fog, hide damage numbers, fewer particles and more, all for your own screen.
+
+**Notes:**
+- Auto Farm is OFF at boot. **Stop everything = End** (you can change the key), menu = RightShift.
+- It never uses Robux, never trades, and never drops, sells or eats a fruit.
+- The game has separate servers for accounts it has flagged. If the Home tab says you are in one, put that in your report. We can't promise that any script is safe here, so don't test on an account you would be sad to lose. A private server is the best place.
+- **Please test:** other fruits than Light (does it hit, do the moves work), a sword or fighting style as your weapon, a low level account, the Second and Third Sea, full public servers, coming back after a server hop, other executors. Phones are not tested at all.
+- If it goes to the wrong place or stands still, send what the "Right now" line on the Home tab says, your level, your fruit and the island.
+
+
+## 10. Break Your Bones (V6)
 Farms bone breaks (slam or slide-push) with auto cash-out. Also automates:
 - Spells, upgrades, rebirths
 - Quests, pals, forge, free rewards
@@ -240,7 +260,7 @@ Farms bone breaks (slam or slide-push) with auto cash-out. Also automates:
 - If quest progress goes negative, press **Restart Quest**.
 - After a teleport it reloads the tester build by itself.
 
-## 10. Catch And Tame (V6)
+## 11. Catch And Tame (V6)
 Covers:
 - Auto lasso/catch by rarity, minigames, fishing
 - Submarine, farming, fruit/food buying
@@ -252,7 +272,7 @@ Covers:
 - Auto Fish: stand at the water, facing it, with the rod in your backpack.
 - Settings warns you if the game updated. Report that warning.
 
-## 11. Claw Fishing (V0.1.1)
+## 12. Claw Fishing (V0.1.1)
 Drives the boat and catches fish by rarity/value filters. It also:
 - Docks to deposit and collect cash
 - Buys gear, aquarium upgrades and rebirths
@@ -263,7 +283,7 @@ Drives the boat and catches fish by rarity/value filters. It also:
 - EXPERIMENTAL options (insta catch, fast claw drop, Ocean Gate) are the risky ones. Report them separately.
 - Panic and Unload are in Settings.
 
-## 12. Creatures of Sonaria (V0.7.9)
+## 13. Creatures of Sonaria (V0.7.9)
 Covers:
 - Infinite stamina/oxygen
 - Damage and debuff protection
@@ -276,7 +296,7 @@ Covers:
 - Toggles with a warning sign are riskier. **Alt only.**
 - Don't spam toggles.
 
-## 13. Driving Empire (V8)
+## 14. Driving Empire (V8)
 Job farm: it drives your own car to ATMs, deliveries and crime scenes (Criminal, Police and Delivery money). Also has vehicle mods, ESP and teleports.
 
 **Notes:**
@@ -284,7 +304,7 @@ Job farm: it drives your own car to ATMs, deliveries and crime scenes (Criminal,
 - Keep Drive Speed at or below **540 km/h**. Faster can tear your wheels off.
 - "Instant Catch" and "Teleport-Flag Bypass" are less safe. Test them last and say which was on.
 
-## 14. Emergency Response: Liberty County (ERLC) (V1)
+## 15. Emergency Response: Liberty County (ERLC) (V1)
 New build, nothing has been played in-game yet. Tabs:
 - **Silent Aim:** FOV circle, hit part (Head / UpperTorso / Mix), hit chance, range, skip staff, triggerbot
 - **Gun Mods:** no recoil / spread / bloom / kick / bolt, force full auto, fast ADS, no walk bob. Risky: faster fire rate, faster reload
@@ -303,7 +323,7 @@ New build, nothing has been played in-game yet. Tabs:
 - Config: `workspace/ZenX_Studio/ERLC`. Delete it to reset.
 - Executor needs `getconnections`, `debug.getupvalue(s)` and `Drawing` (ESP + FOV circle).
 
-## 15. Farm a Fish (V2.5.1.7, public build)
+## 16. Farm a Fish (V2.5.1.7, public build)
 Autopilot that:
 - Farms, buys, crafts
 - Feeds and mutates pets
@@ -331,7 +351,7 @@ V2.5.1.4 (Christmas update, 12-06), Event tab:
 - Workspace folder `ZenX_Studio/Farm a Fish` holds the configs (an old `MentalHubFAF` folder is imported once). Delete it to get a fresh config.
 - Don't put anything in `SCRIPT_KEY` for tester runs.
 
-## 16. Final Swarm (V7)
+## 17. Final Swarm (V7)
 Wave survival helper:
 - Auto dodge boss attacks and units
 - Lava avoid, no knockback/slow
@@ -343,7 +363,7 @@ Wave survival helper:
 - Settings aren't saved. Set them again each execute.
 - Report damage taken with Auto Dodge + Keep away **on**.
 
-## 17. Fisch (V0.1.6)
+## 18. Fisch (V0.1.6)
 Travel and fishing hub for the first sea.
 - **Travel:** teleport to 32 islands and to caves and other special places, or go by boat like a normal player: it walks to the shipwright, gets your own boat and drives around islands, whirlpools and other boats. "Get my boat here", "Back to where I was" and "Stop moving" buttons.
 - **Fishing:** auto cast, auto shake and auto reel (it steers the game's own bar, no made-up results). Auto best fishing spot looks for the most XP or C$ for your rod.
@@ -378,7 +398,7 @@ Travel and fishing hub for the first sea.
 - Not tested much: full servers, other people's boats driving across your route, buying a rod, the button that buys the harpoon gun, other harpoon guns, appraising until a mutation, Shiny or weight comes up.
 - Report your rod, the island or place, and what the line on the Travel or Fishing tab said.
 
-## 18. Gorilla Warfare (V9)
+## 19. Gorilla Warfare (V9)
 Auto-shoots monkeys and bosses through the game's aim system and dodges telegraphed blasts. It can also shift your hitbox **under** the map (the default). V6 (game update 11-27) adds:
 - Medal Vault (Medals, replaces the Halloween Cauldron) and the CitySquare map with auto unlock
 - Dodges Sniper shots and Spitter spit, and shoots Shamans and Snipers first
@@ -397,7 +417,7 @@ Auto-shoots monkeys and bosses through the game's aim system and dodges telegrap
   - **F9:** cycle hitbox
 - Executor needs `debug.getupvalue(s)`.
 
-## 19. Grow a Garden 2 (V0.1.7)
+## 20. Grow a Garden 2 (V0.1.7)
 Covers:
 - Collect fruit by your weight rules
 - Sell at NPC Steven (including market boosts)
@@ -408,7 +428,7 @@ Covers:
 - Config: `workspace/ZenX/GrowAGarden2`. Delete it to reset.
 - Say whether "Only sell during market boost" / Double-or-Nothing were on when reporting coin issues.
 
-## 20. Hatch 99 Chickens (V4)
+## 21. Hatch 99 Chickens (V4)
 New ZenX Studio hub (SeneX UI), rebuilt from scratch. Everything runs through one scheduler, so features never fight over your character: the obby (Suspicious Tiles) is never pulled away mid-run.
 - Smart auto click (upgrades when the coops are full), click helper, auto buy buildings, main + sub upgrades
 - Coop / duplicator crates, refine, giant eggs, mutate, ship, foxes
@@ -425,7 +445,7 @@ New ZenX Studio hub (SeneX UI), rebuilt from scratch. Everything runs through on
 - **Leave the gift toggles OFF** unless you mean it. They give your items away and are never saved.
 - End key = PANIC (everything off).
 
-## 21. HELLMET (V7)
+## 22. HELLMET (V7)
 Missions only. It loads inside a mission, never in the menu and never in Versus. **Start the mission first, then run the loader.**
 - **Auto farm:** plays the whole mission by itself: finds its way through doors and stairs, fights, reloads, shouts, ties people up and does the story steps. It knows all 4 missions (Foundation, Decovenant, Dawnbreaker, Convergence).
 - **Combat:** silent aim, aim lock, triggerbot, no recoil, no screen shake. Safe fire is on from the start: it won't shoot civilians, teammates or people who gave up.
@@ -442,7 +462,7 @@ Missions only. It loads inside a mission, never in the menu and never in Versus.
 - Not tested: other players in the mission, higher difficulties, saving and loading a config, weak devices.
 - Report the mission, the difficulty, how many players, and what the "Auto farm" line in the menu said.
 
-## 22. Hunt Giant Fish (V8)
+## 23. Hunt Giant Fish (V8)
 Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses, sells/keeps catches, buys upgrades and claims every free reward.
 
 **Notes:**
@@ -450,7 +470,7 @@ Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses
 - Executor needs `queue_on_teleport`, `readfile`/`writefile` and `debug.getupvalue`.
 - If the hub draws over the game's start screen, report it.
 
-## 23. Illegal Soccer (V6)
+## 24. Illegal Soccer (V6)
 4v4 soccer autopilot + combat helpers. Tabs: AUTOPLAY, BALL, DEFENSE, ANTI, ITEMS, VISUALS, MATCH, SETTINGS.
 - **AUTOPLAY:** plays the match for you: chases the ball, dribbles round blockers, shoots from a good angle, passes when pressured, calls for the ball, tackles, and keeps goal when the game makes you GK. Smart pathing walks round barricades and walls (and hops + sidesteps when stuck), and it volleys balls in the air. New in V4: after a goal it stops chasing, walks back to the centre and emotes when your team scored; when their keeper holds the ball it stops trying to hit him (he can't be hit) and hangs back in front of the player he'll throw to, then jumps to catch the throw.
 - **BALL:** auto shoot (range, power, aim away from keeper / center / random corner), fake-out shots (looks at one corner, shoots the other), auto volley / jump kick (bicycle kick when it can jump first), auto pass (now checks the lane is clear), auto call for pass. New in V4: every shot is test-fired with the game's own ball physics first, so it shoots through gaps or over the walls placed on the goal instead of into them; jump shots, chips and rainbow flicks.
@@ -466,7 +486,7 @@ Shoots fish (native or hub-aimed, incl. wallbang on private fish), fights bosses
 - Infinite stamina is client side and marked risky.
 - Say whether you were GK, which items you had, and what the hub did when you report.
 
-## 24. Jujutsu: Zero (V8)
+## 25. Jujutsu: Zero (V8)
 PvE grinder:
 - NPC farm with your skills
 - Level/story/board quests, auto grade up
@@ -481,7 +501,7 @@ It never targets players.
 - Keep **Re-run hub after raid teleport** on: the raid teleport reloads the tester build. If your executor has no `queue_on_teleport`, re-run the loader inside the raid.
 - If an old `GUI.lua` / `SeneX.lua` sits in your workspace folder, delete it.
 
-## 25. Loot Pixel Dungeons! (V0.1.4)
+## 26. Loot Pixel Dungeons! (V0.1.4)
 Plays the dungeons for you. **Tested only as a Warrior on the easy dungeons (Desert, Crypt, Forge).**
 - **Auto farm:** starts a private run, walks room by room, fights, picks up loot and boons, takes the exit and starts again. Picks the dungeon for your level, or you pick one.
 - **Combat:** kill aura that aims to hit more enemies in one swing, skills, heal and shield skills when it gets dangerous, party finisher, auto dodge. They also work without Auto farm, then you walk yourself.
@@ -496,7 +516,7 @@ Plays the dungeons for you. **Tested only as a Warrior on the easy dungeons (Des
 - **Please test:** Medium and Hard, Storm and Wyrm, Mage, Tank and Healer, and playing in a party.
 - Report the dungeon, the difficulty, your class and level, and what the "Farm" line in the menu said.
 
-## 26. My Cafe (V4)
+## 27. My Cafe (V4)
 Order bot (take, make, serve). It also:
 - Restocks and optimizes the menu
 - Buys upgrades and expansions
@@ -508,14 +528,14 @@ Order bot (take, make, serve). It also:
 - When reporting, turn on **Settings > Debug log** and copy the `[ZenX]` console lines.
 - Say if the game updated.
 
-## 27. Pay Your Debts! (V5)
+## 28. Pay Your Debts! (V5)
 The game swings for you. The hub steers your aim at the best piggy cluster and automates runs, bills, shopping, perks and rewards.
 
 **Notes:**
 - You only need Auto Aim + Auto Start Run.
 - **Leave "Unlock destructive actions" OFF.** Rebirth, Bankruptcy and Next Cycle wipe cycle progress, and "All In" is a real gamble.
 
-## 28. Pet Simulator 99 (V2.0)
+## 29. Pet Simulator 99 (V2.0)
 Covers:
 - Christmas RNG tab (event): auto enter, auto roll, hide rolls, upgrades, zones, weather boost zones, dice, Pet Merchant sell, potion craft + drink, luck chests, stations, daily elf, Season Pass, and part 2: hidden gifts, your tree, Santa's Workshop + sleigh, pets in zone stations
 - Zone farm
@@ -558,7 +578,7 @@ V1.5 (11 Dec):
 - If the HUD vanishes after a minigame, use **Minigames > Fix HUD**.
 - Config folder: `workspace/ZenX`.
 
-## 29. Pet Simulator X (V3)
+## 30. Pet Simulator X (V3)
 Autoplay from the first zone to the last one.
 - **Autoplay:** farms the best coins it can reach, buys the next gate, goes world to world, hatches eggs that beat your team, equips the best pets, claims gifts and rank rewards. When every area is owned it farms diamonds.
 - **By hand:** auto farm coins, orbs, lootbags, hatching, boosts, Quest Shop, travel to any world or area.
@@ -569,7 +589,7 @@ Autoplay from the first zone to the last one.
 - It never trades, deletes pets, uses machines or buys with Robux.
 - Say which world and area when you report.
 
-## 30. Pop & Collect / Pop Bubbles (V7, public build)
+## 31. Pop & Collect / Pop Bubbles (V7, public build)
 Covers:
 - Auto attack: keeps the game's own Auto Attack on, 360 auto attack (hits bubbles all around you, not only where the camera looks) and fast auto attack (fire rate slider)
 - Collect range for cash / gems / essence drops
@@ -585,7 +605,7 @@ Covers:
 - Boss HP is server-side: there is no god mode, the dodge does the work.
 - It never spends Robux and does not unlock gamepass features (Auto Target, Auto Collect).
 
-## 31. Reeled (V0.1.1)
+## 32. Reeled (V0.1.1)
 Covers:
 - Auto-cast fishing (insta cast, cast lock, no camera shake)
 - Silent headshot aim + auto fire, full-auto, zero recoil, fast reload
@@ -601,7 +621,7 @@ Covers:
 - Auto refill ammo only works at the Ammo Box.
 - The menu shows up first. Buttons say "still loading" until the game has finished loading.
 
-## 32. RoChess! (V6)
+## 33. RoChess! (V6)
 Chess helper with our own engine, it runs on your device and never runs out. Stockfish (online) is an option in the settings.
 - **Best move:** an arrow and the score on the board, also for their best move if you want.
 - **Auto play:** plays the move with real mouse clicks. Styles from casual (~1400) to full strength.
@@ -620,7 +640,7 @@ Chess helper with our own engine, it runs on your device and never runs out. Sto
 - The engine downloads once at the start (about 100 KB), after that it needs no internet.
 - **Please test:** the special modes in real matches (only Cavalry was tried so far), the dots on a phone and coming back after a server hop.
 
-## 33. Route 06 (V6)
+## 34. Route 06 (V6)
 Zombie co-op:
 - Silent aim, auto shoot, kill aura
 - Objectives, loot/shop at checkpoints
@@ -631,7 +651,7 @@ Zombie co-op:
 - RISKY toggles (gun aura, fast fire, reach, speed > 1.15x, noclip, car autopilot) are likely kick sources. Test them last.
 - **End** = kill switch.
 
-## 34. RoWorld (V7)
+## 35. RoWorld (V7)
 Territory-conquest bot (Airfront maps):
 - PLAY: auto spawn, expand, attack, boats, build, warships, alliances
 - MATCH: auto play solo, or join live public matches (auto queue)
@@ -643,7 +663,7 @@ Territory-conquest bot (Airfront maps):
 - Never buy anything with Robux from the shop prompts.
 - Say which map and mode (solo / online) when you report.
 
-## 35. Soul Eater: Resonance (V8)
+## 36. Soul Eater: Resonance (V8)
 Covers:
 - Attack aura with smart block, gun range slider (death sniper hits up to ~48 studs)
 - Auto skills (or all skills 1-5) and silent aim
@@ -659,7 +679,7 @@ Covers:
 - Re-execute after every teleport.
 - **"Redeem resetmystats" really resets your stats.**
 
-## 36. Soul Hero (V8)
+## 37. Soul Hero (V8)
 Idle auto-battler:
 - Progress levels, skill tree, rebirth
 - Totems, summon/hatch/evolve heroes
@@ -672,7 +692,7 @@ Robux-prompt killswitch is on by default.
 - Being in a party blocks rebirth.
 - Re-execute after rejoin.
 
-## 37. Steal An Egg (V9)
+## 38. Steal An Egg (V9)
 Covers:
 - Place/hatch eggs, sell pets
 - Auto-steal with safe-escape prediction
@@ -684,7 +704,7 @@ Covers:
 - Guards can still catch you.
 - "Auto trade up + craft essence" is irreversible.
 
-## 38. The Lost Land (V3, no GUI)
+## 39. The Lost Land (V3, no GUI)
 Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink/heal. It never touches player buildings.
 
 **Notes:**
@@ -692,7 +712,7 @@ Survival auto-farm: chop, mine, hunt weak animals, pick up drops, auto eat/drink
 - Stop it with `_G.TLL_FARM = false`.
 - Status prints in F9 as `[TLL]` lines.
 
-## 39. TrenchLine: Tower Defense (V3)
+## 40. TrenchLine: Tower Defense (V3)
 Tower defense autopilot. Tabs: MATCH, LOBBY, SETTINGS.
 - **MATCH:** auto place troops on the spots that cover the most road, auto upgrade (Balanced = always the cheapest next move), auto repair / revive, auto call-in, and IFVs pointed at the strongest zombie.
 - **Smart skip:** calls the next wave only when the field is almost clear. It turns off the game's own Auto-skip, which stacks waves and breaks the line around wave 22-24.
@@ -708,7 +728,7 @@ Tower defense autopilot. Tabs: MATCH, LOBBY, SETTINGS.
 - Settings are saved in `ZenX_TrenchLine_settings.json` (executor workspace). Delete it to reset.
 - Say which map, mode and wave when you report.
 
-## 40. Ultra Unfair (V5)
+## 41. Ultra Unfair (V5)
 Covers:
 - Auto attack with the game's own input
 - Kill aura, float, clone summons
@@ -720,7 +740,7 @@ Covers:
 - Aura range above ~23 or Float can get you kicked. **Alt only.**
 - The TEST buttons are measurement tools, not features.
 
-## 41. Vox Seas (V2)
+## 42. Vox Seas (V2)
 Level farm and travel hub.
 - **Level farm:** takes the best quest for your level, flies to the mobs and fights them. World bosses, auto stats, Vox Armor and Vox Sense.
 - **Fruits:** ESP, a ping when one spawns, and it can fly there and grab it.
@@ -731,7 +751,7 @@ Level farm and travel hub.
 - The hub was made before the Christmas update of 23 December, so you get the "script is outdated" question. New islands and quests are not in it yet.
 - Use an alt. Say your level, sea and island when you report.
 
-## 42. Wanted (V0.4.3)
+## 43. Wanted (V0.4.3)
 Criminal-route auto farm:
 - ATMs, safes, stores, jewelry and bank vaults
 - Airdrops, cargo jet
@@ -815,7 +835,7 @@ V0.4.2 + V0.4.3 (17 Dec, game v40195), **needs testing**:
 - Cargo jet, gas station safes and office PCs are beta. Report them separately.
 - When reporting, use **"Save incident snapshot now"**. Files go in `workspace/ZenX/Wanted`.
 
-## 43. Watch Number Go Up (V5)
+## 44. Watch Number Go Up (V5)
 Incremental farmer:
 - Runes and every upgrade tier
 - Prestige layers on timers
@@ -825,7 +845,7 @@ Incremental farmer:
 - Rejoin/Server Hop reload the tester build by themselves.
 - Use **Unload ZenX** (System tab) before re-executing.
 
-## 44. Wingblade Arena (V5)
+## 45. Wingblade Arena (V5)
 PvP spear arena:
 - Silent spear aim, aim assist, auto-block
 - Movement boosts, anti-knockback
@@ -840,7 +860,7 @@ PvP spear arena:
 - Risky features arm a staff guard that panics when the developer joins.
 - Re-run the loader in each new server.
 
-## 45. World // Zero (V6.7, public build)
+## 46. World // Zero (V6.7, public build)
 Covers:
 - Kill aura with the game's own attacks and skills, and dodging of boss attacks
 - Auto Dungeon: start, clear, chests, then Replay / Auto-level / Max exp / Hub (the next run starts straight from inside)
@@ -883,7 +903,7 @@ Covers:
 - North Pole: pick "17 • North Pole" in DUNGEONS, Normal, "When the run clears" = Replay, then Auto Dungeon. Auto-level / Max exp never pick it. It never spends crystals on a revive.
 - Party: friends only by default. The leader only starts with the whole party there; members never start or hop on their own and follow the leader's choice after a run. Party play is new: report anything odd.
 
-## 46. Zach's Service Station (V1)
+## 47. Zach's Service Station (V1)
 Worker hub for the station.
 - **Auto crank:** cranks the power generator with perfect taps and rests on a couch when your energy is low (or drinks a BloxBull, that costs money).
 - **Cleaning:** dirty solar panels and windows.
