@@ -37,7 +37,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/NotMe2007/For-All/mai
 | 4 | Anime Warriors III | V0.4.7 | Stable |
 | 5 | Attack on Titan Revolution | V0.1.0 | New: auto farm + auto play, **needs testing** on other executors |
 | 6 | BedWars (Vape V4) | 4.22 revived | **New, needs testing** |
-| 7 | Bee Swarm Simulator | V0.3.1 | **Needs testing** (new: Pathfinding movement, smart Ant Challenge, flames and Scorching Star, better amulet chooser) |
+| 7 | Bee Swarm Simulator | V0.7.2 | **Needs testing** (2 Jan, big update: Walk Only, shopping and blending by itself, Automatic Planters, Mondo Chick, Coconut Crab, Sprout Party, Low Graphics) |
 | 8 | Blade Ball | V1.1.0 | **Needs testing** (23 Dec V1.1.0: checked for the 21 Dec game update, nothing had to change, so the "script is outdated" question is gone; auto parry, auto ability and dodge are not tested in a match on this game version yet) |
 | 9 | Break Your Bones | V6 | Stable |
 | 10 | Catch And Tame | V6 | **Needs testing** |
@@ -174,12 +174,21 @@ An unofficial BedWars revival of 7GrandDad's Vape V4: the classic Vape GUI and m
 - AutoBank needs you within ~20 studs of your personal chest: the game refuses chest moves from further away.
 - New in the ZenX loader: report anything broken with the module name.
 
-## 7. Bee Swarm Simulator (V0.3.1)
+## 7. Bee Swarm Simulator (V0.7.2)
 Macro V3 on SeneX. It covers:
 - Field farming with auto convert
 - Quests, planters, bosses/Vicious Bee
 - Hive/royal jelly, blender, stickers, amulets
 - Server hop and your own Discord webhook
+- **New in V0.7.2:** Walk Only (Settings > Movement Method): the macro only walks, jumps, glides and uses the cannons, and goes into the real shops to buy. For accounts that should play it safe
+- **New in V0.7.2:** Auto Progress buys the next gear by itself, makes what it needs in the blender, and has lists for blue, red and white hives
+- **New in V0.7.2:** Blend For An Item and Blend In Between (Blender): pick an item and the blender works towards it
+- **New in V0.7.2:** Automatic Planters for red, blue and white hives
+- **New in V0.7.2:** Mondo Chick with mask swap, Coconut Crab, a new Vicious Bee fight, falling stars and Combo Coconuts. **Please test the fights on a normal hive**
+- **New in V0.7.2:** Sprout Party: several accounts farm one field together and plant Magic Beans one after the other
+- **New in V0.7.2:** Keep A Field Boosted, Puffshroom Blessing, better timing for the hive balloon, an own private server link (you get back in there after a disconnect)
+- **New in V0.7.2:** Collect Drops Around Me, petal quests, fireflies and the Night Memory Match at night
+- **New in V0.7.2:** Low Graphics (Misc > Performance) needs about half the CPU, a new webhook report, and it leaves when a game admin joins
 - **New in V0.3.1:** Pathfinding (Settings > Safety Settings > Movement Method, off at the start): walks and jumps like a player, uses your glider and the cannons, goes around strong monsters. **Please test it with a low bee count and with other gliders**
 - **New in V0.3.1:** Auto Ant Challenge dodges ants, fire and lawnmowers for the whole 5 minutes
 - **New in V0.3.1:** Farm Flames keeps moving inside the flame boost, and farms linked Honey Marks next to a flame
