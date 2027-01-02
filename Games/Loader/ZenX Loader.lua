@@ -61,7 +61,7 @@ local G = (getgenv and getgenv()) or _G
 if G.__ZENX_PUBLIC_LOADER then return end
 G.__ZENX_PUBLIC_LOADER = true
 
-local LOADER_VERSION = "V19"
+local LOADER_VERSION = "V20"
 local JNKIE = "https://api.jnkie.com/api/v1/luascripts/public/%s/download"
 local FORALL = "https://raw.githubusercontent.com/NotMe2007/For-All/main/"
 local OFFICIAL_URL = "https://jnkie.com/loaders/zenx-studios"   -- the public line (jnkie stub sets the key)
@@ -240,6 +240,9 @@ local GAMES = {
 	[10503838245] = { "Pop & Collect (Pop Bubbles)", {
 		{ "Main hub", forall = "Games/Misc/Pop Bubbles.lua" },
 	} },
+	[10776119038] = { "Prison Prestige", {
+		{ "Main hub", forall = "Games/Misc/Prison Prestige.lua" },
+	} },
 	[9511524806] = { "Reeled", {
 		{ "Main hub", forall = "Games/Misc/Reeled.lua" },
 	} },
@@ -368,6 +371,8 @@ local PLACES = {
 	[119454325063278] = 3317771874, [131952481663528] = 3317771874, [140403681187145] = 3317771874,
 	-- Pop & Collect (Pop Bubbles)
 	[72390882197205] = 10503838245,
+	-- Prison Prestige
+	[118498056395882] = 10776119038,
 	-- Reeled
 	[137783946150684] = 9511524806,
 	-- Route 06
@@ -451,6 +456,7 @@ local START_PLACES = {
 	-- Pay Your Debts! (10647180866): the games API shows it as unavailable (12-12), left out
 	[3317771874] = 8737899170,        -- Pet Simulator 99
 	[10503838245] = 72390882197205,   -- Pop & Collect (Pop Bubbles)
+	[10776119038] = 118498056395882,  -- Prison Prestige
 	[9511524806] = 137783946150684,   -- Reeled
 	[10773907070] = 130878180532794, -- RoChess!
 	[7599404611] = 92141204718989,    -- Route 06 (8942664819 is its dev build, left out)
